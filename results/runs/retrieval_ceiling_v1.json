@@ -1,0 +1,47 @@
+{
+  "built_by": "scripts/85_retrieval_ceiling.py",
+  "source": "results\\hybrid_rerank_v1_qwen_results\\results.json",
+  "summary": {
+    "all": {
+      "n": 480,
+      "union_hits": 348,
+      "shortlist_hits": 281,
+      "top10_hits": 195,
+      "all_gold_in_shortlist": 164,
+      "mean_gold_count": 1.8166666666666667,
+      "oracle_shortlist_recall10": 0.46458333333333335,
+      "oracle_corpus_precision10": 0.18166666666666667
+    },
+    "english": {
+      "n": 301,
+      "union_hits": 193,
+      "shortlist_hits": 149,
+      "top10_hits": 101,
+      "all_gold_in_shortlist": 99,
+      "mean_gold_count": 1.7308970099667773,
+      "oracle_shortlist_recall10": 0.4119601328903654,
+      "oracle_corpus_precision10": 0.17308970099667775
+    },
+    "bengali": {
+      "n": 98,
+      "union_hits": 86,
+      "shortlist_hits": 75,
+      "top10_hits": 53,
+      "all_gold_in_shortlist": 51,
+      "mean_gold_count": 1.6122448979591837,
+      "oracle_shortlist_recall10": 0.6496598639455782,
+      "oracle_corpus_precision10": 0.16122448979591839
+    },
+    "mixed": {
+      "n": 81,
+      "union_hits": 69,
+      "shortlist_hits": 57,
+      "top10_hits": 41,
+      "all_gold_in_shortlist": 14,
+      "mean_gold_count": 2.382716049382716,
+      "oracle_shortlist_recall10": 0.43621399176954734,
+      "oracle_corpus_precision10": 0.23827160493827163
+    }
+  },
+  "note": "Oracle ceilings under current incomplete legacy relevance judgments; exact ten distinct returned provisions assumed for P@10."
+}

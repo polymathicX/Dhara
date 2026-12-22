@@ -1,0 +1,2 @@
+system,auroc,top1_correct,aurc,acc@cov0.2,acc@cov0.4,acc@cov0.6,acc@cov0.8,acc@cov1.0
+zeroshot,0.5499,0.0979,0.8599,0.1545,0.1357,0.1148,0.0995,0.0851

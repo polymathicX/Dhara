@@ -1,0 +1,24 @@
+{
+  "built_by": ".scratch/blp-research/validate_ai_review_v1.py",
+  "review_date": "2026-12-21",
+  "n_review_rows": 3,
+  "n_citation_matches": 3,
+  "citation_matches_absent_from_legacy_qrels": [
+    {
+      "qid": "prot_0073_06",
+      "provision_id": "family_305_s7"
+    },
+    {
+      "qid": "prot_0096_01",
+      "provision_id": "other_1271_s42"
+    }
+  ],
+  "n_expert_verified": 0,
+  "legal_correctness_validated": false,
+  "selection_is_random": false,
+  "source_inputs_sha256": {
+    "review": "ca3fb565c0db5face9d91a95dce4ea60adff3a86158775e581d1ff1489dc3ba3",
+    "gold": "281a2c2562f5ec163f3c476841914062055e24dd7364240ccedebc64b8357a9f",
+    "corpus": "e314ab99f861a6bbec01b22071e8c376c3eefeb1d5ff544fd5a8037243a3d144"
+  }
+}

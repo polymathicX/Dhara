@@ -25,7 +25,7 @@ Thumbs.db
 .idea/
 
 # Scratch
-.scratch/tmp/
+.scratch/
 scratch/
 domains_dump.txt
 sample_human_row.txt
@@ -45,3 +45,8 @@ data/processed/synthetic_coverage_candidates_v2.jsonl
 data/processed/pretrain_retrieval_coverage_v1.jsonl
 data/processed/synth_coverage_questions_v3.jsonl
 data/processed/diverse_augmentation_prompt_ledger_v2.jsonl
+
+# Private question derivatives and locally packaged Colab inputs.
+data/processed/dev_translation_codex_v1.jsonl
+/notebooks/*_standalone*.ipynb
+/notebooks/colab_embeddinggemma2_v1.ipynb

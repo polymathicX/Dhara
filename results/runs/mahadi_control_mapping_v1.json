@@ -1,0 +1,26 @@
+{
+  "built_by": "scripts/87_map_external_legal_control.py",
+  "source": {
+    "repository": "https://github.com/m-mahadi/bangladesh-legal-qa",
+    "revision": "8b698ed4128b5c3fb7c3c36fd6044248af97bdf2",
+    "paper": "https://aclanthology.org/2026.nllp-1.24/",
+    "upstream_path": "07-analysis/analysis/handbuilt-control-150-short.json",
+    "license": "CC BY 4.0 to the extent the authors own the contributions; see LICENSE.md for source-material exclusions"
+  },
+  "source_sha256": "a8793e9694c1e76e8c044ba532e00b6d7164d348bf44eb944c195987c7034388",
+  "n_source_items": 150,
+  "mapping_status_counts": {
+    "schedule_excluded": 18,
+    "mapped": 132
+  },
+  "mapped_languages": {
+    "Bangla": 66,
+    "English": 66
+  },
+  "mapped_unique_provisions": 95,
+  "mapped_explicit_target_citation_in_stem": 2,
+  "mapped_exact_legacy_question_overlap": 0,
+  "mapped_exact_v6_training_question_overlap": 0,
+  "mapped_provision_seen_by_v6_training": 45,
+  "limitations": "Exact identifiers only. Source MCQs were generated and answer keys were reviewed by legally trained reviewers; this mapping does not perform legal review. No provision-version or semantic/near-duplicate validation yet. Excludes schedules. No model predictions collected."
+}
