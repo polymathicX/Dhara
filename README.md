@@ -21,6 +21,7 @@ The current research plan centers on paired Bangla query transformations and exp
 at the Act-discovery, candidate-retrieval and provision-ranking stages. Sarwad, Sorup and Sifat
 will follow the [three-person team plan](docs/research/BLP_2027_TEAM_PLAN.md).
 
+- **Team members and their coding agents:** [Start your assigned work here](docs/research/HANDOFF.md).
 - [Research gap and related work](docs/research/BLP_2027_RELATED_WORK_AND_DESIGN.md)
 - [Research artifacts, experiments and reproduction](docs/research/README.md)
 - [Manuscript claim register](docs/research/blp-2027-claims.md)

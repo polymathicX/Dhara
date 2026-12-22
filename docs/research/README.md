@@ -2,6 +2,7 @@
 
 ## Current plan
 
+- [Team handoff and starter prompts](HANDOFF.md) — named workstreams, starting commands and progress logs.
 - [Team plan and milestone schedule](BLP_2027_TEAM_PLAN.md) — research question, gap, controlled evaluation, owners, experiments and submission gates.
 - [Related work and experimental design](BLP_2027_RELATED_WORK_AND_DESIGN.md) — primary literature and reviewer objections.
 - [Claim and evidence register](blp-2027-claims.md) — existing evidence and limits on manuscript claims.
