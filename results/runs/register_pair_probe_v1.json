@@ -1,0 +1,760 @@
+{
+ "run_id": "register_pair_probe_v1",
+ "built_by": "scripts/80_register_pair_probe.py",
+ "n_pairs": 70,
+ "formal_rewrites_adding_act_or_section_marker": [
+  "prot_0005_04",
+  "prot_0005_03",
+  "prot_0032_02",
+  "lawy_0420_01",
+  "dail_0631_02",
+  "prot_0138_01",
+  "lawy_0303_01",
+  "prot_0135_03",
+  "lawy_0317_01",
+  "lawy_0500_01",
+  "lawy_0361_01",
+  "prot_0103_02",
+  "lawy_0563_01",
+  "lawy_0220_01",
+  "lawy_0387_01",
+  "prot_0011_04"
+ ],
+ "content_token_overlap_with_gold_provision": {
+  "colloquial_median": 0.0,
+  "formal_median": 0.0
+ },
+ "results": [
+  {
+   "system": "bm25",
+   "k": 1,
+   "n": 70,
+   "colloquial": 0.0429,
+   "formal": 0.0143,
+   "delta_formal_minus_colloquial": -0.0286,
+   "ci_lo": -0.0714,
+   "ci_hi": 0.0,
+   "significant": false
+  },
+  {
+   "system": "bm25",
+   "k": 10,
+   "n": 70,
+   "colloquial": 0.1429,
+   "formal": 0.1714,
+   "delta_formal_minus_colloquial": 0.0286,
+   "ci_lo": -0.0429,
+   "ci_hi": 0.1143,
+   "significant": false
+  },
+  {
+   "system": "bm25",
+   "k": 100,
+   "n": 70,
+   "colloquial": 0.2143,
+   "formal": 0.3,
+   "delta_formal_minus_colloquial": 0.0857,
+   "ci_lo": 0.0286,
+   "ci_hi": 0.1571,
+   "significant": true
+  },
+  {
+   "system": "bge_m3_zeroshot",
+   "k": 1,
+   "n": 70,
+   "colloquial": 0.2143,
+   "formal": 0.1857,
+   "delta_formal_minus_colloquial": -0.0286,
+   "ci_lo": -0.1286,
+   "ci_hi": 0.0714,
+   "significant": false
+  },
+  {
+   "system": "bge_m3_zeroshot",
+   "k": 10,
+   "n": 70,
+   "colloquial": 0.6,
+   "formal": 0.5571,
+   "delta_formal_minus_colloquial": -0.0429,
+   "ci_lo": -0.1286,
+   "ci_hi": 0.0429,
+   "significant": false
+  },
+  {
+   "system": "bge_m3_zeroshot",
+   "k": 100,
+   "n": 70,
+   "colloquial": 0.7429,
+   "formal": 0.7286,
+   "delta_formal_minus_colloquial": -0.0143,
+   "ci_lo": -0.0429,
+   "ci_hi": 0.0,
+   "significant": false
+  },
+  {
+   "system": "bge_m3_acttitle",
+   "k": 1,
+   "n": 70,
+   "colloquial": 0.3,
+   "formal": 0.2857,
+   "delta_formal_minus_colloquial": -0.0143,
+   "ci_lo": -0.1143,
+   "ci_hi": 0.0857,
+   "significant": false
+  },
+  {
+   "system": "bge_m3_acttitle",
+   "k": 10,
+   "n": 70,
+   "colloquial": 0.5571,
+   "formal": 0.5714,
+   "delta_formal_minus_colloquial": 0.0143,
+   "ci_lo": -0.0857,
+   "ci_hi": 0.1143,
+   "significant": false
+  },
+  {
+   "system": "bge_m3_acttitle",
+   "k": 100,
+   "n": 70,
+   "colloquial": 0.7571,
+   "formal": 0.7286,
+   "delta_formal_minus_colloquial": -0.0286,
+   "ci_lo": -0.0857,
+   "ci_hi": 0.0286,
+   "significant": false
+  }
+ ],
+ "per_query": [
+  {
+   "qid": "prot_0025_06",
+   "bm25|colloquial": null,
+   "bm25|formal": 6,
+   "bge_m3_zeroshot|colloquial": 2,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 3,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0464_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "lawy_0363_01",
+   "bm25|colloquial": null,
+   "bm25|formal": 9,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 4,
+   "bge_m3_acttitle|colloquial": 5,
+   "bge_m3_acttitle|formal": 12
+  },
+  {
+   "qid": "prot_0001_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 7,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 11,
+   "bge_m3_acttitle|formal": 4
+  },
+  {
+   "qid": "lawy_0350_01",
+   "bm25|colloquial": null,
+   "bm25|formal": 22,
+   "bge_m3_zeroshot|colloquial": 6,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 6,
+   "bge_m3_acttitle|formal": 2
+  },
+  {
+   "qid": "prot_0114_10",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 8,
+   "bge_m3_zeroshot|formal": 3,
+   "bge_m3_acttitle|colloquial": 14,
+   "bge_m3_acttitle|formal": 9
+  },
+  {
+   "qid": "prot_0105_03",
+   "bm25|colloquial": 4,
+   "bm25|formal": 4,
+   "bge_m3_zeroshot|colloquial": 6,
+   "bge_m3_zeroshot|formal": 33,
+   "bge_m3_acttitle|colloquial": 6,
+   "bge_m3_acttitle|formal": 15
+  },
+  {
+   "qid": "prot_0121_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 9,
+   "bge_m3_zeroshot|formal": 9,
+   "bge_m3_acttitle|colloquial": 37,
+   "bge_m3_acttitle|formal": 61
+  },
+  {
+   "qid": "prot_0103_03",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 2,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 7,
+   "bge_m3_acttitle|formal": 7
+  },
+  {
+   "qid": "prot_0005_04",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 116,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": 139,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "lawy_0409_01",
+   "bm25|colloquial": 55,
+   "bm25|formal": 33,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 3,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0005_03",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 24,
+   "bge_m3_zeroshot|formal": 57,
+   "bge_m3_acttitle|colloquial": 40,
+   "bge_m3_acttitle|formal": 113
+  },
+  {
+   "qid": "prot_0018_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0017_03",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 32,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 21,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0105_04",
+   "bm25|colloquial": 49,
+   "bm25|formal": 7,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 4,
+   "bge_m3_acttitle|colloquial": 4,
+   "bge_m3_acttitle|formal": 4
+  },
+  {
+   "qid": "lawy_0424_01",
+   "bm25|colloquial": 9,
+   "bm25|formal": 4,
+   "bge_m3_zeroshot|colloquial": 6,
+   "bge_m3_zeroshot|formal": 6,
+   "bge_m3_acttitle|colloquial": 2,
+   "bge_m3_acttitle|formal": 4
+  },
+  {
+   "qid": "prot_0032_01",
+   "bm25|colloquial": null,
+   "bm25|formal": 48,
+   "bge_m3_zeroshot|colloquial": 28,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 36,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0354_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 15,
+   "bge_m3_acttitle|colloquial": 3,
+   "bge_m3_acttitle|formal": 40
+  },
+  {
+   "qid": "prot_0018_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 24,
+   "bge_m3_zeroshot|formal": 11,
+   "bge_m3_acttitle|colloquial": 46,
+   "bge_m3_acttitle|formal": 19
+  },
+  {
+   "qid": "prot_0032_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 10,
+   "bge_m3_zeroshot|formal": 18,
+   "bge_m3_acttitle|colloquial": 28,
+   "bge_m3_acttitle|formal": 30
+  },
+  {
+   "qid": "prot_0037_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "lawy_0420_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0008_06",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 9,
+   "bge_m3_zeroshot|formal": 11,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 3
+  },
+  {
+   "qid": "dail_0631_02",
+   "bm25|colloquial": 61,
+   "bm25|formal": 2,
+   "bge_m3_zeroshot|colloquial": 2,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0138_01",
+   "bm25|colloquial": null,
+   "bm25|formal": 41,
+   "bge_m3_zeroshot|colloquial": 5,
+   "bge_m3_zeroshot|formal": 6,
+   "bge_m3_acttitle|colloquial": 4,
+   "bge_m3_acttitle|formal": 2
+  },
+  {
+   "qid": "lawy_0443_01",
+   "bm25|colloquial": 2,
+   "bm25|formal": 13,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0386_01",
+   "bm25|colloquial": 1,
+   "bm25|formal": 1,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0362_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 93,
+   "bge_m3_zeroshot|formal": 10,
+   "bge_m3_acttitle|colloquial": 23,
+   "bge_m3_acttitle|formal": 3
+  },
+  {
+   "qid": "lawy_0303_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "lawy_0382_01",
+   "bm25|colloquial": null,
+   "bm25|formal": 25,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0323_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 169,
+   "bge_m3_zeroshot|formal": 104,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0130_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 163
+  },
+  {
+   "qid": "prot_0136_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "lawy_0413_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 7,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0567_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0041_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 5,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0023_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0135_03",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 163,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0008_03",
+   "bm25|colloquial": 110,
+   "bm25|formal": 192,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0335_01",
+   "bm25|colloquial": 34,
+   "bm25|formal": 14,
+   "bge_m3_zeroshot|colloquial": 15,
+   "bge_m3_zeroshot|formal": 23,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0138_02",
+   "bm25|colloquial": 3,
+   "bm25|formal": 2,
+   "bge_m3_zeroshot|colloquial": 5,
+   "bge_m3_zeroshot|formal": 4,
+   "bge_m3_acttitle|colloquial": 2,
+   "bge_m3_acttitle|formal": 3
+  },
+  {
+   "qid": "prot_0102_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 11,
+   "bge_m3_zeroshot|formal": 9,
+   "bge_m3_acttitle|colloquial": 7,
+   "bge_m3_acttitle|formal": 7
+  },
+  {
+   "qid": "prot_0093_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 31,
+   "bge_m3_zeroshot|formal": 43,
+   "bge_m3_acttitle|colloquial": 52,
+   "bge_m3_acttitle|formal": 86
+  },
+  {
+   "qid": "prot_0032_05",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0111_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 4,
+   "bge_m3_zeroshot|formal": 61,
+   "bge_m3_acttitle|colloquial": 3,
+   "bge_m3_acttitle|formal": 42
+  },
+  {
+   "qid": "lawy_0317_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": 182
+  },
+  {
+   "qid": "lawy_0500_01",
+   "bm25|colloquial": 1,
+   "bm25|formal": 3,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0361_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 6,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 22
+  },
+  {
+   "qid": "ajke_0156_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "prot_0002_02",
+   "bm25|colloquial": 1,
+   "bm25|formal": 10,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 3,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 7
+  },
+  {
+   "qid": "lawy_0210_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 3,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 3
+  },
+  {
+   "qid": "prot_0103_02",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 4,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 4,
+   "bge_m3_acttitle|formal": 2
+  },
+  {
+   "qid": "lawy_0563_01",
+   "bm25|colloquial": null,
+   "bm25|formal": 159,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0100_07",
+   "bm25|colloquial": 9,
+   "bm25|formal": 16,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 2,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0376_01",
+   "bm25|colloquial": 8,
+   "bm25|formal": 4,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 2,
+   "bge_m3_acttitle|colloquial": 2,
+   "bge_m3_acttitle|formal": 3
+  },
+  {
+   "qid": "prot_0025_05",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": 140,
+   "bge_m3_acttitle|colloquial": 184,
+   "bge_m3_acttitle|formal": 89
+  },
+  {
+   "qid": "lawy_0220_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "ajke_0164_02",
+   "bm25|colloquial": 9,
+   "bm25|formal": 36,
+   "bge_m3_zeroshot|colloquial": 3,
+   "bge_m3_zeroshot|formal": 8,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 6
+  },
+  {
+   "qid": "lawy_0387_01",
+   "bm25|colloquial": 14,
+   "bm25|formal": 9,
+   "bge_m3_zeroshot|colloquial": 5,
+   "bge_m3_zeroshot|formal": 3,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0223_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 20,
+   "bge_m3_zeroshot|formal": 15,
+   "bge_m3_acttitle|colloquial": 4,
+   "bge_m3_acttitle|formal": 5
+  },
+  {
+   "qid": "prot_0127_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 4,
+   "bge_m3_zeroshot|formal": 10,
+   "bge_m3_acttitle|colloquial": 3,
+   "bge_m3_acttitle|formal": 5
+  },
+  {
+   "qid": "lawy_0371_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 12,
+   "bge_m3_zeroshot|formal": 22,
+   "bge_m3_acttitle|colloquial": 17,
+   "bge_m3_acttitle|formal": 23
+  },
+  {
+   "qid": "lawy_0568_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 130,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": 162,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "ajke_0144_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0100_06",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": 135,
+   "bge_m3_acttitle|colloquial": 12,
+   "bge_m3_acttitle|formal": 9
+  },
+  {
+   "qid": "lawy_0403_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 1,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 1,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "lawy_0445_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 2,
+   "bge_m3_zeroshot|formal": 1,
+   "bge_m3_acttitle|colloquial": 2,
+   "bge_m3_acttitle|formal": 1
+  },
+  {
+   "qid": "prot_0136_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 8,
+   "bge_m3_zeroshot|formal": 4,
+   "bge_m3_acttitle|colloquial": 11,
+   "bge_m3_acttitle|formal": 10
+  },
+  {
+   "qid": "prot_0011_04",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": null,
+   "bge_m3_zeroshot|formal": null,
+   "bge_m3_acttitle|colloquial": null,
+   "bge_m3_acttitle|formal": null
+  },
+  {
+   "qid": "lawy_0212_01",
+   "bm25|colloquial": null,
+   "bm25|formal": null,
+   "bge_m3_zeroshot|colloquial": 6,
+   "bge_m3_zeroshot|formal": 60,
+   "bge_m3_acttitle|colloquial": 20,
+   "bge_m3_acttitle|formal": null
+  }
+ ]
+}

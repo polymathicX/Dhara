@@ -2,9 +2,13 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## BLP 2027 research handoff
+
+For a request naming **Sarwad, Sorup or Sifat**, or work on the BLP paper, read [docs/research/HANDOFF.md](docs/research/HANDOFF.md) first and follow the named member's workstream. The [December team plan](docs/research/BLP_2027_TEAM_PLAN.md) defines the current research question, experiments and milestones. Update the member's workstream log with validated outputs and the next task. The historical coursework specification below remains useful for implementation details.
+
 ## Project status
 
-**Greenfield.** The repository contains `docs/`, `README.md`, and `AGENTS.md` — no `src/`, `scripts/`, or data yet. The two documents under `docs/` are the authoritative spec:
+The course implementation is complete. The following original specifications describe its intended architecture and contracts:
 
 - [docs/Dhara_Proposal.md](docs/Dhara_Proposal.md) — the *why*: problem framing, scope, evaluation plan, ethics.
 - [docs/Dhara_Implementation_Guide.md](docs/Dhara_Implementation_Guide.md) — the *how*: repo layout, schemas, per-phase owners, model configs, week-by-week gates.

@@ -1,0 +1,2 @@
+system,auroc,top1_correct,aurc,acc@cov0.2,acc@cov0.4,acc@cov0.6,acc@cov0.8,acc@cov1.0
+gemma2,0.4867,0.1396,0.8153,0.2182,0.1719,0.148,0.1403,0.1214

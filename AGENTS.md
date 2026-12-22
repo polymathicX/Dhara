@@ -1,14 +1,18 @@
 # Repository Guidelines
 
+## BLP 2027 research handoff
+
+For requests from **Sarwad, Sorup or Sifat**, or any task about the BLP paper, start at [the team handoff](docs/research/HANDOFF.md). Identify the named member's workstream, read its current milestone and deliverables, then follow the [current research plan](docs/research/BLP_2027_TEAM_PLAN.md). Resume the first incomplete task within that member's ownership. Update the member's workstream log with actual artifacts, validation and the next task before ending a work session. The December research plan governs the workshop study and supersedes earlier coursework research hypotheses.
+
 ## Project Structure & Module Organization
 
-The repository currently contains the proposal and implementation specification under `docs/`. Read both before introducing code or data contracts.
+The proposal and implementation specification are under `docs/`. Consult the relevant sections before introducing code or data contracts. The implemented retrieval system, frozen data, research scripts and results already exist.
 
 The planned layout is `src/dhara/` for reusable Python modules, `src/app/` for Gradio, and `scripts/` for thin numbered CLIs. Put tests in `tests/`, exploration in `notebooks/`, configuration in `configs/`, and metrics in `results/`. Raw downloads belong in `data/raw/`; versioned JSONL artifacts belong in `data/processed/`.
 
 ## Build, Test, and Development Commands
 
-There is no executable environment or test suite yet. When bootstrapping the implementation, document commands in `README.md` and keep these expected workflows working:
+Use the existing environment and test suite. Document commands in `README.md` and keep these expected workflows working:
 
 ```bash
 python -m venv .venv

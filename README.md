@@ -2,11 +2,12 @@
 
 A Bangla legal retrieval system for citizen services.
 
-Dhara takes a plain-Bangla citizen question and returns the exact law section (ধারা), with its
-official citation, that answers it. The research claim: a lexical gap separates colloquial
-citizen phrasing from formal legal Bangla — and roughly 60% of the answers citizens actually
-need live in **English-only** Acts a Bangla-only model cannot represent at all. Domain
-fine-tuning is tested against that gap specifically, not against a generic benchmark.
+Dhara retrieves statutory provisions (ধারা) and their official citations from plain-Bangla
+citizen questions. The research investigates how everyday wording, legal terminology,
+question organization and language affect evidence recovery in a mixed Bangla/English corpus.
+In the current legacy evaluation, 301 of 480 answerable items have English-only designated
+reference targets. The proposed study tests the underlying linguistic effects with controlled
+question variants.
 
 **Status: built.** Corpus, annotation, classification, sequence tagging, and retrieval
 fine-tuning are all done — see [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for the full
@@ -14,20 +15,43 @@ narrative and every cited number, [docs/DEFENSE_PREP.md](docs/DEFENSE_PREP.md) f
 defense-oriented cheat sheet, and [DECISIONS.md](DECISIONS.md) for the dated decision log. This
 README is the short version.
 
-## Headline result
+## BLP 2027 research
+
+The current research plan centers on paired Bangla query transformations and explains failures
+at the Act-discovery, candidate-retrieval and provision-ranking stages. Sarwad, Sorup and Sifat
+will follow the [three-person team plan](docs/research/BLP_2027_TEAM_PLAN.md).
+
+- **Team members and their coding agents:** [Start your assigned work here](docs/research/HANDOFF.md).
+- [Research gap and related work](docs/research/BLP_2027_RELATED_WORK_AND_DESIGN.md)
+- [Research artifacts, experiments and reproduction](docs/research/README.md)
+- [Manuscript claim register](docs/research/blp-2027-claims.md)
+- [Workshop requirements](docs/research/blp-2027-official-requirements.md)
+
+Exploratory results illustrate the problem. Direct BGE-M3 with Act titles reaches 35.42% Hit@10
+over 480 legacy answerable questions, while the same encoder on 132 mapped source-controlled
+stems reaches 78.03%. Fusion with EmbeddingGemma 2 reaches 40.63% Hit@10 and 29.41% true Recall@10
+on the legacy pool. The question populations differ, and these observations motivate the paired
+evaluation. See the [research plan](docs/research/BLP_2027_TEAM_PLAN.md#2-what-the-measurements-already-tell-us)
+for the complete evidence and limitations.
+
+## Course project results (historical)
+
+The original course reports used `Recall@k` for any-hit success. The following table uses
+Hit@k for those measures. Current research distinguishes any-hit success from multi-provision
+recall.
 
 | stage | metric | value |
 |---|---|---|
-| BM25 (lexical floor) | Recall@10 | 0.067 (0% on English-only-Act gold) |
-| Word2Vec (self-trained, as retriever) | Recall@10 | 0.029 |
-| Zero-shot BGE-m3 (locked control) | Recall@10 | 0.324 (480-pool) / 0.472 (n=36 test) |
-| **Fine-tuned BGE-m3 + LoRA (v6, final)** | **Recall@10** | **0.500** (test), **+8.3pt on English-target slice** |
+| BM25 (lexical floor) | Hit@10 | 0.067 (0% on English-only-Act gold) |
+| Word2Vec (self-trained, as retriever) | Hit@10 | 0.029 |
+| Zero-shot BGE-m3 (locked control) | Hit@10 | 0.324 (480-pool) / 0.472 (n=36 test) |
+| **Fine-tuned BGE-m3 + LoRA (v6, final)** | **Hit@10** | **0.500** (test), **+8.3pt on English-target slice** |
 | Classification, Logistic Regression (best, human-only) | macro-F1 | 0.343 |
 | Sequence tagger, ACT / PARTY tags | entity F1 | 0.857 / 0.627 |
 
-The claim this project stands or falls on: fine-tuning moved English-target test Recall@10 by
-+8.3 points (0.333→0.417) — the exact slice the cross-lingual-gap thesis predicts should be
-hardest to move. Full ladder, significance tests, and every ablation are in the project report.
+The small original test suggests a possible fine-tuning benefit on English-target questions.
+The paired comparison in the [current claim register](docs/research/blp-2027-claims.md) limits
+the strength of this conclusion. Full historical experiments and ablations are in the project report.
 
 ## Problem statement
 
@@ -39,10 +63,9 @@ The matching legal language is structured around formal phrasing such as:
 
 > গ্রেপ্তার ও আটক সম্পর্কে রক্ষাকবচ
 
-This is a semantic mismatch, not a spelling problem — real citizen questions share **zero**
-content words with their answer provision at the median (measured, not assumed). It is not
-trivial keyword matching, and a large share of the answers citizens need exist only in
-English-only Acts, so it is not a monolingual problem either.
+The earlier analysis measured a median of zero shared content words between collected citizen
+questions and their designated provision text. This describes lexical overlap in the sample.
+The mixed target languages and varied query phrasing motivate the controlled BLP study.
 
 ## Scope
 
@@ -308,14 +331,16 @@ python -m pip install -r requirements.txt
 pip install git+https://github.com/csebuetnlp/normalizer
 ```
 
-Compute target is a Colab/Kaggle T4; nothing here needs more.
+The course experiments target Colab/Kaggle T4. The current research starts on a cached CPU
+index. Selected replication or adaptation experiments may use GPU runtimes.
 
 ## Commands
 
 See [CLAUDE.md](CLAUDE.md)'s "Commands" section for the current, accurate script list — corpus
 build, annotation merge, dense-index evaluation, the synthetic-training-data chain, hard-negative
-mining, and diagnostics (hubness audit, rerank scoring, question-diversity). Every citable number
-comes out of `scripts/13_eval_dense_index.py` + `scripts/18_compare_runs.py`, never hand-typed.
+mining, and diagnostics (hubness audit, rerank scoring, question-diversity). Course retrieval
+metrics use `scripts/13_eval_dense_index.py` and `scripts/18_compare_runs.py`. New BLP metrics
+and their generating scripts are indexed in [docs/research/README.md](docs/research/README.md).
 
 ```bash
 python -m src.app.app   # Gradio demo — Search / Law Corpus / Gold Q&A
@@ -355,6 +380,10 @@ results and a raised abstention threshold — framing only, never a change to ra
 Two credited members: Sarwad and Iftiaq. Role-based file ownership (normalize/scrape/schema;
 synth/negatives; metrics/evaluate/classical retrievers; biencoder/rerank/service/app) is recorded
 in CLAUDE.md; `DECISIONS.md` is the running log of who decided what and why.
+
+The proposed BLP research team comprises Sarwad (research and method), Sorup (data and review),
+and Sifat (evaluation and reproducibility). See the [team plan](docs/research/BLP_2027_TEAM_PLAN.md#5-work-allocation)
+for weekly responsibilities and the process for assigning publication credit.
 
 ## Documentation map
 

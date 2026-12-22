@@ -1,0 +1,160 @@
+{
+ "built_by": "scripts/79_gold_audits.py",
+ "label_shape": {
+  "n_gold": 552,
+  "n_answerable": 480,
+  "provisions_per_answerable": {
+   "1": 175,
+   "2": 218,
+   "3": 87
+  },
+  "acts_per_answerable": {
+   "1": 273,
+   "2": 180,
+   "3": 27
+  },
+  "resolution": {
+   "single_verified_annotation": 512,
+   "annotator_agreement": 22,
+   "llm_adjudication": 18
+  },
+  "n_annotators_per_row": {
+   "1": 512,
+   "2": 40
+  },
+  "llm_adjudicated_qids": [
+   "prot_0004_04",
+   "prot_0009_01",
+   "prot_0014_02",
+   "prot_0043_01",
+   "prot_0045_04",
+   "prot_0046_04",
+   "prot_0048_03",
+   "prot_0055_01",
+   "prot_0058_01",
+   "prot_0065_06",
+   "prot_0069_04",
+   "prot_0085_05",
+   "prot_0108_05",
+   "prot_0109_03",
+   "prot_0111_06",
+   "prot_0112_04",
+   "prot_0115_02",
+   "prot_0135_02"
+  ],
+  "annotation_mode": {
+   "assisted": 552
+  },
+  "answer_source": {
+   "own_search": 461,
+   "none": 72,
+   "candidate": 19
+  },
+  "register": {
+   "colloquial": 511,
+   "formal": 41
+  }
+ },
+ "advocate_agreement": {
+  "answerable_with_reply": 306,
+  "reply_names_act": 207,
+  "reply_cites_statute_year": 59,
+  "year_match": 39,
+  "title_word_match": 6,
+  "gold_act_consistent_with_reply": 40,
+  "reply_names_act_but_no_statute_year": 148,
+  "gold_act_not_in_reply": 19,
+  "reply_names_no_act": 99,
+  "footer_years_excluded": [
+   "2021"
+  ],
+  "consistency_rate_among_replies_citing_a_year": 0.678,
+  "method": "reply cites a statute year (footer years excluded); gold Act counted consistent if one of its years appears or >=2 distinctive title words appear. Replies transliterate English Act names into Bangla script, so title matching under-counts; successor laws (e.g. Family Courts Ordinance 1985 -> Family Courts Act 2023) count as disagreement. Heuristic lower bound; annotators could read the reply, so consistency, not independent agreement.",
+  "disagreement_qids": [
+   "ajke_0159_01",
+   "ajke_0189_01",
+   "prot_0042_02",
+   "prot_0047_05",
+   "prot_0050_02",
+   "prot_0056_03",
+   "prot_0058_04",
+   "prot_0064_01",
+   "prot_0064_03",
+   "prot_0073_06",
+   "prot_0077_01",
+   "prot_0079_03",
+   "prot_0080_01",
+   "prot_0089_01",
+   "prot_0091_01",
+   "prot_0091_03",
+   "prot_0092_01",
+   "prot_0094_01",
+   "prot_0096_01"
+  ]
+ },
+ "near_duplicates_within_gold": {
+  "threshold_char_tfidf_cosine": 0.8,
+  "n_pairs": 1,
+  "pairs": [
+   [
+    "prot_0035_01",
+    "prot_0037_08",
+    0.817
+   ]
+  ]
+ },
+ "heldout_vs_v6_train_similarity": {
+  "n_heldout": 72,
+  "n_train": 4035,
+  "max_cosine_per_heldout_quantiles": {
+   "0.5": 0.276,
+   "0.9": 0.341,
+   "0.99": 0.499,
+   "1.0": 0.539
+  },
+  "pairs_ge_0.6": []
+ },
+ "pii_scan_release_v2": {
+  "n_rows": 552,
+  "hits": {},
+  "pii_removed_field": {
+   "no": 388,
+   "yes": 164
+  },
+  "note": "regex only; person names and addresses need a human pass"
+ },
+ "release_consistency": {
+  "rows_in_release_not_in_gold": [],
+  "domain_mismatch_count": 353,
+  "release_domains": {
+   "other": 363,
+   "labour": 54,
+   "money_recovery": 6,
+   "women_children": 47,
+   "criminal_procedure": 17,
+   "consumer": 16,
+   "land": 25,
+   "constitutional": 3,
+   "civil_registration": 2,
+   "cybercrime": 5,
+   "family": 7,
+   "local_government": 4,
+   "tenancy": 1,
+   "road_transport": 2
+  },
+  "gold_v3_domains": {
+   "consumer": 13,
+   "family": 243,
+   "other": 119,
+   "cybercrime": 7,
+   "money_recovery": 6,
+   "criminal_procedure": 47,
+   "land": 59,
+   "civil_registration": 4,
+   "women_children": 33,
+   "labour": 18,
+   "constitutional": 2,
+   "road_transport": 1
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "checkpoint": "google/embeddinggemma-2",
+  "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+  "text_only": true,
+  "max_seq_length": 512,
+  "dim": 768,
+  "normalized": true,
+  "document_template": "title: provision_title_bn (or none) | text: text_bn",
+  "query_prompt": "SearchQuery",
+  "dtype": "float32",
+  "device": "cpu",
+  "batch_size": 8,
+  "shard_size": 256,
+  "torch": "2.13.0+cpu",
+  "transformers": "5.27.1",
+  "sentence_transformers": "6.3.0",
+  "inputs_sha256": {
+    "corpus_v1.jsonl": "e314ab99f861a6bbec01b22071e8c376c3eefeb1d5ff544fd5a8037243a3d144",
+    "probe_questions_v2.jsonl": "e695b51ac4aa445e95638a602f9ed3059c935442be297c18a92e9eb583d53e11",
+    "gold_verified_v3.jsonl": "281a2c2562f5ec163f3c476841914062055e24dd7364240ccedebc64b8357a9f"
+  },
+  "sample_size": 64,
+  "sample_seed": 0,
+  "elapsed_seconds": 22.09886220000044,
+  "docs_per_second": 2.8960767038946797,
+  "estimated_full_corpus_hours": 3.787115777364659,
+  "corpus_count": 39484,
+  "accuracy_measured": false
+}

@@ -1,0 +1,11 @@
+# Working-tree line endings for byte-hashed legacy and BLP research inputs.
+# Preserve these on all platforms so recorded SHA-256 checks remain reproducible.
+data/processed/probe_questions_v2.jsonl text eol=crlf
+data/processed/gold_verified_v3.jsonl text eol=crlf
+data/processed/annotation_ai_review_v1.jsonl text eol=lf
+data/processed/mahadi_control_provision_map_v1.jsonl text eol=crlf
+results/runs/bge_acttitle_candidates_v1.json text eol=lf
+results/runs/cpu_preflight_20261217.json text eol=crlf
+results/embeddinggemma2_standalone_results_v1/**/*.json text eol=lf
+results/embeddinggemma2_standalone_results_v1/**/*.csv text eol=crlf
+results/hybrid_rerank_v1_qwen_results/** text eol=lf
