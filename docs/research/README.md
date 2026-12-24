@@ -5,6 +5,7 @@
 - [Team handoff and starter prompts](HANDOFF.md) — named workstreams, starting commands and progress logs.
 - [Team plan and milestone schedule](BLP_2027_TEAM_PLAN.md) — research question, gap, controlled evaluation, owners, experiments and submission gates.
 - [Related work and experimental design](BLP_2027_RELATED_WORK_AND_DESIGN.md) — primary literature and reviewer objections.
+- [Novelty matrix](BLP_2027_NOVELTY_MATRIX.md) — closest studies, what each leaves open, and claims to avoid.
 - [Claim and evidence register](blp-2027-claims.md) — existing evidence and limits on manuscript claims.
 - [Proposed control split](../../results/runs/blp_control_group_split_v1.json) — development and future evaluation grouped by reference, with prior exposure recorded.
 
@@ -21,6 +22,8 @@ All current recorded experiments are exploratory. The planned controlled cue stu
 | Development translation and Act oracle | [86](../../scripts/86_development_retrieval_diagnostic.py) | [Run](../../results/runs/development_retrieval_diagnostic_v1.json) |
 | External source mapping and baseline | [92, fetch](../../scripts/92_fetch_mahadi_control.py), [87, map](../../scripts/87_map_external_legal_control.py), [88, evaluate](../../scripts/88_external_control_baseline.py), [89, compare](../../scripts/89_compare_control_and_citizen.py) | [Mapping](../../data/processed/mahadi_control_provision_map_v1.jsonl), [Mapping report](../../results/runs/mahadi_control_mapping_v1.json), [Baseline](../../results/runs/mahadi_control_baseline_v1.json), [Comparison](../../results/runs/citation_control_comparison_v1.json) |
 | Grouped future-variant assignment | [90](../../scripts/90_split_blp_controls.py) | [Proposed group split](../../results/runs/blp_control_group_split_v1.json) |
+| Pilots behind protocol v2 | [94](../../scripts/94_question_shape_pilot.py), [95](../../scripts/95_gap_decomposition.py), [96](../../scripts/96_oracle_cue_ladder.py) | [Question shape](../../results/runs/question_shape_pilot_v1.json), [Gap decomposition](../../results/runs/gap_decomposition_v1.json), [Oracle cue ladder](../../results/runs/oracle_cue_ladder_v1.json) |
+| Cue study runner | [97](../../scripts/97_run_cue_study.py), [protocol](../../configs/blp_cue_study_v2.json) | No study results yet |
 | Provisional AI citation audit | [93](../../scripts/93_validate_ai_review.py) | [Review proposals](../../data/processed/annotation_ai_review_v1.jsonl), [Integrity report](../../results/runs/annotation_ai_review_validation_v1.json) |
 
 Run the following commands from the repository root to fetch the public external source, verify it and reproduce the group assignment.

@@ -2,6 +2,12 @@
 
 The workshop study asks which changes in everyday Bangla wording, legal terminology, organization and language affect retrieval of the same designated provision. Work from the [team plan](BLP_2027_TEAM_PLAN.md), which specifies the hypotheses, experiment IDs, milestones and evaluation safeguards. [Related work](BLP_2027_RELATED_WORK_AND_DESIGN.md) establishes the proposed contribution and closest prior research.
 
+> **Read first, 25 December: protocol v2 is proposed and needs review by Sorup and Sifat.** Question variants are now C0–C3, CF and E0, not V0–V5. Where a workstream page still says V0–V4, use [section 3.2 of the plan](BLP_2027_TEAM_PLAN.md#32-controlled-question-variants).
+>
+> - **Sorup:** draft C1, C2 and C3 for the first 12 development items, and check the 26 rows of [`citizen_reply_citations_v1.jsonl`](../../data/processed/citizen_reply_citations_v1.jsonl) against the published replies. Variant rows use the fields listed in [`blp_cue_study_v2.json`](../../configs/blp_cue_study_v2.json); [`cue_study_toy.jsonl`](../../tests/fixtures/cue_study_toy.jsonl) is an example.
+> - **Sifat:** audit the statistics in [`97_run_cue_study.py`](../../scripts/97_run_cue_study.py) (cluster bootstrap, cluster sign-flip test, Holm) and reproduce [`95_gap_decomposition.py`](../../scripts/95_gap_decomposition.py) with a new `--out`.
+> - **Everyone:** if you cloned before 25 December, pull again. `src/dhara/models/` was missing from GitHub because of a `.gitignore` mistake, so the demo and two training scripts could not run.
+
 ## Find your workstream
 
 | Member | Owns | Start and resume here |
