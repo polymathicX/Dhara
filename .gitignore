@@ -3,7 +3,8 @@ data/raw/
 data/interim/
 data/external/
 data/processed/*_verbatim*
-models/
+# Anchored: an unanchored rule also hid the source package src/dhara/models/.
+/models/
 *.bin
 *.safetensors
 *.pt
