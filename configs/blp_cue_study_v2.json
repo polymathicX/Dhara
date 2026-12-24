@@ -1,0 +1,40 @@
+{
+  "protocol_id": "blp_cue_study_v2",
+  "status": "draft_pending_team_review",
+  "method_locked": false,
+  "research_question": "When an everyday Bangla question describes events without naming the legal issue, how much retrieval is lost, and how much does stating that issue recover?",
+  "retrievers": {
+    "dense": {
+      "model": "BAAI/bge-m3",
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "index": "models/index_bge_m3_acttitle_v1",
+      "max_seq_length": 512,
+      "query_template": "{question}"
+    },
+    "bm25": {"k1": 0.9, "b": 0.4, "text": "normalize.aggressive via BM25Retriever"}
+  },
+  "corpus_sha256": "e314ab99f861a6bbec01b22071e8c376c3eefeb1d5ff544fd5a8037243a3d144",
+  "budgets": {"candidate_provisions": 100, "displayed_provisions": 10},
+  "conditions": {
+    "C0": "Issue explicit: the published stem in Bangla. Legal issue named, no Act or section.",
+    "C1": "Events only: the same facts and request as a person would tell them, legal issue not named.",
+    "C2": "C1 plus one sentence stating the issue in everyday words.",
+    "C3": "C1 plus one sentence stating the issue in legal terms.",
+    "CF": "C1 plus the C3 issue sentence of a different item with a different Act (foil). Built by script.",
+    "E0": "Faithful English translation of C0. Secondary."
+  },
+  "identifier_free_conditions": ["C0", "C1", "C2", "C3", "CF", "E0"],
+  "primary_endpoint": "nDCG@10",
+  "primary_contrasts": [["C1", "C0"], ["C3", "C1"]],
+  "secondary_contrasts": [["C2", "C1"], ["C3", "CF"], ["C3", "C2"], ["E0", "C0"]],
+  "statistics": {
+    "interval": "95% bootstrap, 10000 resamples of clusters, seed 0",
+    "cluster": "designated provision group (control), source case (citizen)",
+    "multiplicity": "Holm over the two primary contrasts"
+  },
+  "variant_record": {
+    "required": ["item_id", "condition", "question", "gold_provision_ids", "cluster_id", "partition", "review_status"],
+    "partition": ["toy", "development", "future_evaluation"],
+    "review_status": ["draft", "reviewed", "rejected"]
+  }
+}
