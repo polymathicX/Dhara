@@ -18,9 +18,9 @@ Use the existing environment and test suite. Document commands in `README.md` an
 python -m venv .venv
 python -m pip install -r requirements.txt
 python scripts/02_scrape.py --acts 3 --out data/raw/
-python scripts/09_run_eval.py --corpus data/processed/corpus_toy.jsonl --gold data/processed/gold_toy.jsonl --retriever bm25
-python src/app/app.py
-pytest
+python scripts/97_run_cue_study.py --variants tests/fixtures/cue_study_toy.jsonl --partition toy --allow-draft --run-id my_toy_run
+python -m src.app.app
+python -m pytest -q
 ```
 
 Run scripts from the repository root so paths resolve consistently.

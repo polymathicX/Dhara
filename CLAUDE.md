@@ -6,28 +6,30 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 For a request naming **Sarwad, Sorup or Sifat**, or work on the BLP paper, read [docs/research/HANDOFF.md](docs/research/HANDOFF.md) first and follow the named member's workstream. The [December team plan](docs/research/BLP_2027_TEAM_PLAN.md) defines the current research question, experiments and milestones. Update the member's workstream log with validated outputs and the next task. The historical coursework specification below remains useful for implementation details.
 
+The study compares paired versions of the same question (conditions C0–C3, CF, E0 in `configs/blp_cue_study_v2.json`). Before proposing an experiment, check [the novelty matrix](docs/research/BLP_2027_NOVELTY_MATRIX.md) and the table of existing results in section 2 of the team plan. Already measured, with no gain: equal-weight BM25 fusion, Qwen reranking, translating the question to English, formal rewriting, predicted-Act centroids, extracting only the question sentence, and splitting into sentences.
+
 ## Project status
 
-The course implementation is complete. The following original specifications describe its intended architecture and contracts:
+The course system is finished and served by the Gradio demo. Current work is the BLP 2027 paper. Two older documents explain the original design:
 
-- [docs/Dhara_Proposal.md](docs/Dhara_Proposal.md) — the *why*: problem framing, scope, evaluation plan, ethics.
-- [docs/Dhara_Implementation_Guide.md](docs/Dhara_Implementation_Guide.md) — the *how*: repo layout, schemas, per-phase owners, model configs, week-by-week gates.
-
-When building any part of this project, read the corresponding section of the implementation guide first — it specifies file paths, schemas, and hyperparameters that other people's code is written against. Section references below use the guide's `§` numbering.
+- [docs/Dhara_Proposal.md](docs/Dhara_Proposal.md): problem framing, scope, evaluation plan, ethics.
+- [docs/Dhara_Implementation_Guide.md](docs/Dhara_Implementation_Guide.md): schemas and per-phase detail. `§` references below point here. Its file layout and script numbers are out of date; [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) lists the real scripts and marks superseded ones.
 
 ## What Dhara is
 
-A Bangla legal retrieval system: a plain-Bangla citizen question in, the exact law **section (ধারা)** plus its citation out. The research claim is that a *lexical gap* separates colloquial citizen phrasing from formal legal Bangla, and that domain fine-tuning closes it. Everything in the design exists to measure that claim, so evaluation integrity outranks model performance in every tradeoff.
+A Bangla legal retrieval system: a plain-Bangla citizen question in, the exact law **section (ধারা)** plus its citation out. The original claim was that a *lexical gap* separates citizen phrasing from legal Bangla and that fine-tuning closes it. The September 2026 rescoring did not support the second half: v6 is within noise of its template-matched zero-shot control. The current question is how much retrieval depends on the question stating its legal issue. Evaluation integrity outranks model performance in every tradeoff.
 
-Corpus source: the bdlaws portal (structured HTML, no OCR). The scope rule is **frequency in ordinary civilian life**, not tidy legal taxonomy: cover the law people actually collide with. Confirmed domains are family, land, labour, consumer, **cybercrime**, and constitutional; further daily-life domains are under active expansion (see [DECISIONS.md](DECISIONS.md)). Corpus target scales with the domain count — 800–1,200 chunks covered the original four, so a wider scope means a proportionally larger corpus.
-
-There are two audiences for the output. The near one is the course submission in late September / October 2026. The far one is a **conference paper**, which raises the bar on baselines, significance testing, dataset release, and the ethics statement — build for the paper, and the course requirements come free.
+Corpus source: the bdlaws portal (structured HTML, no OCR). The scope rule is **frequency in ordinary civilian life**, not tidy legal taxonomy: cover the law people actually collide with. Confirmed domains are family, land, labour, consumer, **cybercrime**, and constitutional; further daily-life domains are under active expansion (see [DECISIONS.md](DECISIONS.md)). The frozen corpus has 39,484 chunks, 35,938 provisions and 1,227 Acts.
 
 ## Architecture
 
-Query → normalize → **fine-tuned bi-encoder (dense)** → top-50 → cross-encoder rerank → top-3 sections with citations. **BM25 runs alongside as the reported lexical floor, not as a fused input:** equal-weight RRF measured *worse* than dense alone on the full corpus (R@10 0.216 vs 0.324) because BM25 returns 0% relevant candidates on the 60% of questions whose gold answer is an English-only Act, so half of every fused score is noise. Weighted, dense-dominant fusion is an open ablation, not the default (DECISIONS.md 2026-08-31). An intent classifier runs alongside, reported separately; intent-based candidate filtering stays an ablation, never the default path (a wrong intent prediction silently destroys retrieval).
+**Serving path** (`src/app/app.py` → `src/dhara/service.py`): question → `normalize.light` → BGE-m3 v6 bi-encoder → cosine over a prebuilt index → provisions with citations, or abstention below the thresholds in `configs/abstention.json`. There is no reranker in the served path. `Dhara.load()` runs once per process. The domain classifier and tagger (`insights.py`) are display only and never affect ranking.
 
-**The build is organised by course syllabus topic, not by a retrieval ladder.** Read [docs/PIPELINE.md](docs/PIPELINE.md) before building anything — it maps every topic to the artifact in this system that needs it, and explains why each stage exists.
+**Research path**: scripts read a frozen index (`embeddings.npy`, `chunk_ids.json`, `manifest.json`), rank chunks, collapse them to provisions, and write one JSON per run with `per_query`. `scripts/78_unified_benchmark.py` holds the shared scoring functions, which later scripts import by path. An index is only valid with the document template in its manifest; `models/index_bge_m3_acttitle_v1` is the zero-shot control for the BLP study.
+
+**BM25 runs alongside as the reported lexical floor, not as a fused input:** equal-weight RRF measured *worse* than dense alone on the full corpus (R@10 0.216 vs 0.324) because BM25 returns 0% relevant candidates on the 60% of questions whose gold answer is an English-only Act, so half of every fused score is noise. Weighted, dense-dominant fusion is an open ablation, not the default (DECISIONS.md 2026-08-31). Never filter candidates by predicted intent: a wrong prediction silently destroys retrieval.
+
+**The course build was organised by syllabus topic.** [docs/PIPELINE.md](docs/PIPELINE.md) explains why each stage exists.
 
 | Topic | Artifact | Job in the system |
 |---|---|---|
@@ -35,95 +37,54 @@ Query → normalize → **fine-tuned bi-encoder (dense)** → top-50 → cross-e
 | 1 | NB + LogReg on TF-IDF, `VanillaRNNClassifier`, `StackedBiLSTMClassifier` | predict `domain`; generative vs discriminative on identical features |
 | 2 | `BiRNNSequenceLabeler` | tag ACT / SECTION_NO / LEGAL_TERM / PARTY — extracts "১০৩ ধারা" to boost that provision |
 | 3 | `StackedLSTMLanguageModel` | **measuring instrument**: perplexity on colloquial vs formal quantifies the register gap without a retriever |
-| 4 | `Seq2SeqTranslation` | **register** translation, colloquial→formal Bangla, trained on the `PAIR` annotations; used as query reformulation |
+| 4 | `Seq2SeqTranslation` | dropped after R@10 collapsed to 0; code removed (DECISIONS.md 2026-09-19) |
 | 5 | fine-tuned pretrained transformers only | no transformer is written from scratch — Topic 0 answers "explain your embeddings" |
 
 **What the supervisor actually requires** (written guidance, recorded in DECISIONS.md): classification is **not** mandatory — "you are not bound to do classification works, it's an open ended project." The supervised core is the retrieval fine-tuning itself (contrastive learning on labelled question→provision pairs). Topics 1–4 are syllabus demonstrations that earn their place, not requirements. One of generative/discriminative is enough (we keep both; NB is ~20 lines). No GUI required beyond a clear input→output box. Unsupervised clustering "can add value". Data collection **must** be documented.
 
-Build order is Topic 0 → Topic 5 → 3 → 4 → 1 → 2. Topic 5 comes early on purpose: if the central claim fails, find out now.
-
 Two checkpoints, two jobs: `csebuetnlp/banglabert` for classification (ELECTRA, strongest Bangla-specific, needs its own normalizer); a **multilingual** sentence encoder for retrieval, because retrieval must reach the English-only Acts that a Bangla-only model cannot represent.
 
-**BM25 stays but is one row in one table.** It is a TF-IDF-family ranking function, not a language model. It exists because a neural result with no non-neural floor is unpublishable, and because its specific failure — it cannot match a Bangla question to an English provision at all — is one of the things this project measures. Tune `k1`/`b` on dev; an untuned baseline invalidates the comparison. The zero-shot dense control must be locked *before* fine-tuning runs — it is what separates "transformers work" from "our fine-tuning works."
+**BM25 stays but is one row in one table.** It is a TF-IDF-family ranking function, not a language model. It exists because a neural result with no non-neural floor is unpublishable, and because its specific failure — it cannot match a Bangla question to an English provision at all — is one of the things this project measures. Use the dev-tuned `k1=0.9, b=0.4` (`scripts/26_eval_bm25.py`), not the defaults still in `configs/models.yaml`. Compare a fine-tuned model only with a zero-shot index built from the same document template.
 
-## Planned layout (§2.1)
+## What is not in a fresh clone
 
+`models/` (indexes and weights), `data/raw/`, `data/external/`, `data/interim/` and the unzipped corpus are git-ignored. `data/interim/` holds verbatim newspaper text and private question variants; never commit it or quote it in a public file. Restore the corpus once:
+
+```bash
+python -c "import gzip, shutil; s=gzip.open('data/processed/corpus_v1.jsonl.gz','rb'); t=open('data/processed/corpus_v1.jsonl','xb'); shutil.copyfileobj(s,t); t.close(); s.close()"
+python scripts/92_fetch_mahadi_control.py     # pinned external control questions
 ```
-configs/     domains.yaml, models.yaml, paths.yaml, split_overrides.yaml
-data/raw/    scraped HTML — never edited, never committed
-data/processed/  frozen artifacts, JSONL, DO commit these
-src/dhara/   normalize.py schema.py scrape.py section_split.py synth.py
-             negatives.py metrics.py evaluate.py rerank.py classify.py
-             cluster.py service.py retrievers/{base,bm25,word2vec,bilstm,biencoder,hybrid}.py
-src/app/     app.py — Gradio UI
-scripts/     01_survey_acts … 09_run_eval — thin CLIs, one job each
-results/     tables/ figures/ runs/ (one JSON per experiment run)
-```
-
-`.gitignore` must cover `data/raw/`, `data/external/`, `*.bin`, `*.safetensors`, checkpoints. `data/processed/*.jsonl` **is** committed — it is small and it is what makes results reproducible.
 
 ## Commands
 
-Corpus, annotation, the zero-shot control, and the synthetic training set are
-built. Fine-tuning is the next thing to run.
+Run everything from the repository root. On Windows set `PYTHONUTF8=1`, or printing Bangla fails with `UnicodeEncodeError`.
 
 ```bash
-# corpus (done — corpus_v1.jsonl is frozen: 39,484 chunks, 1,227 acts)
-python scripts/02_scrape.py --acts 3 --out data/raw/
-python scripts/03_build_corpus.py --in data/raw/ --out data/processed/corpus_v1.jsonl
+pip install -r requirements.txt
+pip install git+https://github.com/csebuetnlp/normalizer   # only for BanglaBERT
 
-# annotation (done — 794 rows, 552 clean probe questions)
-python scripts/06_make_annotation_sheets.py
-python scripts/08_merge_gold.py
+python -m pytest -q                                        # all tests, no models needed
+python -m pytest -q tests/test_metrics.py                  # one file
+python -m pytest -q tests/test_cue_study.py -k holm        # one test
 
-# evaluation — every citable number comes out of here, with per_query
-python scripts/13_eval_dense_index.py --index models/index_bge_m3_zeroshot_v1 \
-    --run-id bge_m3_zeroshot
-python scripts/18_compare_runs.py --a results/runs/<new>.json \
-    --b results/runs/bge_m3_zeroshot.json      # paired bootstrap CI on the difference
+python -m src.app.app                                      # demo; needs models/ locally
 
-# synthetic training data — replay the whole chain in four commands
-python scripts/14_generate_questions.py         # → synth_questions_v1.jsonl
-python scripts/15_overlap_audit.py              # §5.3 — decides which tiers are usable
-python scripts/16_split_training.py             # topic-disjoint split + leakage assertions
-python scripts/17_mine_negatives.py --variant strict   # ranks 5-30 from the dense index
+# BLP study: score question variants (30 s for the toy file)
+python scripts/97_run_cue_study.py --variants tests/fixtures/cue_study_toy.jsonl \
+    --partition toy --allow-draft --run-id my_toy_run
 
-python scripts/19_build_exclusions.py           # repealed provisions, for index + serving
-
-# diagnosis — these exist because aggregate recall could not see the failures
-python scripts/20_hubness_audit.py --a <index> --a-id <id>     --b models/index_bge_m3_zeroshot_v1 --b-id bge_m3_zeroshot   # query-space hubness
-python scripts/21_eval_rerank.py --rerank <file> --run-id <id>   # score a reranked list
-python scripts/22_question_diversity.py --structural-only        # question-set shape, CPU
-
-python -m src.app.app                           # Gradio demo (not built yet)
+# score any index on the legacy 480 questions, with paired intervals
+python scripts/78_unified_benchmark.py --system a=models/<index> --system b=models/<index> \
+    --compare a:b --run-id <new_id>
 ```
 
-Two Colab notebooks: `colab_bge_m3_finetune.ipynb` (the fine-tuning arm) and
-`colab_acttitle_and_rerank.ipynb` (Act-title documents + cross-encoder rerank,
-neither of which needs training). Both write artifacts in the exact layout the
-in-repo scoring scripts read, so every rung is scored by identical code.
-
-Fine-tuning runs on a T4 via `notebooks/colab_bge_m3_finetune.ipynb`; it writes
-an index in the exact layout `13_eval_dense_index.py` reads, so both arms of the
-headline comparison are scored by identical code.
-
-**Script numbering has drifted from the guide.** `04`/`05` in the guide's plan
-are `14`/`17` here, and the guide's `09_run_eval` is `13` + `18`. The guide's §
-references are still the authority on *what* each stage must do.
-
-Install: `pip install -r requirements.txt`, then separately (not on PyPI, required if using BanglaBERT):
-
-```bash
-pip install git+https://github.com/csebuetnlp/normalizer
-```
-
-Compute target is a Colab/Kaggle T4; nothing here needs more.
+There is no linter or build step. Run outputs are frozen, and scripts from 78 on refuse to overwrite `results/runs/*.json`, so choose a new run ID. Numbers 70–73, 77 and 78 are each used by two scripts, so refer to scripts by full name. Fine-tuning needs a GPU and runs from `notebooks/`.
 
 ## Non-negotiable rules
 
 These come from the guide and are the ones most likely to be violated by an agent moving fast.
 
-**Gold set isolation.** `gold_test_v1.jsonl` is touched exactly once, at the end. Never for debugging, never for "just checking." `scripts/09_run_eval.py` calls `assert_no_leakage(gold, train, dev)` on every run and must fail loudly.
+**Gold set isolation.** `gold_test_v1.jsonl` is touched exactly once, at the end. Never for debugging, never for "just checking." `assert_no_leakage` in `scripts/16_split_training.py` checks training splits and must fail loudly. The legacy 480 questions have been scored many times, so treat every result on them as exploratory. For the BLP study the reserved set is the `future_evaluation` partition, which `scripts/97_run_cue_study.py` refuses to score until `method_locked` is true.
 
 **The gold set is human-adjudicated, and the candidate list is lexical on purpose.** 200 questions. An agent may propose candidates but never decides the answer — otherwise the evaluation measures agreement with the same model family that wrote the training questions, and the headline claim becomes circular. Candidates come from **BM25**, not from a dense model: that biases the gold set toward provisions a lexical retriever can find, which makes the project's own thesis *harder* to prove. 15 questions are annotated with no candidate list at all, to measure how often the BM25 list missed the true answer; that miss rate is reported. Every gold question records `annotation_mode` ∈ {`assisted`, `unaided`} and `source` ∈ {`mined`, `authored`} — an authored question honestly labelled is fine, an authored question passed off as mined is not.
 
@@ -153,25 +114,23 @@ These come from the guide and are the ones most likely to be violated by an agen
 
 ## Code contracts (§12.2)
 
-Three interfaces are frozen in Week 1 and everything else builds against them:
+Three interfaces are frozen and everything else builds against them:
 
-- `Retriever` in `src/dhara/retrievers/base.py` — `index(chunks)` and `search(query, k) -> list[tuple[chunk_id, score]]` sorted descending. Every rung implements it; `evaluate.py` never learns about specific models. Adding a rung is one file plus one config line.
+- `Retriever` in `src/dhara/retrievers/base.py` — `index(chunks)` and `search(query, k) -> list[tuple[chunk_id, score]]` sorted descending. Metrics are computed on provisions, not chunks, so collapse chunk rankings by `provision_id` first.
 - `Chunk` dataclass in `src/dhara/schema.py` — imported everywhere, never redefined locally. Metadata *is* the citation, so schema completeness is a correctness requirement.
 - `normalize.light` / `normalize.aggressive` — single source of truth. Do not write a local variant; divergent normalization produces irreproducible numbers.
 
-Ownership is by file: A owns `normalize.py`/`scrape.py`/`section_split.py`/`schema.py`, B owns `synth.py`/`negatives.py`, C owns `metrics.py`/`evaluate.py`/classical retrievers, D owns `biencoder.py`/`hybrid.py`/`rerank.py`/`service.py`/the app. Avoid editing another role's file without a reason; `metrics.py` in particular is C's exclusively.
+`R@k` in `metrics.py` and in run JSONs means any-hit success. In prose write it as Hit@k, and keep Recall@k for the fraction of designated provisions found (`Recall@10` in script 78). Do not change `metrics.py`; older reports depend on it.
 
 ## Working conventions
 
 **`DECISIONS.md` is maintained from day one.** Every non-obvious choice gets date, decision, reason. It is the raw material for the methodology chapter, and it cannot be reconstructed retroactively.
 
-**Mock-first.** `corpus_mock.jsonl` (20 chunks) and `gold_mock.jsonl` (10 questions) in the exact final schema exist in Week 1 so downstream work is never blocked. Real files land later; integration cost is a path change in `configs/paths.yaml`.
-
 **Unit-test `normalize.py` and `metrics.py`.** Normalization bugs are invisible — text looks fine and retrieval is quietly several points worse.
 
 **Scraping conduct is part of the spec**, not politeness: archive raw HTML before parsing, 1.5–2s delay, honest identifying User-Agent, resumable (check file existence before fetch), record `crawl_date` per document.
 
-Branch per role (`feat/A-scraper`, `feat/D-biencoder`), merge to `main` weekly. Anything on `main` must run.
+Work on a topic branch such as `blp/sarwad/<task>` and open a pull request to `master` for one teammate's review. Do not add an AI co-author line to commits; AI assistance is disclosed in the paper instead.
 
 ## Known traps (§13.2)
 
@@ -181,7 +140,10 @@ Branch per role (`feat/A-scraper`, `feat/D-biencoder`), merge to `main` weekly. 
 - Demo feels frozen → model reloaded per request instead of once at module level.
 - Word2Vec neighbours look like nonsense → expected at 200k–400k words. Report it as a corpus-size finding; do not hide it.
 
-Honest negative results are explicitly worth more here than fudged positive ones — the guide says so repeatedly, and that applies to code changes too: do not "fix" a disappointing number by changing what is measured.
+- A "format only" query change shows no effect → BGE-m3's tokenizer turns line breaks into spaces, so the input is identical.
+- A query-expansion method looks spectacular → check that the added text does not come from the gold label. This happened once and was retracted (DECISIONS.md 2026-09-19).
+
+Honest negative results are worth more here than fudged positive ones, and that applies to code changes too: do not "fix" a disappointing number by changing what is measured.
 
 ## Ethics constraints in code
 
@@ -199,4 +161,4 @@ The five canonical roles, each label string equal to its name (`needs-triage`, `
 
 ### Domain docs
 
-Single-context: `CONTEXT.md` and `docs/adr/` at the repo root, created lazily. See `docs/agents/domain.md`.
+Single-context: `CONTEXT.md` at the repo root holds the vocabulary; `docs/adr/` is created when first needed. See `docs/agents/domain.md`.
