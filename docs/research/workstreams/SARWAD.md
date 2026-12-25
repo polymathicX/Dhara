@@ -1,33 +1,31 @@
-# Sarwad — research lead and retrieval method
+# Sarwad: research lead and method
 
-[Team handoff](../HANDOFF.md) · [Research plan](../BLP_2027_TEAM_PLAN.md) · [Related work](../BLP_2027_RELATED_WORK_AND_DESIGN.md)
+[Team handoff](../HANDOFF.md) · [Research plan](../BLP_2027_TEAM_PLAN.md) · [GPU jobs](../GPU_JOBS.md) · [Novelty matrix](../BLP_2027_NOVELTY_MATRIX.md)
 
-**Current milestone:** December 22–28, 2026. Establish the research protocol and development retrieval baseline. Subsequent milestones and experiment IDs are in the team plan, sections 4 and 6.
+**Next gate:** 4 January. GPU job 1 done, and both teammates agree with plan version 3.
 
 ## Work queue
 
-- [x] **Research gap.** Read Reza et al., Mina and CLAREX from the related-work note. Record the task, input assumptions, outcomes, overlap and remaining empirical question. Save the matrix in `docs/research/BLP_2027_NOVELTY_MATRIX.md`. Complete when each closest study has an attributable citation and a precise implication for Dhara's experiment.
-- [ ] **Protocol and interfaces.** Draft `configs/blp_cue_study_v2.json` from the team plan. Specify the question conditions, fixed BGE/BM25 controls, model revisions, query and document templates, provision candidate budget, primary contrasts and versioned input/output conventions. Coordinate the variant and result interfaces with Sorup and Sifat. Complete when both owners can create or consume the planned inputs without ambiguity and the protocol has been reviewed. Keep review-dependent decisions explicitly pending.
-- [ ] **Development retrieval runner (E1/E2).** Start with [`scripts/78_unified_benchmark.py`](../../../scripts/78_unified_benchmark.py), [`scripts/86_development_retrieval_diagnostic.py`](../../../scripts/86_development_retrieval_diagnostic.py), and [`scripts/88_external_control_baseline.py`](../../../scripts/88_external_control_baseline.py). Inspect local indexes and the pinned model/corpus manifests before building anything. Reuse the existing query encoding and corpus retrieval logic for the source-controlled development variants. Emit provision-deduplicated rankings and run provenance for Sifat's analysis. Complete when a toy input works and the reviewed development pilot can be scored with the agreed interface. Sifat owns the scoring/statistics implementation.
-- [ ] **January 4 decision.** With reviewed development variants and Sifat's diagnostic, decide which question-only adaptation or predicted Act routing experiment is justified. Record the decision, evidence and uncertainty in `DECISIONS.md`. Continue with the relevant E3–E6 tasks and the subsequent schedule in the plan.
-
-## Inputs and dependencies
-
-- Existing [development diagnostic](../../../results/runs/development_retrieval_diagnostic_v1.json), [external baseline](../../../results/runs/mahadi_control_baseline_v1.json) and [BGE candidate cache](../../../results/runs/bge_acttitle_candidates_v1.json).
-- Sorup provides reviewed development variants and their eligibility metadata. Use synthetic toy records to test the runner while human review is pending.
-- Sifat provides the metric definitions, grouped comparison tooling and leakage checks. Preserve the held evaluation variants for the locked final experiment.
-
-**Starting status (22 December):** the legacy baseline, external mapping, baseline and proposed group assignment are available. The new paired study protocol, reviewed variants, method and confirmation runs remain open.
+- [ ] **Send Sifat the vectors** for the reruns, about 0.9 GB. [Sifat's setup section](SIFAT.md#setup) lists the seven folders. One of them holds vectors of private text, so use private storage.
+- [ ] **Send Sorup the private review sheet**, `data/interim/advocate_citation_review_v1.csv`, through the team's private storage. It holds short pieces of newspaper text, so do not commit it or paste it into an issue.
+- [ ] **GPU job 1: fine-tuning.** Repeat the experiment on sections and wording with a fine-tuned question encoder ([script 104](../../../scripts/104_finetune_query_encoder.py), [guide](../GPU_JOBS.md)). Done when seed 0 is finished and its table is in the plan. Seeds 1 and 2 follow at the end of the job list. If it contradicts the adapter result, limit claim C16 to the adapter.
+- [ ] **GPU jobs 2 to 6.** In the order of the guide. Drop the later ones if time runs out by 11 January.
+- [ ] **Method lock, by 18 January.** Check that settings in [`blp_demand_study_v1.json`](../../../configs/blp_demand_study_v1.json) are the ones everyone agreed on, set `method_locked` to `true` in a reviewed commit, then run script 102 on the reserved part once.
+- [ ] **Novelty check** on 4 January and again before 7 February. The matrix lists what is still unchecked.
+- [ ] **Writing:** introduction, related work and method. First full draft by 11 January.
 
 ## Session log
 
-Append a dated entry after each session, with task, completed artifacts and commit, validation commands/results, teammate dependencies, and the next incomplete task. Update the queue only after the acceptance criterion has been met.
+### 25 December 2026, morning: answered questions
 
-### 25 December 2026
+- **Main result.** In four collections 72% to 99% of the test questions need a section that already answered a training question ([run](../../../results/runs/answered_before_v1.json)). Without those training questions the adapter's gain is gone. Without equally many similar questions about other sections the gain stays ([run](../../../results/runs/same_section_removed_v1.json)).
+- **The model.** The adapter in [`adapter.py`](../../../src/dhara/adapter.py) moves the frozen retriever from 0.354 to 0.792 Hit@10 in cross-validation ([run](../../../results/runs/answered_question_adapter_v2.json)). On BSARD and STARD it ranks the right section higher than published trained retrievers, but not at depth ([run](../../../results/runs/published_benchmarks_v1.json)). The demo can use it with `DHARA_ANSWERED=1`. It is off by default, because it was fitted on questions the demo shows as examples.
+- **Sections or wording.** Sections matter more, and wording also counts ([run](../../../results/runs/wording_or_demand_v3.json)). A first version said that wording hardly matters. That was wrong: the learner was too weak, and some synthetic questions had wrong labels. `DECISIONS.md` explains it.
+- **Labels without a lawyer.** [Script 99](../../../scripts/99_build_advocate_citation_set.py) reads sections that advocates printed in their own articles. 100 articles are reserved and unscored. The [rehearsal](../../../results/runs/demand_rehearsal_v2.json) on 95 development articles gives +0.142 [0.068, 0.216].
+- **Reproduce:** `python scripts/100_answered_question_adapter.py --run-id <new>`, and scripts 98, 101, 103, 107 and 108 in the same way. Each takes one to six minutes on a CPU once the vectors exist.
+- **Next task:** the first unticked item above.
 
-- **Research gap: done.** [Novelty matrix](../BLP_2027_NOVELTY_MATRIX.md), 14 studies. Closest is Shibli et al. (October 2026), which asks for the control we plan to run. Some papers are only partly read; the matrix says which.
-- **Pilots, all exploratory.** `python scripts/94_question_shape_pilot.py` (about 6 minutes on CPU), `python scripts/95_gap_decomposition.py` (seconds), `python scripts/96_oracle_cue_ladder.py` (about 2 minutes). Results are in section 2 of the plan.
-- **Protocol: drafted, awaiting review.** `configs/blp_cue_study_v2.json`. "Format only" is dropped because it cannot change BGE-M3's input. Document language is dropped as a control-cohort hypothesis because every control target is in English.
-- **Runner: works on the toy file, awaiting reviewed variants.** `scripts/97_run_cue_study.py`. It refuses unreviewed rows, identifier leaks and the reserved partition. Tests: `python -m pytest -q`, 26 passed.
-- **Needed from teammates:** protocol review from both, 12 reviewed development items from Sorup, and a statistics audit from Sifat.
-- **Next task:** once 12 items are reviewed, run `python scripts/97_run_cue_study.py --variants <file> --partition development --run-id cue_study_dev_v1` and prepare the 4 January decision. Meanwhile, read CLAREX and LegalMALR to the end and check who cites Shibli et al.
+### 25 December 2026, night: pilots for plan version 2
+
+- **Pilots, all exploratory.** `python scripts/94_question_shape_pilot.py` (about 6 minutes on CPU), `python scripts/95_gap_decomposition.py` (seconds), `python scripts/96_oracle_cue_ladder.py` (about 2 minutes).
+- **Cue study runner.** `scripts/97_run_cue_study.py` works on the toy file. It refuses unreviewed rows, identifier leaks and the reserved partition. It is no longer needed for the paper.

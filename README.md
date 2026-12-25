@@ -3,11 +3,10 @@
 A Bangla legal retrieval system for citizen services.
 
 Dhara retrieves statutory provisions (ধারা) and their official citations from plain-Bangla
-citizen questions. The research investigates how everyday wording, legal terminology,
-question organization and language affect evidence recovery in a mixed Bangla/English corpus.
-In the current legacy evaluation, 301 of 480 answerable items have English-only designated
-reference targets. The proposed study tests the underlying linguistic effects with controlled
-question variants.
+citizen questions. The research asks when questions that somebody already answered improve
+retrieval, and why synthetic questions do not replace them. The corpus mixes Bangla and English:
+in the legacy evaluation, 301 of 480 answerable items have English-only designated reference
+targets.
 
 **Status: built.** Corpus, annotation, classification, sequence tagging, and retrieval
 fine-tuning are all done — see [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md) for the full
@@ -17,22 +16,21 @@ README is the short version.
 
 ## BLP 2027 research
 
-The current research plan centers on paired Bangla query transformations and explains failures
-at the Act-discovery, candidate-retrieval and provision-ranking stages. Sarwad, Sorup and Sifat
-will follow the [three-person team plan](docs/research/BLP_2027_TEAM_PLAN.md).
+Sarwad, Sorup and Sifat follow the [three-person team plan](docs/research/BLP_2027_TEAM_PLAN.md).
 
 - **Team members and their coding agents:** [Start your assigned work here](docs/research/HANDOFF.md).
-- [Research gap and related work](docs/research/BLP_2027_RELATED_WORK_AND_DESIGN.md)
+- [Closest studies and what is new](docs/research/BLP_2027_NOVELTY_MATRIX.md)
 - [Research artifacts, experiments and reproduction](docs/research/README.md)
 - [Manuscript claim register](docs/research/blp-2027-claims.md)
 - [Workshop requirements](docs/research/blp-2027-official-requirements.md)
 
-Exploratory results illustrate the problem. Direct BGE-M3 with Act titles reaches 35.42% Hit@10
-over 480 legacy answerable questions, while the same encoder on 132 mapped source-controlled
-stems reaches 78.03%. Fusion with EmbeddingGemma 2 reaches 40.63% Hit@10 and 29.41% true Recall@10
-on the legacy pool. The question populations differ, and these observations motivate the paired
-evaluation. See the [research plan](docs/research/BLP_2027_TEAM_PLAN.md#2-what-the-measurements-already-tell-us)
-for the complete evidence and limitations.
+The results so far are exploratory. In four collections of citizens' legal questions, from
+Bangladesh, India, China and Belgium, 72% to 99% of the test questions need a section that
+already answered a training question. A small closed-form adapter on a frozen encoder uses this.
+On our 480 Bangla questions it raises Hit@10 from 0.354 to 0.792 in cross-validation. Without the
+training questions about the same section the gain is gone, so for sections nobody has asked about
+the adapter does not help. The
+[plan](docs/research/BLP_2027_TEAM_PLAN.md#2-evidence-so-far) has all results and their limits.
 
 ## Course project results (historical)
 
@@ -65,7 +63,7 @@ The matching legal language is structured around formal phrasing such as:
 
 The earlier analysis measured a median of zero shared content words between collected citizen
 questions and their designated provision text. This describes lexical overlap in the sample.
-The mixed target languages and varied query phrasing motivate the controlled BLP study.
+The BLP study asks which training questions help in this situation.
 
 ## Scope
 

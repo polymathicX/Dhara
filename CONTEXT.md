@@ -52,6 +52,30 @@ _Avoid_: Generated query, augmented data
 A real citizen question collected from a public source and stripped of identifying detail. Contributes to both training and the gold pool.
 _Avoid_: Scraped question, harvested query
 
+**Answered question**:
+A real citizen question together with the provisions that answer it, used to fit the adapter. In the BLP study the 480 legacy gold questions take this role under cross-validation, an exception recorded in `DECISIONS.md` on 2026-12-25.
+_Avoid_: Training query, labelled example
+
+**Demand**:
+Which provisions citizens ask about, and how often. A property of a set of questions, separate from how they are worded. In prose for readers, prefer "the sections people ask about".
+_Avoid_: Popularity (that is the score bonus computed from demand), topic distribution
+
+**Answered before**:
+Said of a test question when at least one of its relevant provisions already answered a training question. The question itself is new. Called `answered_before` in run files.
+_Avoid_: Seen question, leakage
+
+**Fixed list**:
+The baseline that returns the most frequently asked provisions for every question and never reads the question. Called `question_blind` in run files.
+_Avoid_: Majority baseline, prior
+
+**Vote of the nearest questions**:
+The baseline that finds the most similar answered questions and returns their provisions. Called `nearest_questions` in run files. It is close to the adapter on every collection, so it is always reported.
+_Avoid_: kNN model (nothing is trained)
+
+**Reserved article**:
+One of 100 articles by advocates that stays unscored until the method is locked. Its label is the set of sections the advocate printed.
+_Avoid_: Test article (an "article" is also a provision of the Constitution)
+
 **Register**:
 Whether a question is phrased colloquially or formally. The tag that carries the project's central claim, assigned from the vocabulary a question actually uses, not from who wrote it.
 _Avoid_: Style, tone, formality

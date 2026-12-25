@@ -1,25 +1,33 @@
-# Sifat — evaluation, statistics and reproducibility
+# Sifat: evaluation, statistics and reproduction
 
-[Team handoff](../HANDOFF.md) · [Research plan](../BLP_2027_TEAM_PLAN.md#metrics-and-analysis) · [Research artifacts](../README.md)
+[Team handoff](../HANDOFF.md) · [Research plan](../BLP_2027_TEAM_PLAN.md) · [Result table](../../../results/tables/demand_study_v1.csv)
 
-**Current milestone:** December 22–28, 2026. Verify split and metric integrity and prepare the paired evaluation analysis for the first reviewed pilot.
+**Next gate:** 4 January. The main results are rerun, and the primary comparison and the removal experiment are recomputed.
+
+## Setup
+
+Run `python -m pytest -q` first. The scripts below also need files that are not in Git:
+
+- The uncompressed corpus. [CLAUDE.md](../../../CLAUDE.md) has the command.
+- The public benchmarks: `python scripts/98_question_blind_control.py --fetch --run-id <new_id>`, then `python scripts/103_answered_before.py --fetch`.
+- Seven folders under `models/` that Sarwad sends you, about 0.9 GB: `index_bge_m3_acttitle_v1`, `index_bge_m3_zeroshot_v1`, `index_bge_m3_zeroshot_v6tpl`, `index_bge_m3_attempt4_v1`, `index_bge_m3_finetuned_v6`, `benchmarks_me5_small` and `ilsic_bge_small_en`. The first one holds vectors of private text, so do not share it further. The four other indexes are only needed for script 100.
 
 ## Work queue
 
-- [ ] **Environment and split verification.** Run `python -m pytest -q -p no:cacheprovider`. Read the [group assignment](../../../results/runs/blp_control_group_split_v1.json), then run `python scripts/90_split_blp_controls.py --out results/runs/blp_control_group_split_reproduction_v1.json` (choose a new version if the output exists). Compare item IDs, provision IDs and language counts against the committed assignment. Record exact versions and prior exposure. Complete when group/item overlap is zero, any reproduction discrepancies are explained, and the baseline test result is recorded. Report semantic near-duplicate and cross-source checks as pending until actually completed.
-- [ ] **Metric audit and analysis interface.** Inspect [`src/dhara/metrics.py`](../../../src/dhara/metrics.py), [`scripts/78_unified_benchmark.py`](../../../scripts/78_unified_benchmark.py) and existing tests. Coordinate with Sarwad on the ranking input schema and Sorup on the variant/group and reference schema. Verify unique-provision ranking, any-hit vs true Recall, nDCG@10, Act discovery and all-reference completeness. Use small hand-calculated cases to establish correctness, including duplicates and multiple references. Complete when the agreed metrics pass these checks and the interface is documented in the protocol. Avoid changing legacy metrics used by existing reports without a compatibility plan.
-- [ ] **Paired analysis.** Read the paraphrase-instability and cross-lingual-cost papers in the related-work note and record implications for paired statistics. Build a small reusable analysis script/module for the protocol's primary contrasts, paired wins/losses/ties, group-resampled intervals, and candidate-stage failures. Coordinate the output names with Sarwad. Validate on synthetic rankings with known results. Complete when reproducible per-condition and paired tables can be generated without reading any final held-variant results.
-- [ ] **Pilot and January 4 decision.** Once Sorup's reviewed development variants and Sarwad's rankings are available, produce versioned pilot tables and error categories, with item/group counts, limitations and uncertainty. Evaluate method feasibility together. Keep the review process blind to rankings until the linguistic judgments are recorded.
-- [ ] **Final evaluation.** Follow the January 5–25 schedule for semantic duplicates/exposure checks, protocol and method freeze, grouped final analysis and independent reproduction. Preserve custody with Sorup. Evaluate new held variants after the January 18 lock, and document deviations before interpreting results.
-
-## Inputs and dependencies
-
-- [External mapping](../../../data/processed/mahadi_control_provision_map_v1.jsonl), [baseline](../../../results/runs/mahadi_control_baseline_v1.json) and [candidate ceiling](../../../results/runs/retrieval_ceiling_v1.json).
-- The existing evaluation population is exploratory. The published control stems have already been scored. Newly prepared evaluation variants and documented supervised-target exposure matter for the final study.
-- Sarwad owns retrieval/encoding and the method runner. Sorup owns source eligibility and linguistic review. Split verification and synthetic metric checks can start immediately.
-
-**Starting status (22 December):** the original repository tests passed in the research lead's environment, and the proposed 44/88 split was reproduced. Independent verification in Sifat's environment, the paired evaluator and new pilot analysis remain open.
+- [ ] **Rerun.** Run scripts [98](../../../scripts/98_question_blind_control.py), [100](../../../scripts/100_answered_question_adapter.py), [101](../../../scripts/101_wording_or_demand.py), [103](../../../scripts/103_answered_before.py), [107](../../../scripts/107_published_benchmarks.py) and [108](../../../scripts/108_same_section_removed.py), each with a new `--run-id` such as `answered_question_adapter_sifat_v1`. Compare with the frozen runs. Done when every number in section 2 of the plan matches to 0.001, or the difference is explained. The number of CPU threads can move a number by less than that, because nearly equal scores are then ordered differently. We checked this for script 107: one of its BSARD numbers went from 0.5706 to 0.5703 with another thread, and the others stayed the same.
+- [ ] **Recompute with your own code**, without importing our modules:
+  - From `per_query` in [`demand_rehearsal_v2.json`](../../../results/runs/demand_rehearsal_v2.json): the primary difference (adapter minus frozen), its interval and its p-value.
+  - The removal experiment on BSARD, from the vectors and the labels. Leave out the training questions about the same section and fit again for every test question. Script 108 uses a shortcut for this, so a plain refit is a real test of it.
+- [ ] **Audit the method.** Try to break these points and write down what you find:
+  - Do folds ever separate two questions from the same article? (`group_folds` in [`provision_eval.py`](../../../src/dhara/provision_eval.py))
+  - Are ridge, width and vote chosen only from training folds?
+  - Do the published numbers in script 107 match the papers, and do our metrics follow their definitions?
+  - In the two-by-two experiment, do the four training sets have the same number of pairs?
+  - Is the interval in `cluster_interval` right when a group has many questions, and when training sets were drawn several times?
+- [ ] **Agreement.** Pick 60 rows of the review sheet at random, 30 reserved and 30 legacy. Answer them without seeing Sorup's answers, then report agreement and every disagreement.
+- [ ] **After the lock:** rerun the confirmatory analysis from its `per_query` list.
+- [ ] **Write the results section and the statistics paragraph** by 1 February.
 
 ## Session log
 
-Append dated entries with artifact paths and commit, exact commands and actual results, unresolved data or measurement issues, dependencies and next task. Maintain frozen results and document any metric version changes.
+Add a dated entry with commands, results, problems and the next task. Never change a frozen run.

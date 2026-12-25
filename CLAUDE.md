@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 For a request naming **Sarwad, Sorup or Sifat**, or work on the BLP paper, read [docs/research/HANDOFF.md](docs/research/HANDOFF.md) first and follow the named member's workstream. The [December team plan](docs/research/BLP_2027_TEAM_PLAN.md) defines the current research question, experiments and milestones. Update the member's workstream log with validated outputs and the next task. The historical coursework specification below remains useful for implementation details.
 
-The study compares paired versions of the same question (conditions C0–C3, CF, E0 in `configs/blp_cue_study_v2.json`). Before proposing an experiment, check [the novelty matrix](docs/research/BLP_2027_NOVELTY_MATRIX.md) and the table of existing results in section 2 of the team plan. Already measured, with no gain: equal-weight BM25 fusion, Qwen reranking, translating the question to English, formal rewriting, predicted-Act centroids, extracting only the question sentence, and splitting into sentences.
+The paper asks when answered questions improve statute retrieval, and why synthetic questions do not replace them (scripts 98 to 108, [plan version 3](docs/research/BLP_2027_TEAM_PLAN.md), proposed and awaiting the team's agreement). The finding so far: most new questions need a section that already answered an earlier question, the gain disappears without those earlier questions, and synthetic questions are mostly about other sections. Wording matters too, but less. The earlier paired cue study (C0–C3, CF, E0 in `configs/blp_cue_study_v2.json`) is optional now. Before proposing an experiment, check [the novelty matrix](docs/research/BLP_2027_NOVELTY_MATRIX.md) and section 2 of the plan. Already measured, with no gain: equal-weight BM25 fusion, Qwen reranking, translating the question to English, formal rewriting, predicted-Act centroids, extracting only the question sentence, splitting into sentences, and synthetic questions about sections nobody asks for.
 
 ## Project status
 
@@ -17,15 +17,15 @@ The course system is finished and served by the Gradio demo. Current work is the
 
 ## What Dhara is
 
-A Bangla legal retrieval system: a plain-Bangla citizen question in, the exact law **section (ধারা)** plus its citation out. The original claim was that a *lexical gap* separates citizen phrasing from legal Bangla and that fine-tuning closes it. The September 2026 rescoring did not support the second half: v6 is within noise of its template-matched zero-shot control. The current question is how much retrieval depends on the question stating its legal issue. Evaluation integrity outranks model performance in every tradeoff.
+A Bangla legal retrieval system: a plain-Bangla citizen question in, the exact law **section (ধারা)** plus its citation out. The original claim was that a *lexical gap* separates citizen phrasing from legal Bangla and that fine-tuning closes it. The September 2026 rescoring did not support the second half: v6 is within noise of its template-matched zero-shot control. A small adapter fitted on answered questions does raise retrieval a lot, but only for sections that people have asked about before. Evaluation integrity outranks model performance in every tradeoff.
 
 Corpus source: the bdlaws portal (structured HTML, no OCR). The scope rule is **frequency in ordinary civilian life**, not tidy legal taxonomy: cover the law people actually collide with. Confirmed domains are family, land, labour, consumer, **cybercrime**, and constitutional; further daily-life domains are under active expansion (see [DECISIONS.md](DECISIONS.md)). The frozen corpus has 39,484 chunks, 35,938 provisions and 1,227 Acts.
 
 ## Architecture
 
-**Serving path** (`src/app/app.py` → `src/dhara/service.py`): question → `normalize.light` → BGE-m3 v6 bi-encoder → cosine over a prebuilt index → provisions with citations, or abstention below the thresholds in `configs/abstention.json`. There is no reranker in the served path. `Dhara.load()` runs once per process. The domain classifier and tagger (`insights.py`) are display only and never affect ranking.
+**Serving path** (`src/app/app.py` → `src/dhara/service.py`): question → `normalize.light` → BGE-m3 v6 bi-encoder → cosine over a prebuilt index → provisions with citations, or abstention below the thresholds in `configs/abstention.json`. There is no reranker in the served path. `DHARA_ANSWERED=1` switches on the answered-question adapter (`src/dhara/adapter.py`): it ranks the whole list and marks results that the plain retriever would not have shown, while the plain retriever still decides confidence and abstention. It is off by default because the demo's example questions are in its training data. `Dhara.load()` runs once per process. The domain classifier and tagger (`insights.py`) are display only and never affect ranking.
 
-**Research path**: scripts read a frozen index (`embeddings.npy`, `chunk_ids.json`, `manifest.json`), rank chunks, collapse them to provisions, and write one JSON per run with `per_query`. `scripts/78_unified_benchmark.py` holds the shared scoring functions, which later scripts import by path. An index is only valid with the document template in its manifest; `models/index_bge_m3_acttitle_v1` is the zero-shot control for the BLP study.
+**Research path**: scripts read a frozen index (`embeddings.npy`, `chunk_ids.json`, `manifest.json`), rank chunks, collapse them to provisions, and write one JSON per run with `per_query`. `scripts/78_unified_benchmark.py` holds the older shared scoring functions, which later scripts import by path. `src/dhara/provision_eval.py` is the fast version used from script 98 on; it gives the same numbers and adds intervals that resample source cases. An index is only valid with the document template in its manifest; `models/index_bge_m3_acttitle_v1` is the zero-shot control for the BLP study.
 
 **BM25 runs alongside as the reported lexical floor, not as a fused input:** equal-weight RRF measured *worse* than dense alone on the full corpus (R@10 0.216 vs 0.324) because BM25 returns 0% relevant candidates on the 60% of questions whose gold answer is an English-only Act, so half of every fused score is noise. Weighted, dense-dominant fusion is an open ablation, not the default (DECISIONS.md 2026-08-31). Never filter candidates by predicted intent: a wrong prediction silently destroys retrieval.
 
@@ -69,9 +69,15 @@ python -m pytest -q tests/test_cue_study.py -k holm        # one test
 
 python -m src.app.app                                      # demo; needs models/ locally
 
-# BLP study: score question variants (30 s for the toy file)
-python scripts/97_run_cue_study.py --variants tests/fixtures/cue_study_toy.jsonl \
-    --partition toy --allow-draft --run-id my_toy_run
+# BLP study, on a CPU in minutes; needs models/index_bge_m3_acttitle_v1
+python scripts/98_question_blind_control.py --fetch --run-id <new_id>   # fixed list on four benchmarks
+python scripts/100_answered_question_adapter.py --run-id <new_id>       # adapter, controls, limits
+python scripts/101_wording_or_demand.py --run-id <new_id>               # sections or wording, Dhara and ILSIC
+python scripts/103_answered_before.py --run-id <new_id>                 # four collections; first --fetch, then --encode
+python scripts/108_same_section_removed.py --run-id <new_id>            # same questions without their section in training
+python scripts/107_published_benchmarks.py --run-id <new_id>            # against published BSARD and STARD results
+python scripts/106_demand_tables.py                                     # result table and figures from the runs
+bash scripts/run_gpu_jobs.sh                                            # GPU jobs, see docs/research/GPU_JOBS.md
 
 # score any index on the legacy 480 questions, with paired intervals
 python scripts/78_unified_benchmark.py --system a=models/<index> --system b=models/<index> \
@@ -84,7 +90,7 @@ There is no linter or build step. Run outputs are frozen, and scripts from 78 on
 
 These come from the guide and are the ones most likely to be violated by an agent moving fast.
 
-**Gold set isolation.** `gold_test_v1.jsonl` is touched exactly once, at the end. Never for debugging, never for "just checking." `assert_no_leakage` in `scripts/16_split_training.py` checks training splits and must fail loudly. The legacy 480 questions have been scored many times, so treat every result on them as exploratory. For the BLP study the reserved set is the `future_evaluation` partition, which `scripts/97_run_cue_study.py` refuses to score until `method_locked` is true.
+**Gold set isolation.** `gold_test_v1.jsonl` is touched exactly once, at the end. Never for debugging, never for "just checking." `assert_no_leakage` in `scripts/16_split_training.py` checks training splits and must fail loudly. The legacy 480 questions have been scored many times, so treat every result on them as exploratory. Plan version 3 proposes to use those 480 as training data under cross-validation, which is an exception to this rule and needs the team's agreement (DECISIONS.md 2026-12-25). Two sets are reserved for the BLP study, and their scripts refuse to score them until `method_locked` is true: the 100 `reserved` advocate articles (`scripts/102_score_reserved_articles.py`) and the `future_evaluation` partition (`scripts/97_run_cue_study.py`).
 
 **The gold set is human-adjudicated, and the candidate list is lexical on purpose.** 200 questions. An agent may propose candidates but never decides the answer — otherwise the evaluation measures agreement with the same model family that wrote the training questions, and the headline claim becomes circular. Candidates come from **BM25**, not from a dense model: that biases the gold set toward provisions a lexical retriever can find, which makes the project's own thesis *harder* to prove. 15 questions are annotated with no candidate list at all, to measure how often the BM25 list missed the true answer; that miss rate is reported. Every gold question records `annotation_mode` ∈ {`assisted`, `unaided`} and `source` ∈ {`mined`, `authored`} — an authored question honestly labelled is fine, an authored question passed off as mined is not.
 
@@ -135,6 +141,10 @@ Work on a topic branch such as `blp/sarwad/<task>` and open a pull request to `m
 ## Known traps (§13.2)
 
 - Fine-tuned model barely beats zero-shot → synthetic questions lexically overlap their source sections. Run the overlap audit (§5.3); this is the single most common cause of a null result here.
+- Human training questions show no gain → check the split. If no test section occurs in training, a gain is impossible by construction. That is why v6 looked flat. Report both cases separately.
+- A method trained on real questions looks spectacular → compare it with a fixed list of the most common sections, with popularity alone and with a vote of the nearest training questions, and fit it again without the training questions about the same section (script 108). On the 480 questions the fixed list beats frozen BGE-M3.
+- A conclusion about what training data lacks → check it with more than one learner and with several draws of the training set. "Wording hardly matters" held for a linear adapter and failed for a better one (DECISIONS.md 2026-12-25).
+- v6 scores high on the 480 questions → 408 of them were in its training data.
 - Implausibly high retrieval numbers → gold leakage, or split by question instead of chunk.
 - Dense model much worse than expected → missing E5 prefixes, or aggressive normalization on transformer input.
 - Demo feels frozen → model reloaded per request instead of once at module level.

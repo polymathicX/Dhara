@@ -1,28 +1,28 @@
 # BLP 2027 team handoff
 
-The workshop study asks which changes in everyday Bangla wording, legal terminology, organization and language affect retrieval of the same designated provision. Work from the [team plan](BLP_2027_TEAM_PLAN.md), which specifies the hypotheses, experiment IDs, milestones and evaluation safeguards. [Related work](BLP_2027_RELATED_WORK_AND_DESIGN.md) establishes the proposed contribution and closest prior research.
+The paper asks when answered questions improve statute retrieval, and why synthetic questions do not replace them. Our answer so far: a new question usually needs a section that somebody has already asked about, and synthetic questions are mostly about other sections. Work from the [team plan](BLP_2027_TEAM_PLAN.md).
 
-> **Read first, 25 December: protocol v2 is proposed and needs review by Sorup and Sifat.** Question variants are now C0–C3, CF and E0, not V0–V5. Where a workstream page still says V0–V4, use [section 3.2 of the plan](BLP_2027_TEAM_PLAN.md#32-controlled-question-variants).
+> **Read first, 25 December: plan version 3 needs your answer by 28 December.** The paper has a new centre, and the paired rewriting study of version 2 (C0 to C3, CF, E0) is no longer required.
 >
-> - **Sorup:** draft C1, C2 and C3 for the first 12 development items, and check the 26 rows of [`citizen_reply_citations_v1.jsonl`](../../data/processed/citizen_reply_citations_v1.jsonl) against the published replies. Variant rows use the fields listed in [`blp_cue_study_v2.json`](../../configs/blp_cue_study_v2.json); [`cue_study_toy.jsonl`](../../tests/fixtures/cue_study_toy.jsonl) is an example.
-> - **Sifat:** audit the statistics in [`97_run_cue_study.py`](../../scripts/97_run_cue_study.py) (cluster bootstrap, cluster sign-flip test, Holm) and reproduce [`95_gap_decomposition.py`](../../scripts/95_gap_decomposition.py) with a new `--out`.
-> - **Everyone:** if you cloned before 25 December, pull again. `src/dhara/models/` was missing from GitHub because of a `.gitignore` mistake, so the demo and two training scripts could not run.
+> - **Sorup:** stop drafting question variants. Your main task is now a list of 294 yes-or-no checks, with no relevance judgements. See [your workstream](workstreams/SORUP.md).
+> - **Sifat:** rerun six scripts, each a few minutes on a laptop, and recompute two results with your own code. See [your workstream](workstreams/SIFAT.md).
+> - **Everyone:** version 3 uses the 480 legacy questions as training data, with cross-validation. That changes our rule that gold questions are never trained on. Read section 7 of the plan and say yes or no.
 
 ## Find your workstream
 
 | Member | Owns | Start and resume here |
 |---|---|---|
-| Sarwad | Research lead, retrieval method and integration | [Sarwad's workstream](workstreams/SARWAD.md) |
-| Sorup | Data, language variants, provenance, review and evaluation custody | [Sorup's workstream](workstreams/SORUP.md) |
-| Sifat | Evaluation, metrics, statistics, and reproduction | [Sifat's workstream](workstreams/SIFAT.md) |
+| Sarwad | Research lead, method, GPU jobs and integration | [Sarwad's workstream](workstreams/SARWAD.md) |
+| Sorup | Data, citation check, provenance and review | [Sorup's workstream](workstreams/SORUP.md) |
+| Sifat | Evaluation, statistics and reproduction | [Sifat's workstream](workstreams/SIFAT.md) |
 
 ## Start a session
 
-1. Check `git status --short --branch`, fetch `origin`, and read the latest version of the named workstream from the agreed integration branch. Normally this is `origin/master`. If master predates the research handoff, fetch `origin/research/blp-2027-cue-study` and use it as the starting point. Preserve any local work. Create a focused branch such as `blp/sorup/source-eligibility` or use an existing branch for that task.
-2. Read the current milestone in the member's workstream and the linked sections of the team plan. Check the actual repository artifacts and recent Git history (`git log -10 --oneline`). Treat checked-off tasks as complete only when the cited artifacts and validation are present. The [research index](README.md) points to the existing scripts, data, results and reproduction instructions.
-3. Carry out the first incomplete task. Use the listed acceptance criteria, check relevant dependencies, and deliver any independent work if a teammate's input is pending. Ask the member for a decision only when the choice changes the research protocol or requires unavailable human evidence. The January 4 feasibility gate and subsequent deadlines are in the team plan.
-4. Run relevant checks. Put measured outputs in versioned `results/runs/` or `results/tables/`. Maintain the frozen inputs and results, and use development question groups for method selection. Keep private question text and the newly prepared final evaluation variants in approved private storage. AI proposals require human review, and legal applicability requires appropriate qualified review. Consult the plan for the exact claim scope.
-5. Update only your workstream log with completed tasks, paths, commands, actual results, any blocked dependencies and the next concrete task. Record protocol changes in `DECISIONS.md` after discussion with the team. Commit with a scoped message such as `data(sorup): audit development control eligibility` or `eval(sifat): verify provision metrics` using the member's configured Git identity. Push the member's topic branch when authorized and open a focused PR for teammate review. Keep AI assistance disclosed according to the paper policy and human contributors credited accurately.
+1. Run `git status --short --branch`, fetch `origin`, and read the newest version of your workstream. Use `origin/master`. Until [pull request 2](https://github.com/polymathicX/Dhara/pull/2) is merged, use `origin/blp/sarwad/protocol-v2` instead. Keep any local work, and create a branch such as `blp/sorup/citation-check`.
+2. Read the current gate in section 6 of the plan. Trust a ticked task only if its files are there.
+3. Do the first unfinished task. If you wait for a teammate, do independent work meanwhile.
+4. Save measured results as new files in `results/runs/` or `results/tables/`. Never change a frozen run. Newspaper text and the review sheet stay in private storage.
+5. Add a dated entry to your own workstream log: what you did, commands, results, blockers, next task. Record changes to the protocol in `DECISIONS.md` after the team agrees. Commit with your own Git identity, push your branch and open a pull request for one teammate.
 
 ## Starter prompt
 
@@ -31,15 +31,15 @@ Copy this prompt and replace `[NAME]` with Sarwad, Sorup or Sifat.
 ```text
 I am [NAME], working on Dhara for BLP 2027. Read AGENTS.md (or CLAUDE.md),
 docs/research/HANDOFF.md, my named workstream, and the current team plan.
-Fetch origin and inspect the latest master. If the research handoff has not
-been merged into master yet, use origin/research/blp-2027-cue-study instead.
-Preserve my existing work and create or resume my focused topic branch.
-Find my first incomplete task from the workstream and verify its dependencies.
-Execute the task and its validation, save reproducible outputs, and update my
+Fetch origin and inspect the latest master. If pull request 2 has not been
+merged yet, use origin/blp/sarwad/protocol-v2 instead.
+Keep my existing work and create or resume my own topic branch.
+Find my first unfinished task and check what it depends on.
+Do the task, validate it, save reproducible outputs, and update my
 workstream log with evidence, blockers and the next concrete action.
-Keep the controlled Bangla query-cue research question, frozen evaluation,
-data privacy and teammate boundaries intact. Commit the work with my Git
-identity. Ask me only for material decisions or human review that you need.
+Do not score the reserved advocate articles, do not change frozen runs, and
+do not commit newspaper text. Commit with my Git identity. Ask me only for
+material decisions or for human review that you need.
 ```
 
-For later sessions the same prompt resumes from the member's updated workstream. The team's intended integration point is master after reviewed changes are merged. A member should pull the current integration branch before beginning dependent work.
+The same prompt works for later sessions.

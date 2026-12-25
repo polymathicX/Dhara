@@ -96,6 +96,15 @@ retrievers/word2vec.py      <- implements base.Retriever. Wraps word2vec.py's tr
 retrievers/biencoder.py     <- implements base.Retriever. Wraps sentence_transformers. Imports
                                normalize.py (light) and schema.py (Chunk).
 
+adapter.py             <- AnsweredQuestionAdapter: moves a question vector the way similar answered
+                          questions had to move, and lets their answers vote. NumPy only. Used by
+                          service.py (optional) and scripts 100+.
+provision_eval.py      <- fast scoring of question vectors against provisions, votes, and
+                          intervals that resample source cases. NumPy only. Checked against
+                          scripts/78_unified_benchmark.py in tests/.
+citations.py           <- finds printed citations ("Act name + section number") in Bangla text and
+                          resolves them to provision IDs. Used by script 99.
+
 service.py             <- the ONE place retrieval + abstention + risk-tier framing meet.
                            Imports schema.py and normalize.py directly (not the retrievers/
                            package — it loads a precomputed index + a raw SentenceTransformer
@@ -189,6 +198,17 @@ one-off investigation, not re-run routinely.
 | `74_mine_negatives_v7.py` | hard-negative miner for the v7 pool | current (feeds the v7 ablation) |
 | `75_merge_annotator_identities.py` | one-time migration: reattribute two early contributors' annotation rows to the two credited project members | current (one-time, already run) |
 | `76_build_final_demo_index.py` | build the demo's dense index from the final v6 checkpoint, full 39,484-chunk corpus | current |
+| `77_` to `97_` | December 2026 benchmarks and pilots for the BLP paper | listed with their outputs in [the research index](research/README.md) |
+| `98_question_blind_control.py` | score a fixed list of common sections on Dhara, ILSIC, STARD and BSARD | current |
+| `99_build_advocate_citation_set.py` | read the sections that advocates printed in their articles; build the private review sheet | current |
+| `100_answered_question_adapter.py` | the adapter in nested cross-validation, with controls, learning curve, limits and other encoders | current |
+| `101_wording_or_demand.py` | two-by-two experiment: citizen or synthetic wording, asked or other sections, at every setting of the adapter | current |
+| `102_score_reserved_articles.py` | the one confirmatory test; refuses to run before the lock | current |
+| `103_answered_before.py` | share of test questions whose section was answered before, and the adapter's gain on them, in four collections | current |
+| `104_finetune_query_encoder.py`, `105_llm_jobs.py`, `run_gpu_jobs.sh` | GPU jobs, explained in [GPU_JOBS.md](research/GPU_JOBS.md) | ready, not run yet |
+| `106_demand_tables.py` | result table and figures of plan version 3, built from the run files | current |
+| `107_published_benchmarks.py` | the adapter against published retrievers on BSARD and STARD, with their splits and metrics | current |
+| `108_same_section_removed.py` | the same test questions without their training questions about the same section | current |
 
 ## 4. `data/` — provenance chain
 
@@ -227,6 +247,7 @@ src/dhara/service.py — Dhara.search()
     │  1. light-normalize the query
     │  2. encode with the fine-tuned checkpoint (models/bge_m3_finetuned_v6)
     │  3. dot-product against the precomputed corpus matrix (models/index_bge_m3_finetuned_v6)
+    │     (with DHARA_ANSWERED=1, the answered-question adapter ranks the list)
     │  4. over-fetch, dedupe to one hit per provision_id
     │  5. detect risk tier from a FIXED lookahead (independent of k — a fixed bug)
     │  6. compare top score against configs/abstention.json's threshold for that tier

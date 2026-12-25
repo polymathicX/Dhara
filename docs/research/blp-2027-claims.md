@@ -1,57 +1,55 @@
-# Dhara BLP 2027: claim and evidence sheet
+# Claims and evidence for the BLP 2027 paper
 
-Drafted 15 December 2026. Use this sheet to control manuscript scope. Existing observations are from legacy artifacts; new validation has not been completed. The current execution protocol is the [three-person team plan](BLP_2027_TEAM_PLAN.md), with the [related-work review](BLP_2027_RELATED_WORK_AND_DESIGN.md).
+Updated 25 December 2026 for [plan version 3](BLP_2027_TEAM_PLAN.md). Use this sheet to decide what the paper may say. A claim goes into the paper only with its limit.
 
-**22 December update.** The [revised direction](BLP_2027_SUBMISSION_ROADMAP.md#direction-update--22-december-2026) prioritizes a controlled study of recovery of cited statutory provisions across question language and register, with Act routing as the intervention. The new development-only oracle gold-Act diagnostic is strong evidence of conditional headroom (Hit@10 80.56%, direct BGE 38.89%), whereas predicted centroid expansion did not improve overall candidate coverage and English translation alone did not improve aggregate Hit@10. A separately sourced, 132-item mapped citation-control baseline attained 78.03% Hit@10. Those items were generated and reviewed in the published [NLLP study](https://aclanthology.org/2026.nllp-1.24/); they are different from Dhara's diverse citizen questions, and cross-population score differences do not isolate a causal register or language effect. No new expert adjudication of Dhara citizen labels has been completed. The remaining claim table is a legacy claim register, with C7 now an open hypothesis supported by the oracle diagnostic only.
+Working title: *Someone Has Asked This Before: Adapting Bangla Statute Retrieval with a Few Dozen Answered Questions*
 
-## Paper question
+## Main claims
 
-Given the same legal facts, request and designated reference, which changes in Bangla wording, question organization, legal terminology and query language affect provision retrieval? Can a question-only adaptation reduce a measured failure stage without requiring users to know the legal identifiers?
+All results are Hit@10 unless stated. They are exploratory, because the 480 questions were scored many times before and are used here for training under cross-validation. C17 is the only claim that will get a confirmatory test. The numbers are rows of [`demand_study_v1.csv`](../../results/tables/demand_study_v1.csv).
 
-Working title — **From Everyday Bangla to Legal Statutes: Which Query Cues Matter for Provision Retrieval?**
-
-## Claim–evidence map
-
-| ID | Candidate manuscript statement | Existing evidence | Status / requirement before use |
+| ID | Claim | Evidence | Limit |
 |---|---|---|---|
-| C1 | We construct a provision retrieval benchmark from an enriched Bangladeshi statutory collection and citizen-question annotations. | [Corpus statistics](../../results/tables/corpus_stats.csv): 39,484 chunks, 35,938 provisions, 1,227 Acts. [Gold audit](../../results/runs/gold_audits_v1.json): 480 answerable and 72 unanswerable rows. | Artifacts exist. Benchmark-quality claim needs independent validation, a reproducible release, upstream attribution and rights review. Do not call all annotations independently expert-verified. |
-| C2 | Retrieval effectiveness differs substantially by gold-provision language in this collection. | [Unified benchmark](../../results/tables/unified_benchmark_v1.csv) reports English/Bangla/mixed slices with 301/98/81 answerable questions. | Supported as a legacy descriptive observation. Recheck reviewed labels, independent baseline and confirmation set. Does not establish a causal language effect or population-wide prevalence. |
-| C3 | Synthetic-only adaptation improves identifying a relevant Act but can damage exact-provision ranking. | [Existing paired comparisons](../../results/tables/unified_benchmark_v1_compare.csv): attempt4 vs acttitle on all480 gives Act Hit@10 +0.1146, CI [0.0750, 0.1542]; provision Hit@1 −0.0500, CI [−0.0792, −0.0187]; nDCG@10 −0.0354, CI [−0.0574, −0.0137]. | Exploratory legacy evidence, single training seed and query bootstrap. Need three-seed replication, exposure accounting, dependence-aware uncertainty where feasible, and confirmation. Phrase the scope narrowly. |
-| C4 | v6 materially improves provision retrieval over its matched zero-shot control. | Same comparison CSV: heldout72 Hit@10 +0.0139, CI [0.0000, 0.0417], one win and zero losses. | **Not established.** Do not use as a headline success claim. The 72 combine dev+test; they are not a new pristine test set. |
-| C5 | A colloquial-to-formal register gap causes dense retrieval failures. | [Register pilot](../../results/runs/register_pair_probe_v1.json): LLM-written 70-pair experiment; no clear dense Hit@10 benefit; 16 rewrites add Act/section marker words. | **Not established.** Either collect a validated controlled experiment or retain register only as motivation and an exploratory diagnostic. |
-| C6 | Cosine-threshold abstention makes Dhara safe for legal use. | [Existing answerability results](../../results/tables/unified_benchmark_v1_abstention.csv): AUROC about 0.55–0.57. | **Unsupported.** Report weak answerability discrimination and deployment limits. Retrieval accuracy, answerability and legal safety are different outcomes. |
-| C8 | The same encoder finds English-only law from Bangla control stems far more often than from citizen questions, and the gap remains when document language, Act coverage, reference count and length are matched. | [Gap decomposition](../../results/runs/gap_decomposition_v1.json): 66.7% against 22.7% Hit@10 for one English-only reference, difference 44.0 points, CI [30.1, 57.6]. | Supported as a descriptive comparison of two different question sets. It rules explanations out and does not prove a cause. |
-| C9 | A citizen's narrative helps retrieval. | [Question shape](../../results/runs/question_shape_pilot_v1.json): question sentences only, −12.2 points Hit@10, CI [−16.7, −7.9], n=403. | Exploratory. Removing sentences can remove legal facts, so do not call the versions equivalent. |
-| C10 | Naming the specific legal issue helps about as much as naming the Act. | [Cue ladder](../../results/runs/oracle_cue_ladder_v1.json): section heading +50.6 points Hit@10, CI [40.4, 60.7]. Act title +52.8. Wrong Act −7.9. n=89. | **Oracle upper bound only.** Headings are part of the indexed text. The reviewed C1/C3 comparison is required before making this claim. |
-| C11 | Citizen labels are accurate. | 15 of 25 labels share a section with the sections cited in the published reply, 20 of 25 share an Act. | **Not established.** Needs a human check of the citations and qualified legal review. |
-| C7 | Hierarchical Act-to-provision retrieval improves the system. | No completed supporting experiment in this planning update. | Optional hypothesis. Requires predicted-Act inference, direct-retrieval controls and a clearly separated oracle upper bound. Do not prewrite a positive result. |
+| C12 | A new question usually needs a section that already answered an earlier question. | [Four collections](../../results/runs/answered_before_v1.json): 88% of the test questions on Dhara, 99% on ILSIC, 72% on STARD, 92% on BSARD. | The share depends on how many questions were answered. With 100 of them it is 77%, 75%, 23% and 57%. A question counts as soon as *one* of its sections was answered before. |
+| C13 | Answered questions help mainly because the section comes up again, not because similar texts are around. | [Removal run](../../results/runs/same_section_removed_v1.json): the same test questions, without their training questions about the same section, gain −0.060, −0.280, +0.020 and −0.029. Without equally many of the most similar questions about other sections they gain +0.533, +0.518, +0.260 and +0.554. With default settings the pattern is the same. | Shown with our adapter. Its first step alone, moving the question, keeps up to a third of its gain (+0.162 of +0.480 on BSARD), so do not write that nothing else is learned. One encoder for Dhara, another for ILSIC, a third for STARD and BSARD, until GPU job 2 is done. |
+| C14 | A closed-form adapter on a frozen encoder ranks the right section higher than published trained retrievers. | [Comparison](../../results/runs/published_benchmarks_v1.json): BSARD average precision 0.638 [0.583, 0.692] against 0.471. STARD Recall@10 0.699 [0.679, 0.719] against 0.606. | **Only near the top of the list.** Recall@100 on BSARD (0.883 against 0.849) is within our interval, and on STARD it is lower (0.876 against 0.907). Our STARD folds differ from those of the paper. BSARD has many similar questions: without those of cosine 0.95 or more the average precision is 0.517 [0.462, 0.572], no longer clearly above the published value. |
+| C15 | A few dozen answered questions adapt a frozen retriever to Bangla questions, without a GPU. | [Adapter run](../../results/runs/answered_question_adapter_v2.json): 0.354 to 0.604 with 25 questions, 0.670 with 50, and 0.792 with all training folds. | Simple controls get much of this. The vote of the nearest answered questions reaches 0.727, popularity alone 0.698, a fixed list 0.523. Always show them next to the adapter. |
+| C16 | What synthetic training questions lack first is the right sections. Citizen wording comes second. | [Two-by-two run](../../results/runs/wording_or_demand_v3.json), sections minus wording: +0.051 [0.021, 0.082] on Dhara, +0.148 [0.114, 0.180] on ILSIC with 400 pairs, +0.033 [0.005, 0.062] with 2,000. | **Never write that wording does not matter.** Its effect goes from +0.043 to +0.104 on ILSIC when the training set grows, and depends on the learner. Show the range over all 24 settings. GPU job 1 must repeat the experiment with fine-tuning. On the advocate articles the difference is not clear (+0.017 [−0.008, 0.046]). |
+| C17 | The gain holds for Bangla articles by advocates that never supplied a question. | [Rehearsal](../../results/runs/demand_rehearsal_v2.json) on 95 development articles: +0.142 [0.068, 0.216]. | Not confirmed until the 100 reserved articles are scored. The query is an article title and opening, not a citizen's question. |
+| C18 | The adapter does not help sections, or Acts, that nobody asked about, and can hide them. | Adapter run: no shared section +0.025 [−0.008, 0.059], no shared Act −0.073 [−0.107, −0.039]. Removal run on ILSIC −0.280. | How large the harm is depends on the votes. The Dhara numbers differ between the two runs (+0.025 and −0.060) because the first uses the default settings and the second the stronger votes chosen for ordinary questions. Without votes there is less harm (−0.025 [−0.060, 0.010] without a shared Act) and also less gain. |
+| C19 | On questions from newspapers and forums, a list that ignores the question can beat a strong frozen retriever. | Dhara 0.523 against 0.354. ILSIC 0.507 against 0.353. | Not on STARD (0.090) or BSARD (0.032), so popularity is not the general explanation. C12 is. Part of it comes from our own labels: on sections printed by advocates the list does *worse* than the retriever (−0.164 [−0.327, 0.018]). |
+| C20 | The missing gain of the fine-tuned v6 model is explained by its test split. | v6 was tested on 72 questions whose sections never occurred in training. The adapter gains nothing in that situation (C13). | An explanation that fits, not a proof. |
 
-## Minimal manuscript outline
+## Earlier observations
 
-1. **Problem and task:** citizen scenarios to citable provisions; mixed-language targets; research questions.
-2. **Related work:** distinguish upstream BLAD, citizen statutory retrieval such as BSARD, and Bangladesh legal QA/Act-level benchmarks.
-3. **Resource:** collection, snapshot date, chunk/provision distinction, question provenance, annotation independence, reliability and release rights.
-4. **Protocol and methods:** training exposure, legacy versus confirmation data, model-specific input conventions, paired evaluation, multi-relevance metrics.
-5. **Results and analysis:** same-population baselines, language slices, Act/provision trade-off, seeds, errors and uncertainty.
-6. **Limitations and responsible release:** label uncertainty, sampling, applicable law date, repeated legacy-set use, weak abstention and no demonstrated access-to-justice impact.
+| ID | Claim | Status |
+|---|---|---|
+| C1 | We provide a set of citizen questions linked to provisions of Bangladeshi law. | Usable, with the size, the sources and the labelling described. Do not call the labels expert-verified. |
+| C2 | Retrieval quality differs with the language of the relevant law. | Descriptive only ([benchmark](../../results/tables/unified_benchmark_v1.csv)). It is not a causal effect of language. |
+| C3 | Training on synthetic questions helps find the Act but harms the exact section. | Supported on the legacy set ([comparisons](../../results/tables/unified_benchmark_v1_compare.csv)): Act Hit@10 +0.115, Hit@1 −0.050, one training seed. |
+| C4 | v6 improves on its matched zero-shot control. | **Not established.** +0.014 on 72 questions. See C20. |
+| C5 | Everyday wording causes retrieval failures. | **Not supported.** Formal rewriting showed no clear gain. |
+| C6 | A score threshold makes Dhara safe to use. | **Not supported.** The score separates answerable from unanswerable questions weakly (AUROC 0.55 to 0.57). |
+| C7 | Finding the Act first improves the system. | No evidence. Not planned. |
+| C8 | The same encoder finds English-only law far more often from exam questions than from citizens' questions, also after matching. | Descriptive ([gap run](../../results/runs/gap_decomposition_v1.json)): 66.7% against 22.7%. Different question sets, so no cause is shown. |
+| C9 | A citizen's story helps retrieval. | Exploratory ([shape pilot](../../results/runs/question_shape_pilot_v1.json)): question sentences alone lose 12.2 points. |
+| C10 | Naming the legal issue helps about as much as naming the Act. | **Upper bound only** ([cue ladder](../../results/runs/oracle_cue_ladder_v1.json)). It uses the gold heading. Never report it as a system. |
+| C11 | Our citizen labels are accurate. | **Not established.** 36 of the 55 legacy questions with a printed citation share a section with it. Say this in the paper. |
 
-## Writing rules for this paper
+## Writing rules
 
-- Say **Hit@k** for any-relevant-provision success; reserve **Recall@k** for the fraction of relevant provisions retrieved.
-- Keep chunk count separate from provision count, and shareable benchmark material separate from private source text.
-- The sample's English-target share describes the collected questions; it does not estimate all citizens' legal needs.
-- Distinguish human-question-unseen, provision-unseen and Act-unseen evaluation; synthetic-only training does not automatically make a question's positive provision unseen.
-- Label old results exploratory and new controlled checks confirmatory only when their collection and custody justify that term.
-- Every abstract result must have a run ID, population, metric, comparison and uncertainty statement before final submission.
+- Write **Hit@k** for "at least one relevant section in the top k". Keep **Recall@k** for the share of relevant sections found. The BSARD and STARD papers use Recall@k in this second sense.
+- Give the run, the number of questions, the comparison and the interval for every number in the abstract.
+- Call a result confirmatory only if it comes from the locked run.
+- Do not write "beats the state of the art". Name the metric, the benchmark and the papers.
+- Do not describe the 480 questions as a random sample of citizens' problems.
+- Do not write that the tool improves access to justice. We did not measure that.
+- Keep chunk counts and provision counts apart: 39,484 chunks, 35,938 provisions, 1,227 Acts.
 
-## Review before the abstract is finalized
+## Checks before the abstract is final
 
-| Dimension | Current unresolved question |
-|---|---|
-| Contribution | Does the reviewed resource and replicated diagnostic add enough beyond existing Bangla legal resources? |
-| Clarity | Can a reader distinguish retrieving an Act from retrieving the provision that supports an answer? |
-| Experimental strength | Do matched controls, another encoder and seed runs sustain C2/C3? |
-| Evaluation completeness | Are annotation independence, multi-provision relevance, train exposure and confirmation custody documented? |
-| Method soundness | Are retrieval templates, truncation, provision deduplication and uncertainty handled consistently? |
-
-Current disposition: resolve these through annotation, controlled experiments and scope reduction. They are not solved by the existence of this document. No paper abstract, final result or benchmark release is certified by this sheet.
+1. Has a teammate rerun every number in it?
+2. Does GPU job 1 agree with C16? If not, C16 is limited to the adapter.
+3. Did the reserved articles confirm C17? Report the answer either way.
+4. Has the novelty search been repeated?
+5. Can a reader see how much of each gain a simple control already reaches?
