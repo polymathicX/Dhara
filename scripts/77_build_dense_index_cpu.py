@@ -73,6 +73,7 @@ def main() -> None:
     ap.add_argument("--passage-prefix", default="")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--device", default="cpu", help="cuda builds a 39,484-chunk index in minutes instead of hours")
     ap.add_argument("--trust-remote-code", action="store_true")
     ap.add_argument("--out", type=pathlib.Path, required=True)
     ap.add_argument("--queries-only", action="store_true",
@@ -84,7 +85,7 @@ def main() -> None:
 
     if args.threads:
         torch.set_num_threads(args.threads)
-    model = SentenceTransformer(args.model, device="cpu", trust_remote_code=args.trust_remote_code)
+    model = SentenceTransformer(args.model, device=args.device, trust_remote_code=args.trust_remote_code)
     model.max_seq_length = args.max_seq
     out = args.out
     (out / "shards").mkdir(parents=True, exist_ok=True)
@@ -129,7 +130,7 @@ def main() -> None:
         "corpus_file": "data/processed/corpus_v1.jsonl",
         "fine_tuned": "finetuned" in args.model,
         "built_by": "scripts/77_build_dense_index_cpu.py",
-        "built_on": "CPU",
+        "built_on": args.device.upper(),
         "built_date": time.strftime("%Y-%m-%d"),
         "probe_query_file": "probe_query_v2.npy",
         "probe_query_source": "data/processed/probe_questions_v2.jsonl (480 rows, order preserved)",

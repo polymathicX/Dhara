@@ -11,3 +11,5 @@ results/embeddinggemma2_standalone_results_v1/**/*.csv text eol=crlf
 results/hybrid_rerank_v1_qwen_results/** text eol=lf
 configs/blp_cue_study_v2.json text eol=lf
 tests/fixtures/cue_study_toy.jsonl text eol=lf
+# Shell scripts run on Linux GPU machines.
+*.sh text eol=lf
