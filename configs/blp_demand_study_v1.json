@@ -1,0 +1,49 @@
+{
+  "protocol_id": "blp_demand_study_v1",
+  "status": "draft_pending_team_review",
+  "method_locked": false,
+  "research_question": "When do answered questions improve statute retrieval, and why do synthetic questions not replace them? This test asks whether the adapter fitted on 480 answered questions beats the frozen retriever on Bangla legal articles that nobody has scored.",
+  "index": "models/index_bge_m3_acttitle_v1",
+  "corpus_sha256": "e314ab99f861a6bbec01b22071e8c376c3eefeb1d5ff544fd5a8037243a3d144",
+  "training": {
+    "questions": "data/processed/probe_questions_v2.jsonl",
+    "note": "All 480 answered citizen questions. They are training data here, never test data. adapter_newspapers leaves out the 40 that come from other LawyersClub articles."
+  },
+  "settings": {
+    "adapter": {"ridge": 0.1, "width": 0.3, "vote": 0.4},
+    "linear_popularity": {"ridge": 1.0, "popularity": 0.02}
+  },
+  "confirmatory_set": {
+    "items": "data/processed/advocate_citations_v1.jsonl",
+    "part": "reserved",
+    "articles": 100,
+    "why_independent": "LawyersClub Bangladesh articles that never supplied a project question. Labels are the sections the advocate printed. The split is a hash of the URL.",
+    "query_views": ["advocate_title", "advocate_title_opening"],
+    "article_score": "Each article is asked twice, with its title and with its title plus opening. Its score is the mean of the two.",
+    "review": "Every printed citation is confirmed by a person as the same Act and section. No relevance judgement."
+  },
+  "primary_endpoint": "hit10",
+  "primary_contrasts": [
+    ["adapter", "zero_shot"]
+  ],
+  "secondary_contrasts": [
+    ["adapter", "question_blind"],
+    ["adapter", "popularity_only"],
+    ["adapter", "linear_popularity"],
+    ["popularity_only", "zero_shot"],
+    ["adapter_newspapers", "zero_shot"]
+  ],
+  "secondary_endpoints": ["ndcg10", "recall10", "act_hit10", "act_precision5"],
+  "secondary_analysis": "adapter - zero_shot separately for articles with a section that answered one of the 480 questions, and for the others. We expect the gain only in the first group.",
+  "power": "Simulated by scripts/102 from the 95 development articles (demand_rehearsal_v2.json), where the primary difference is +0.142 [0.068, 0.216]. With 100 articles and the 5% level the power is 0.98 for that difference, 0.82 for a true gain of 0.10 and 0.60 for 0.08.",
+  "statistics": {
+    "interval": "95% bootstrap, 10000 resamples of articles, seed 0",
+    "test": "two-sided paired sign flip, 20000 draws",
+    "multiplicity": "One primary contrast, so none is needed. Secondary contrasts are reported with intervals and without a claim of significance."
+  },
+  "rules": [
+    "The reserved part is scored once, after method_locked is true and the citation review is complete.",
+    "The result is reported whatever it is.",
+    "A change to settings, systems, query or endpoint after scoring makes the new analysis exploratory."
+  ]
+}
