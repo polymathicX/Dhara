@@ -3,6 +3,11 @@ read-only documentation tabs (law corpus browser, gold Q&A browser) for a
 supervisor/committee audience to explore the underlying data.
 
     python -m src.app.app
+    DHARA_ANSWERED=1 python -m src.app.app     # also learn from the 480 answered questions
+
+The second form lets similar, already answered questions steer the ranking
+(scripts/100_answered_question_adapter.py measures it). The example questions are then
+training questions, so they show nothing about new ones; the label says so.
 
 Deliberately plain on the search tab, per the supervisor's own guidance recorded
 in DECISIONS.md 2026-08-23: "a fancy GUI is not required... there should be a
@@ -16,6 +21,7 @@ in CLAUDE.md's known-traps table.
 
 from __future__ import annotations
 
+import os
 import pathlib
 import sys
 
@@ -24,12 +30,13 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "src"))
 import gradio as gr  # noqa: E402
 
 from dhara.insights import DomainClassifier, QueryTagger  # noqa: E402
-from dhara.service import Answer, Dhara, cite  # noqa: E402
+from dhara.service import ANSWERED_QUESTIONS, Answer, Dhara, cite  # noqa: E402
 from app import browse  # noqa: E402
 from app.insights_view import InsightsView, results_markdown  # noqa: E402
 
 print("loading Dhara (index + encoder, once)...")
-dhara = Dhara.load()
+LEARN = os.environ.get("DHARA_ANSWERED") == "1"
+dhara = Dhara.load(answered=ANSWERED_QUESTIONS if LEARN else None)
 print(f"loaded. index={dhara.manifest.get('built_by', dhara.manifest.get('checkpoint'))}, "
       f"{dhara.manifest.get('n_chunks', len(dhara.chunk_ids))} chunks")
 
@@ -127,7 +134,7 @@ def format_answer(answer: Answer) -> tuple[str, str]:
     for i, hit in enumerate(answer.hits, 1):
         cards.append(
             f'<div class="hit-card">'
-            f'<span class="hit-score">score {hit.score:.3f} · {hit.domain}</span>'
+            f'<span class="hit-score">{"আগে উত্তর দেওয়া মিল থাকা প্রশ্ন থেকে · " if hit.from_answered else ""}score {hit.score:.3f} · {hit.domain}</span>'
             f'<h4>{i}. {cite(hit)}</h4>'
             f'<div>{hit.provision_title}</div>'
             f'<p>{hit.text_raw}</p>'
@@ -201,7 +208,8 @@ with gr.Blocks(title="ধারা (Dhara) — Bangla Legal Retrieval") as demo:
             gr.Examples(
                 examples=[[q] for q in EXAMPLES_BN],
                 inputs=[query_box],
-                label="২০টি যাচাইকৃত উদাহরণ প্রশ্ন (Gold set থেকে, প্রকৃত সঠিক উত্তরসহ)",
+                label="২০টি উদাহরণ প্রশ্ন (এই প্রশ্নগুলো থেকেই সিস্টেম শিখেছে, তাই এগুলো নতুন প্রশ্নের পরীক্ষা নয়)" if LEARN
+                else "২০টি যাচাইকৃত উদাহরণ প্রশ্ন (Gold set থেকে, প্রকৃত সঠিক উত্তরসহ)",
             )
 
         with gr.Tab("🧪 শ্রেণিবিন্যাস ও ট্যাগিং  ·  Classification & Tagging"):

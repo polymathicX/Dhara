@@ -37,6 +37,7 @@ punctuation and stripped joiners. Two fields, deliberately, per §4.4.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import pathlib
 from dataclasses import dataclass, field, asdict
@@ -44,6 +45,7 @@ from dataclasses import dataclass, field, asdict
 import numpy as np
 
 from . import schema
+from .adapter import AnsweredQuestionAdapter, unit
 from .normalize import light
 
 # The full-corpus index (39,484 chunks) needs a GPU to build
@@ -56,6 +58,8 @@ DEFAULT_INDEX = _FULL_INDEX if _FULL_INDEX.exists() else _DEMOSCOPE_INDEX
 DEFAULT_CORPUS = pathlib.Path("data/processed/corpus_v1.jsonl")
 DEFAULT_THRESHOLDS = pathlib.Path("configs/abstention.json")
 EXCLUSIONS = pathlib.Path("data/processed/excluded_repealed_v1.jsonl")
+# Questions with known answers for the optional adapter (`Dhara.load(answered=...)`).
+ANSWERED_QUESTIONS = pathlib.Path("data/processed/probe_questions_v2.jsonl")
 
 # Used only until `scripts/29_calibrate_abstention.py` has been run. Deliberately
 # conservative: it is better for the demo to abstain on a few answerable
@@ -93,6 +97,7 @@ class Hit:
     risk_tier: str
     source_url: str
     crawl_date: str
+    from_answered: bool = False  # here because of similar answered questions; the plain retriever would not list it
 
 
 @dataclass
@@ -122,6 +127,7 @@ class Dhara:
         self.chunks = chunks
         self.manifest = manifest
         self.thresholds = thresholds
+        self.adapter: AnsweredQuestionAdapter | None = None
 
     # ------------------------------------------------------------------ load
     @classmethod
@@ -131,6 +137,7 @@ class Dhara:
         corpus: pathlib.Path = DEFAULT_CORPUS,
         thresholds: pathlib.Path = DEFAULT_THRESHOLDS,
         device: str | None = None,
+        answered: pathlib.Path | None = None,
     ) -> "Dhara":
         from sentence_transformers import SentenceTransformer
 
@@ -162,9 +169,67 @@ class Dhara:
         model = SentenceTransformer(manifest["checkpoint"], device=device)
         model.max_seq_length = manifest["max_seq_length"]
 
-        return cls(model, embeddings, chunk_ids, by_id, manifest, loaded_thresholds)
+        dhara = cls(model, embeddings, chunk_ids, by_id, manifest, loaded_thresholds)
+        if answered:
+            with answered.open(encoding="utf-8") as fh:
+                dhara.learn([json.loads(line) for line in fh if line.strip()], cache=index)
+        return dhara
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        prefix = self.manifest.get("query_prefix", "")
+        return self.model.encode([prefix + light(t) for t in texts], normalize_embeddings=True,
+                                 convert_to_numpy=True).astype(np.float32)
+
+    def learn(self, answered: list[dict], cache: pathlib.Path | None = None) -> None:
+        """Fit the answered-question adapter on rows with `question_bn` and `gold_provision_ids`.
+
+        The fit takes milliseconds, but encoding a few hundred questions takes minutes on a
+        CPU. With `cache`, the vectors are kept in that folder for the next start. Measured
+        in scripts/100_answered_question_adapter.py.
+        """
+        provisions = [self.chunks[c].provision_id for c in self.chunk_ids]
+        number = {p: i for i, p in enumerate(dict.fromkeys(provisions))}
+        self.provision_of_row = np.array([number[p] for p in provisions])
+        rows = [(r["question_bn"], [number[p] for p in r["gold_provision_ids"] if p in number]) for r in answered]
+        rows = [(q, a) for q, a in rows if a]
+        centroids = np.zeros((len(number), self.C.shape[1]), dtype=np.float32)
+        np.add.at(centroids, self.provision_of_row, self.C)
+        questions = [q for q, _ in rows]
+        key = hashlib.sha256(json.dumps([str(self.manifest.get("checkpoint")), self.manifest.get("query_prefix", ""), questions]).encode()).hexdigest()
+        path = cache / f"answered_questions_{key[:16]}.npy" if cache else None
+        if path and path.exists():
+            vectors = np.load(path)
+        else:
+            vectors = self.encode(questions)
+            if path:
+                np.save(path, vectors)
+        self.adapter = AnsweredQuestionAdapter.fit(vectors, [a for _, a in rows], unit(centroids))
 
     # ---------------------------------------------------------------- search
+    def _best_rows(self, scores: np.ndarray, n: int) -> list[int]:
+        """Row of the best chunk of each of the n best provisions.
+
+        Over-fetches, then collapses sub-chunks: a long section is split into overlapping
+        pieces that share one citation, and three of them would spend three of the five
+        slots re-citing the same provision. A section can have dozens of pieces, so the
+        search widens until n provisions are found.
+        """
+        fetch = n * 8
+        while True:
+            top = np.argpartition(-scores, min(fetch, len(scores) - 1))[:fetch]
+            rows: list[int] = []
+            seen: set[str] = set()
+            for i in top[np.argsort(-scores[top])]:
+                provision = self.chunks[self.chunk_ids[i]].provision_id
+                if provision not in seen:
+                    seen.add(provision)
+                    rows.append(int(i))
+                    if len(rows) == n:
+                        return rows
+            if fetch >= len(scores):
+                return rows
+            fetch *= 8
+
     def search(self, query: str, k: int = 5, show_all: bool = False) -> Answer:
         """`show_all=True` still returns `hits` even when the score would
         normally abstain -- for a demo audience that wants to see the raw
@@ -178,31 +243,26 @@ class Dhara:
             return Answer(query=query, abstained=True,
                           message_bn="একটি প্রশ্ন লিখুন।")
 
-        prefix = self.manifest.get("query_prefix", "")
-        q = self.model.encode([prefix + light(query)], normalize_embeddings=True,
-                              convert_to_numpy=True).astype(np.float32)[0]
+        q = self.encode([query])[0]
         scores = self.C @ q
 
-        # Over-fetch, then collapse sub-chunks: a long section is split into
-        # overlapping pieces that share one citation, and three of them would
-        # spend three of the five slots re-citing the same provision.
         # Fetch enough candidates for TIER_LOOKAHEAD even if the caller's k is
         # smaller -- see the tier-detection note below for why.
-        collect_n = max(k, TIER_LOOKAHEAD)
-        top = np.argpartition(-scores, min(collect_n * 8, len(scores) - 1))[: collect_n * 8]
-        top = top[np.argsort(-scores[top])]
+        plain = self._best_rows(scores, max(k, TIER_LOOKAHEAD))
+        ranked = plain
+        if self.adapter is not None:
+            answered, votes = self.adapter.votes(q[None])
+            bonus = np.zeros(self.provision_of_row.max() + 1, dtype=np.float32)
+            bonus[answered] = votes[0]
+            ranked = self._best_rows(self.C @ self.adapter.transform(q[None])[0] + bonus[self.provision_of_row], len(plain))
+        plain_first = {self.chunks[self.chunk_ids[row]].provision_id for row in plain[:k]}
 
-        all_hits: list[Hit] = []
-        seen: set[str] = set()
-        for i in top:
-            chunk = self.chunks[self.chunk_ids[i]]
-            if chunk.provision_id in seen:
-                continue
-            seen.add(chunk.provision_id)
-            all_hits.append(Hit(
+        def as_hit(row: int) -> Hit:
+            chunk = self.chunks[self.chunk_ids[row]]
+            return Hit(
                 chunk_id=chunk.chunk_id,
                 provision_id=chunk.provision_id,
-                score=float(scores[i]),
+                score=float(scores[row]),
                 act_title=chunk.act_title_bn or chunk.act_title_en or chunk.act_id,
                 act_year=str(chunk.act_year or ""),
                 provision_kind=chunk.provision_kind or "section",
@@ -213,10 +273,11 @@ class Dhara:
                 risk_tier=chunk.risk_tier or "low",
                 source_url=chunk.source_url or "",
                 crawl_date=str(chunk.crawl_date or ""),
-            ))
-            if len(all_hits) == collect_n:
-                break
-        hits = all_hits[:k]
+                from_answered=chunk.provision_id not in plain_first,
+            )
+
+        lookahead = [as_hit(row) for row in ranked]
+        hits = lookahead[:k]
 
         # Risk tier comes from what was retrieved, since the query carries no
         # label. Any high-tier provision in the top hits raises the bar and turns
@@ -233,7 +294,7 @@ class Dhara:
         # intended behavior -- the risk framing must be stable for a given
         # question regardless of how many results the caller asked to see.
         tier = "low"
-        for hit in all_hits[:TIER_LOOKAHEAD]:
+        for hit in lookahead[:TIER_LOOKAHEAD]:
             if hit.risk_tier == "high":
                 tier = "high"
                 break
@@ -241,7 +302,8 @@ class Dhara:
                 tier = "medium"
 
         threshold = self.thresholds.get(tier, self.thresholds.get("default", 0.52))
-        top_score = hits[0].score if hits else None
+        # Always the plain retriever's best score: the thresholds were set on it.
+        top_score = float(scores[plain[0]]) if plain else None
 
         if top_score is None or top_score < threshold:
             return Answer(
