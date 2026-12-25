@@ -32,6 +32,7 @@ once finetuned_query_encoder_v1 python scripts/104_finetune_query_encoder.py --r
 python scripts/103_answered_before.py --fetch --encode --model BAAI/bge-m3 --device cuda
 once answered_before_bge_m3_v1 python scripts/103_answered_before.py --model BAAI/bge-m3 --run-id answered_before_bge_m3_v1
 once same_section_removed_bge_m3_v1 python scripts/108_same_section_removed.py --settings-from answered_before_bge_m3_v1 --run-id same_section_removed_bge_m3_v1
+once close_questions_removed_bge_m3_v1 python scripts/109_close_questions_removed.py --settings-from answered_before_bge_m3_v1 --run-id close_questions_removed_bge_m3_v1
 once published_benchmarks_bge_m3_v1 python scripts/107_published_benchmarks.py --model BAAI/bge-m3 --run-id published_benchmarks_bge_m3_v1
 
 # 3. and 4. Other encoders on the Bangla corpus

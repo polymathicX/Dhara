@@ -565,6 +565,70 @@ four benchmarks,"bsard: adapter with 100 answered questions, gain, hit10",0.2793
 "same test question, other training set","bsard: adapter, move only with default settings, without as many of the most similar others, gain, ndcg10",0.5295,0.4740,0.5836,same_section_removed_v1,bsard > default_settings > move_only > ndcg10 > nearest_others > gain
 "same test question, other training set","bsard: adapter, move only, random others removed minus same section removed, ndcg10",0.4436,0.3918,0.4927,same_section_removed_v1,bsard > move_only > ndcg10 > random_others_minus_same_section
 "same test question, other training set","bsard: adapter, move only, nearest others removed minus same section removed, ndcg10",0.4841,0.4320,0.5331,same_section_removed_v1,bsard > move_only > ndcg10 > nearest_others_minus_same_section
+closest training questions removed,dhara: median text overlap with the closest training question,0.1019,,,close_questions_removed_v1,dhara > median_overlap_with_the_closest_training_question
+closest training questions removed,"dhara: adapter, all training questions, gain, hit10",0.4354,0.3832,0.4865,close_questions_removed_v1,dhara > all > hit10 > gain
+closest training questions removed,"dhara: adapter, all training questions, gain, ndcg10",0.3668,0.3282,0.4040,close_questions_removed_v1,dhara > all > ndcg10 > gain
+closest training questions removed,"dhara: without those of text overlap 0.5 or more, share of test questions affected",0.0042,,,close_questions_removed_v1,dhara > overlap_0.5 > share_of_test_questions_affected
+closest training questions removed,"dhara: adapter, without those of text overlap 0.5 or more, gain, hit10",0.4354,0.3832,0.4865,close_questions_removed_v1,dhara > overlap_0.5 > hit10 > gain
+closest training questions removed,"dhara: adapter, without those of text overlap 0.5 or more, gain, ndcg10",0.3666,0.3280,0.4038,close_questions_removed_v1,dhara > overlap_0.5 > ndcg10 > gain
+closest training questions removed,"dhara: without those of text overlap 0.3 or more, share of test questions affected",0.0125,,,close_questions_removed_v1,dhara > overlap_0.3 > share_of_test_questions_affected
+closest training questions removed,"dhara: adapter, without those of text overlap 0.3 or more, gain, hit10",0.4354,0.3832,0.4865,close_questions_removed_v1,dhara > overlap_0.3 > hit10 > gain
+closest training questions removed,"dhara: adapter, without those of text overlap 0.3 or more, gain, ndcg10",0.3654,0.3270,0.4026,close_questions_removed_v1,dhara > overlap_0.3 > ndcg10 > gain
+closest training questions removed,"dhara: without those of text overlap 0.2 or more, share of test questions affected",0.0250,,,close_questions_removed_v1,dhara > overlap_0.2 > share_of_test_questions_affected
+closest training questions removed,"dhara: adapter, without those of text overlap 0.2 or more, gain, hit10",0.4354,0.3832,0.4865,close_questions_removed_v1,dhara > overlap_0.2 > hit10 > gain
+closest training questions removed,"dhara: adapter, without those of text overlap 0.2 or more, gain, ndcg10",0.3651,0.3266,0.4022,close_questions_removed_v1,dhara > overlap_0.2 > ndcg10 > gain
+closest training questions removed,"dhara: adapter, without the closest one, gain, hit10",0.4271,0.3753,0.4785,close_questions_removed_v1,dhara > closest_1 > hit10 > gain
+closest training questions removed,"dhara: adapter, without the closest one, gain, ndcg10",0.3527,0.3156,0.3899,close_questions_removed_v1,dhara > closest_1 > ndcg10 > gain
+closest training questions removed,"dhara: adapter, without the five closest, gain, hit10",0.4208,0.3686,0.4738,close_questions_removed_v1,dhara > closest_5 > hit10 > gain
+closest training questions removed,"dhara: adapter, without the five closest, gain, ndcg10",0.3358,0.2978,0.3734,close_questions_removed_v1,dhara > closest_5 > ndcg10 > gain
+closest training questions removed,ilsic: median text overlap with the closest training question,0.1072,,,close_questions_removed_v1,ilsic > median_overlap_with_the_closest_training_question
+closest training questions removed,"ilsic: adapter, all training questions, gain, hit10",0.4402,0.4043,0.4773,close_questions_removed_v1,ilsic > all > hit10 > gain
+closest training questions removed,"ilsic: adapter, all training questions, gain, ndcg10",0.3561,0.3308,0.3824,close_questions_removed_v1,ilsic > all > ndcg10 > gain
+closest training questions removed,"ilsic: without those of text overlap 0.5 or more, share of test questions affected",0.0012,,,close_questions_removed_v1,ilsic > overlap_0.5 > share_of_test_questions_affected
+closest training questions removed,"ilsic: adapter, without those of text overlap 0.5 or more, gain, hit10",0.4402,0.4043,0.4773,close_questions_removed_v1,ilsic > overlap_0.5 > hit10 > gain
+closest training questions removed,"ilsic: adapter, without those of text overlap 0.5 or more, gain, ndcg10",0.3559,0.3306,0.3822,close_questions_removed_v1,ilsic > overlap_0.5 > ndcg10 > gain
+closest training questions removed,"ilsic: without those of text overlap 0.3 or more, share of test questions affected",0.0072,,,close_questions_removed_v1,ilsic > overlap_0.3 > share_of_test_questions_affected
+closest training questions removed,"ilsic: adapter, without those of text overlap 0.3 or more, gain, hit10",0.4402,0.4043,0.4773,close_questions_removed_v1,ilsic > overlap_0.3 > hit10 > gain
+closest training questions removed,"ilsic: adapter, without those of text overlap 0.3 or more, gain, ndcg10",0.3556,0.3303,0.3819,close_questions_removed_v1,ilsic > overlap_0.3 > ndcg10 > gain
+closest training questions removed,"ilsic: without those of text overlap 0.2 or more, share of test questions affected",0.0156,,,close_questions_removed_v1,ilsic > overlap_0.2 > share_of_test_questions_affected
+closest training questions removed,"ilsic: adapter, without those of text overlap 0.2 or more, gain, hit10",0.4414,0.4055,0.4785,close_questions_removed_v1,ilsic > overlap_0.2 > hit10 > gain
+closest training questions removed,"ilsic: adapter, without those of text overlap 0.2 or more, gain, ndcg10",0.3553,0.3300,0.3816,close_questions_removed_v1,ilsic > overlap_0.2 > ndcg10 > gain
+closest training questions removed,"ilsic: adapter, without the closest one, gain, hit10",0.4366,0.4007,0.4737,close_questions_removed_v1,ilsic > closest_1 > hit10 > gain
+closest training questions removed,"ilsic: adapter, without the closest one, gain, ndcg10",0.3470,0.3214,0.3732,close_questions_removed_v1,ilsic > closest_1 > ndcg10 > gain
+closest training questions removed,"ilsic: adapter, without the five closest, gain, hit10",0.4258,0.3899,0.4629,close_questions_removed_v1,ilsic > closest_5 > hit10 > gain
+closest training questions removed,"ilsic: adapter, without the five closest, gain, ndcg10",0.3369,0.3113,0.3633,close_questions_removed_v1,ilsic > closest_5 > ndcg10 > gain
+closest training questions removed,stard: median text overlap with the closest training question,0.0556,,,close_questions_removed_v1,stard > median_overlap_with_the_closest_training_question
+closest training questions removed,"stard: adapter, all training questions, gain, hit10",0.1821,0.1620,0.2035,close_questions_removed_v1,stard > all > hit10 > gain
+closest training questions removed,"stard: adapter, all training questions, gain, ndcg10",0.1370,0.1201,0.1545,close_questions_removed_v1,stard > all > ndcg10 > gain
+closest training questions removed,"stard: without those of text overlap 0.5 or more, share of test questions affected",0.0175,,,close_questions_removed_v1,stard > overlap_0.5 > share_of_test_questions_affected
+closest training questions removed,"stard: adapter, without those of text overlap 0.5 or more, gain, hit10",0.1815,0.1614,0.2029,close_questions_removed_v1,stard > overlap_0.5 > hit10 > gain
+closest training questions removed,"stard: adapter, without those of text overlap 0.5 or more, gain, ndcg10",0.1377,0.1208,0.1554,close_questions_removed_v1,stard > overlap_0.5 > ndcg10 > gain
+closest training questions removed,"stard: without those of text overlap 0.3 or more, share of test questions affected",0.0518,,,close_questions_removed_v1,stard > overlap_0.3 > share_of_test_questions_affected
+closest training questions removed,"stard: adapter, without those of text overlap 0.3 or more, gain, hit10",0.1795,0.1594,0.2009,close_questions_removed_v1,stard > overlap_0.3 > hit10 > gain
+closest training questions removed,"stard: adapter, without those of text overlap 0.3 or more, gain, ndcg10",0.1340,0.1173,0.1515,close_questions_removed_v1,stard > overlap_0.3 > ndcg10 > gain
+closest training questions removed,"stard: without those of text overlap 0.2 or more, share of test questions affected",0.0946,,,close_questions_removed_v1,stard > overlap_0.2 > share_of_test_questions_affected
+closest training questions removed,"stard: adapter, without those of text overlap 0.2 or more, gain, hit10",0.1782,0.1581,0.1990,close_questions_removed_v1,stard > overlap_0.2 > hit10 > gain
+closest training questions removed,"stard: adapter, without those of text overlap 0.2 or more, gain, ndcg10",0.1326,0.1160,0.1503,close_questions_removed_v1,stard > overlap_0.2 > ndcg10 > gain
+closest training questions removed,"stard: adapter, without the closest one, gain, hit10",0.1594,0.1400,0.1802,close_questions_removed_v1,stard > closest_1 > hit10 > gain
+closest training questions removed,"stard: adapter, without the closest one, gain, ndcg10",0.1254,0.1097,0.1418,close_questions_removed_v1,stard > closest_1 > ndcg10 > gain
+closest training questions removed,"stard: adapter, without the five closest, gain, hit10",0.1225,0.1043,0.1419,close_questions_removed_v1,stard > closest_5 > hit10 > gain
+closest training questions removed,"stard: adapter, without the five closest, gain, ndcg10",0.0922,0.0788,0.1063,close_questions_removed_v1,stard > closest_5 > ndcg10 > gain
+closest training questions removed,bsard: median text overlap with the closest training question,0.4195,,,close_questions_removed_v1,bsard > median_overlap_with_the_closest_training_question
+closest training questions removed,"bsard: adapter, all training questions, gain, hit10",0.4550,0.3829,0.5270,close_questions_removed_v1,bsard > all > hit10 > gain
+closest training questions removed,"bsard: adapter, all training questions, gain, ndcg10",0.5138,0.4554,0.5720,close_questions_removed_v1,bsard > all > ndcg10 > gain
+closest training questions removed,"bsard: without those of text overlap 0.5 or more, share of test questions affected",0.4189,,,close_questions_removed_v1,bsard > overlap_0.5 > share_of_test_questions_affected
+closest training questions removed,"bsard: adapter, without those of text overlap 0.5 or more, gain, hit10",0.4009,0.3288,0.4775,close_questions_removed_v1,bsard > overlap_0.5 > hit10 > gain
+closest training questions removed,"bsard: adapter, without those of text overlap 0.5 or more, gain, ndcg10",0.4283,0.3720,0.4861,close_questions_removed_v1,bsard > overlap_0.5 > ndcg10 > gain
+closest training questions removed,"bsard: without those of text overlap 0.3 or more, share of test questions affected",0.6847,,,close_questions_removed_v1,bsard > overlap_0.3 > share_of_test_questions_affected
+closest training questions removed,"bsard: adapter, without those of text overlap 0.3 or more, gain, hit10",0.3559,0.2793,0.4324,close_questions_removed_v1,bsard > overlap_0.3 > hit10 > gain
+closest training questions removed,"bsard: adapter, without those of text overlap 0.3 or more, gain, ndcg10",0.3606,0.3010,0.4214,close_questions_removed_v1,bsard > overlap_0.3 > ndcg10 > gain
+closest training questions removed,"bsard: without those of text overlap 0.2 or more, share of test questions affected",0.8649,,,close_questions_removed_v1,bsard > overlap_0.2 > share_of_test_questions_affected
+closest training questions removed,"bsard: adapter, without those of text overlap 0.2 or more, gain, hit10",0.2928,0.2162,0.3694,close_questions_removed_v1,bsard > overlap_0.2 > hit10 > gain
+closest training questions removed,"bsard: adapter, without those of text overlap 0.2 or more, gain, ndcg10",0.2588,0.2029,0.3141,close_questions_removed_v1,bsard > overlap_0.2 > ndcg10 > gain
+closest training questions removed,"bsard: adapter, without the closest one, gain, hit10",0.4099,0.3333,0.4865,close_questions_removed_v1,bsard > closest_1 > hit10 > gain
+closest training questions removed,"bsard: adapter, without the closest one, gain, ndcg10",0.4452,0.3855,0.5044,close_questions_removed_v1,bsard > closest_1 > ndcg10 > gain
+closest training questions removed,"bsard: adapter, without the five closest, gain, hit10",0.3333,0.2568,0.4099,close_questions_removed_v1,bsard > closest_5 > hit10 > gain
+closest training questions removed,"bsard: adapter, without the five closest, gain, ndcg10",0.3292,0.2717,0.3887,close_questions_removed_v1,bsard > closest_5 > ndcg10 > gain
 BSARD with the metrics of its papers,"frozen encoder, R@100",0.4861,0.4312,0.5409,published_benchmarks_v1,bsard > ours > frozen encoder > R@100
 BSARD with the metrics of its papers,"frozen encoder, R@200",0.5659,0.5121,0.6182,published_benchmarks_v1,bsard > ours > frozen encoder > R@200
 BSARD with the metrics of its papers,"frozen encoder, R@500",0.6833,0.6323,0.7337,published_benchmarks_v1,bsard > ours > frozen encoder > R@500

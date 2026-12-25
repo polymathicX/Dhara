@@ -20,7 +20,7 @@ FIGURES = Path("docs/research/figures")
 BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e3e3e3"
 
 ADAPTER, WORDING, BLIND, SEEN = "answered_question_adapter_v2", "wording_or_demand_v3", "question_blind_control_v1", "answered_before_v1"
-REMOVAL, REHEARSAL, PUBLISHED = "same_section_removed_v1", "demand_rehearsal_v2", "published_benchmarks_v1"
+REMOVAL, CLOSE, REHEARSAL, PUBLISHED = "same_section_removed_v1", "close_questions_removed_v1", "demand_rehearsal_v2", "published_benchmarks_v1"
 SYSTEMS = {"zero_shot": "frozen BGE-M3", "question_blind": "fixed list, question never read", "popularity_only": "frozen BGE-M3 + popularity",
            "nearest_questions": "vote of the nearest answered questions", "linear_popularity": "first version: linear adapter + popularity",
            "votes_only": "adapter, votes only", "move_only": "adapter, move only", "adapter": "adapter"}
@@ -136,6 +136,15 @@ def wanted() -> list[tuple[str, str, str, str]]:
                     add("same test question, other training set", f"{b}: {names[variant]} with default settings, {label}, gain, {m}", REMOVAL, f"{b} > default_settings > {variant} > {m} > {name} > gain")
                 for name in ("random_others", "nearest_others"):
                     add("same test question, other training set", f"{b}: {names[variant]}, {name.replace('_', ' ')} removed minus same section removed, {m}", REMOVAL, f"{b} > {variant} > {m} > {name}_minus_same_section")
+    without = {"all": "all training questions", "overlap_0.5": "without those of text overlap 0.5 or more", "overlap_0.3": "without those of text overlap 0.3 or more",
+               "overlap_0.2": "without those of text overlap 0.2 or more", "closest_1": "without the closest one", "closest_5": "without the five closest"}
+    for b in BENCHMARKS:
+        add("closest training questions removed", f"{b}: median text overlap with the closest training question", CLOSE, f"{b} > median_overlap_with_the_closest_training_question")
+        for condition, label in without.items():
+            if condition.startswith("overlap"):
+                add("closest training questions removed", f"{b}: {label}, share of test questions affected", CLOSE, f"{b} > {condition} > share_of_test_questions_affected")
+            for m in ("hit10", "ndcg10"):
+                add("closest training questions removed", f"{b}: adapter, {label}, gain, {m}", CLOSE, f"{b} > {condition} > {m} > gain")
     for system in ("frozen encoder", "fixed list of common sections", "vote of the nearest training questions", "adapter", "adapter, 709 training questions",
                    "adapter, training questions with cosine >= 0.95 removed", "adapter, training questions with cosine >= 0.91 removed"):
         for m in ("R@100", "R@200", "R@500", "MAP", "MRP"):
@@ -233,7 +242,7 @@ def figure_answered_before(seen: dict, removal: dict) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    runs = {name: load(name) for name in (ADAPTER, WORDING, BLIND, SEEN, REMOVAL, REHEARSAL, PUBLISHED)}
+    runs = {name: load(name) for name in (ADAPTER, WORDING, BLIND, SEEN, REMOVAL, CLOSE, REHEARSAL, PUBLISHED)}
     for name, run in runs.items():
         if run is None:
             print(f"{name}.json is missing; its rows are left out")

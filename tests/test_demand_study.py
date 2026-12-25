@@ -37,6 +37,11 @@ def removal():
     return load("108_same_section_removed.py")
 
 
+@pytest.fixture(scope="module")
+def closeness():
+    return load("109_close_questions_removed.py")
+
+
 ITEMS = [{"item_id": "a", "cited_provision_ids": ["p1", "p2"]}, {"item_id": "b", "cited_provision_ids": ["p3"]}]
 
 
@@ -138,6 +143,18 @@ def test_leaving_out_questions_equals_a_new_fit_without_them(removal):
     weights = removal.weights_without(inverse, k, gone)
     assert weights[gone].tolist() == [0, 0, 0, 0]
     assert weights @ answers == pytest.approx(refit)
+
+
+def test_text_overlap_counts_shared_five_character_pieces(closeness):
+    # "abcdef" and "abcdeg" share one of three pieces; Bangla letters count like any others.
+    got = closeness.text_overlap(["abcdef", "ভাড়াটিয়া"], ["ABCDEF", "abcdeg", "ভাড়াটিয়া", "xyzxyz"])
+    assert got == pytest.approx(np.array([[1, 1 / 3, 0, 0], [0, 0, 1, 0]]))
+
+
+def test_close_questions_are_picked_by_overlap_or_by_vector(closeness):
+    overlap, cosine = np.array([[0.6, 0.25, 0.0, 0.1, 0.0, 0.0]]), np.array([[0.1, 0.9, 0.8, 0.7, 0.6, 0.5]])
+    picked = {name: np.flatnonzero(gone[0]).tolist() for name, gone in closeness.to_remove(overlap, cosine).items()}
+    assert picked == {"all": [], "overlap_0.5": [0], "overlap_0.3": [0], "overlap_0.2": [0, 1], "closest_1": [1], "closest_5": [1, 2, 3, 4, 5]}
 
 
 def test_table_paths_can_ask_for_the_smallest_entry():
