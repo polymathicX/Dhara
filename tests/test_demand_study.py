@@ -1,6 +1,7 @@
 """Guards of the demand study: the reserved set, the citation review and the matched training pairs."""
 
 import importlib.util
+import json
 from collections import Counter
 from pathlib import Path
 
@@ -43,6 +44,28 @@ def closeness():
 
 
 ITEMS = [{"item_id": "a", "cited_provision_ids": ["p1", "p2"]}, {"item_id": "b", "cited_provision_ids": ["p3"]}]
+
+
+def test_finetuning_section_arms_match_and_exclude_cross_fold_copies():
+    tune = load("104_finetune_query_encoder.py")
+    inputs = [("unpaid salary after dismissal", ["a", "b"]),
+              ("unpaid salary after dismissals", ["c"]),
+              ("import duty was charged", ["c"]),
+              ("the landlord locked the gate", ["d", "e"]),
+              ("contract signatures are in dispute", ["a"]),
+              ("young worker injured at factory", ["b", "f"]),
+              ("electricity bill paid twice", ["g", "h"])]
+    probes = [{"question_bn": text, "gold_provision_ids": labels} for text, labels in inputs]
+    folds = np.array([0, 1, 1, 1, 1, 1, 1])
+    arms, report = tune.section_training_rows(probes, folds, 0, seed=0)
+    disjoint, exposed = (arms[name] for name in tune.SECTION_POOLS)
+    assert not {0, 1} & set(np.r_[disjoint, exposed])
+    assert [len(inputs[i][1]) for i in disjoint] == [len(inputs[i][1]) for i in exposed]
+    assert not any({"a", "b"} & set(inputs[i][1]) for i in disjoint)
+    assert any({"a", "b"} & set(inputs[i][1]) for i in exposed)
+    assert report["test_questions_with_exposed_section"] == 1
+    assert report["excluded_near_duplicate_train_questions"] == 1
+    json.dumps(report)
 
 
 def review(**answers):

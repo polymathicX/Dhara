@@ -1,0 +1,55 @@
+{
+  "run_id": "finetune_section_design_v1",
+  "script": "scripts/104_finetune_query_encoder.py",
+  "status": "design_only_no_scores",
+  "seed": 0,
+  "near_duplicate_jaccard": 0.3,
+  "probes_sha256": "e695b51ac4aa445e95638a602f9ed3059c935442be297c18a92e9eb583d53e11",
+  "folds": [
+    {
+      "fold": 0,
+      "test_questions": 85,
+      "excluded_near_duplicate_train_questions": 1,
+      "questions_per_arm": 99,
+      "positive_pairs_per_arm": 160,
+      "swapped_questions": 50,
+      "test_questions_with_exposed_section": 59
+    },
+    {
+      "fold": 1,
+      "test_questions": 122,
+      "excluded_near_duplicate_train_questions": 1,
+      "questions_per_arm": 66,
+      "positive_pairs_per_arm": 108,
+      "swapped_questions": 33,
+      "test_questions_with_exposed_section": 77
+    },
+    {
+      "fold": 2,
+      "test_questions": 102,
+      "excluded_near_duplicate_train_questions": 1,
+      "questions_per_arm": 76,
+      "positive_pairs_per_arm": 126,
+      "swapped_questions": 39,
+      "test_questions_with_exposed_section": 60
+    },
+    {
+      "fold": 3,
+      "test_questions": 82,
+      "excluded_near_duplicate_train_questions": 3,
+      "questions_per_arm": 109,
+      "positive_pairs_per_arm": 178,
+      "swapped_questions": 55,
+      "test_questions_with_exposed_section": 66
+    },
+    {
+      "fold": 4,
+      "test_questions": 89,
+      "excluded_near_duplicate_train_questions": 0,
+      "questions_per_arm": 92,
+      "positive_pairs_per_arm": 159,
+      "swapped_questions": 47,
+      "test_questions_with_exposed_section": 73
+    }
+  ]
+}

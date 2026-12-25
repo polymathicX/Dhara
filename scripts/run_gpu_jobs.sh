@@ -27,6 +27,8 @@ fi
 # 1. Do the sections matter more than the wording for a really fine-tuned encoder too?
 python scripts/104_finetune_query_encoder.py --smoke
 once finetuned_query_encoder_v1 python scripts/104_finetune_query_encoder.py --run-id finetuned_query_encoder_v1
+once finetuned_section_exposure_v1 python scripts/104_finetune_query_encoder.py \
+  --pools section_disjoint section_overlap --run-id finetuned_section_exposure_v1
 
 # 2. One encoder on all four benchmarks
 python scripts/103_answered_before.py --fetch --encode --model BAAI/bge-m3 --device cuda
@@ -49,4 +51,6 @@ Query:" ""
 # 1 again, with other seeds and other training pairs
 for seed in 1 2; do
   once "finetuned_query_encoder_seed${seed}_v1" python scripts/104_finetune_query_encoder.py --seed "$seed" --run-id "finetuned_query_encoder_seed${seed}_v1"
+  once "finetuned_section_exposure_seed${seed}_v1" python scripts/104_finetune_query_encoder.py \
+    --pools section_disjoint section_overlap --seed "$seed" --run-id "finetuned_section_exposure_seed${seed}_v1"
 done
