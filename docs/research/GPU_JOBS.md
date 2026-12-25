@@ -1,6 +1,6 @@
 # GPU jobs for the BLP paper
 
-For whoever has the university GPU. The main results already exist and ran on a laptop CPU. These jobs answer questions a reviewer is likely to ask. None of them touches the 100 reserved articles.
+For whoever has the university GPU. The main exploratory results already exist and ran on a laptop CPU. Start the full jobs after the team records agreement on legacy cross-validation in [section 7 of the plan](BLP_2027_TEAM_PLAN.md#7-rules). The 100 reserved articles are outside these jobs.
 
 ## Run
 
@@ -34,13 +34,24 @@ The script skips finished runs, and an interrupted fine-tuning job continues fro
 | # | Job | Reviewer's question | Output |
 |---|---|---|---|
 | 1 | Fine-tune the question encoder on five training pools, 5 folds each. Every encoder is also scored with the votes of the adapter (`+votes`) | "Do sections matter more than wording only for your closed-form adapter?" | `finetuned_query_encoder_v1.json` |
+| 1b | Fine-tune the same question encoder with either disjoint or partially overlapping training sections, using the same test folds and matched training budgets | "Does same-section supervision matter when the encoder learns directly, without answer votes?" | `finetuned_section_exposure_v1.json` |
 | 2 | BGE-M3 on the Indian, Chinese and Belgian benchmarks, then the two removal experiments and the comparison with published results | "You compare benchmarks with different encoders." | `answered_before_bge_m3_v1.json`, `same_section_removed_bge_m3_v1.json`, `close_questions_removed_bge_m3_v1.json`, `published_benchmarks_bge_m3_v1.json` |
 | 3 | multilingual-e5-large on the Bangla corpus | "Does it hold for another encoder?" | `adapter_on_e5_large_v1.json` |
 | 4 | Qwen3-Embedding-0.6B on the Bangla corpus | The same, with a newer model | `adapter_on_qwen3_embedding_06b_v1.json` |
 | 5 | An LLM writes citizen-style questions, for asked sections and for random ones | "Your synthetic questions are just badly written." | `wording_or_demand_<model>_v1.json` |
 | 6 | The same LLM names the section from memory | "Why not simply ask an LLM?" | `closed_book_<model>_v1.json` |
 
-Do them in this order. Job 1 matters most. If time is short, stop after job 2. At the end the script repeats job 1 with two other seeds.
+Run jobs 1 and 1b first. If time is short, stop after job 2. At the end the script repeats jobs 1 and 1b with two other seeds.
+
+### Matched section exposure in job 1b
+
+Use the existing five source-case folds. In each fold, both training arms exclude the held cases and exclude exact normalized duplicates and any training question with character 5-gram Jaccard overlap of at least 0.3 with a held question. Build a section-disjoint arm from the remaining rows that share no designated provision with the held fold. For the overlap arm, replace up to half the disjoint rows within each label-cardinality stratum with a seeded sample of questions sharing at least one held provision. Both arms have identical question and positive-pair counts, and share the unswapped rows. The provision corpus, initialization, number of updates and test questions stay fixed.
+
+The primary exploratory contrast is overlap minus disjoint Hit@10 at 200 updates with no answer votes. Report nDCG@10 and the votes-enabled scores as secondary analyses. Report the exposure count per fold, paired intervals over source cases, both arms against the frozen index, and results from all seeds completed. Training question selection changes alongside exposure, so limit the inference to this intervention and the legacy collection. The [CPU design check](../../results/runs/finetune_section_design_v1.json) records the counts before any fine-tuning scores exist.
+
+```bash
+python scripts/104_finetune_query_encoder.py --pools section_disjoint section_overlap --run-id finetuned_section_exposure_v1
+```
 
 ## Before you trust a result
 
@@ -51,4 +62,4 @@ Do them in this order. Job 1 matters most. If time is short, stop after job 2. A
 
 ## Memory
 
-Job 1 trains the top 12 of 24 layers with batch size 16. If the GPU runs out of memory, use `--train-layers 6` or `--batch 8` and note it in the log. The time has not been measured on a GPU yet. The first fold prints its duration, and there are 25 trainings per seed.
+Jobs 1 and 1b train the top 12 of 24 layers with batch size 16. If memory requires `--train-layers 6` or `--batch 8`, apply the same settings to both arms and use a new run ID. GPU duration remains unmeasured. There are 25 trainings per seed in job 1 and 10 in job 1b.

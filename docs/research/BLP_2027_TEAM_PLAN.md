@@ -10,13 +10,15 @@ Every number below is a row of [`demand_study_v1.csv`](../../results/tables/dema
 
 **Working title.** *Someone Has Asked This Before: Adapting Bangla Statute Retrieval with a Few Dozen Answered Questions*
 
-**Research question.** When do answered questions improve statute retrieval, and why do synthetic questions not replace them?
+**Research question.** When a statute retriever learns from answered questions, does it learn to turn everyday language into law, or mostly which sections people need?
+
+We distinguish two empirical signals. Earlier answers provide examples of everyday wording and labels for sections that recur in later questions. The paired removal experiment changes which training examples are available for the same evaluation question. The wording-by-section experiment changes those two properties separately at a fixed training budget.
 
 **The argument.**
 
 1. **New questions need old sections.** In four collections, from Bangladesh, India, China and Belgium, 72% to 99% of the test questions need a section of law that already answered a training question.
 2. **So a small adapter is enough.** The document index and the encoder stay frozen. The adapter looks at similar questions that somebody has answered, moves the new question the way they had to move, and lets their answers vote. It needs no GPU: 400 questions are fitted in a fraction of a second on a laptop. On Dhara it raises Hit@10 from 0.354 to 0.792.
-3. **The gain comes from the section, not from similar text.** We keep a test question and remove its training questions about the same section. Then the gain of the adapter is gone, in all four collections. When we remove equally many of the most similar questions about *other* sections instead, the gain stays. Repeated questions are not the reason either: without the five closest training questions, two thirds of the gain or more is left.
+3. **The adapter depends strongly on same-section examples.** We keep the evaluation question fixed and remove its same-section training questions. The gain falls to a small positive or a negative value in all four collections. Removing similar questions on other sections preserves much more of the gain. The control matches the number removed when enough other-section questions are available. Removing the five closest training questions separately leaves about two thirds of the gain or more in the original evaluation populations.
 4. **This explains what synthetic questions lack.** They are usually about other sections than the ones people ask about. When we vary the sections and the wording separately, the sections matter more in Bangla and in Indian English. Citizen wording comes second, and it matters more when there are more questions.
 5. **A team with little money can use this.** With 25 answered questions the adapter reaches 0.604, with 50 it reaches 0.670. Synthetic questions help too, if they are about sections that people ask about.
 6. **There is a clear limit.** For a section or an Act that nobody has asked about, the adapter does not help, and it can hide the right answer.
@@ -110,7 +112,8 @@ The [novelty matrix](BLP_2027_NOVELTY_MATRIX.md) has the details. The closest wo
 | [Kucia and Gawlik, CIKM 2026](https://arxiv.org/abs/2609.14579) | Real users of a university system ask about few topics, and synthetic questions spread evenly. | They compare test sets. They train nothing, and they do not separate topic from wording. |
 | [ILSIC, 2026](https://arxiv.org/abs/2602.00881) | Training on LLM-written lay questions did not help. The authors say these questions fail to capture lay language. | The questions were also about other sections. On the same data, in a retrieval setting, we find that this matters more. |
 | [G-DSR](https://aclanthology.org/2023.eacl-main.203), [CuSINeS](https://arxiv.org/abs/2404.00590), [QABISAR](https://arxiv.org/abs/2412.00934), [STARD](https://arxiv.org/abs/2406.15313) | Better and better trained retrievers for BSARD and STARD. | How much of any gain comes from sections that already occurred in training. |
-| [Lewis et al., 2021](https://arxiv.org/abs/2008.02637), [Zhan et al., 2022](https://arxiv.org/abs/2204.11447) | Scores in question answering and web search depend on overlap between training and test. | We measure it for statutes in four countries, show by removal that the section is the cause and not a repeated question, and turn it into advice for low-resource teams. |
+| [Murre, 2026](https://lexbound.ai/en/lab/research/beyond-bm25), [Wu et al., 2026](https://aclanthology.org/2026.findings-emnlp.2013/) | Study unseen relevant articles in Belgian statute retrieval and coverage of relevant statutes in a Chinese consultation graph. | Compare matched training conditions on the same evaluation questions and vary target distribution separately from citizen versus synthetic wording. |
+| [Lewis et al., 2021](https://arxiv.org/abs/2008.02637), [Zhan et al., 2022](https://arxiv.org/abs/2204.11447) | Scores in question answering and web search depend on overlap between training and test. | Quantify how same-section examples and near copies affect the adapter in four collections, then test whether the effect extends to fine-tuning. |
 
 ## 4. What is left to do
 
@@ -126,7 +129,7 @@ There is one primary comparison: the adapter against the frozen retriever. If th
 
 ### 4.2 GPU jobs
 
-[`GPU_JOBS.md`](GPU_JOBS.md) lists six jobs, each tied to a question a reviewer may ask. The most important one repeats the experiment on sections and wording with a really fine-tuned encoder. `bash scripts/run_gpu_jobs.sh` runs them in order and can be restarted.
+[`GPU_JOBS.md`](GPU_JOBS.md) lists the planned jobs. The first repeats the section-by-wording experiment with a fine-tuned query encoder. The next compares fine-tuning with and without same-section training exposure on the same questions, at matched training budgets. These are exploratory legacy cross-validation diagnostics, conditional on team agreement under section 7. `bash scripts/run_gpu_jobs.sh` runs the jobs in order and can be restarted.
 
 ### 4.3 Optional: questions from after the corpus was frozen
 
@@ -147,8 +150,8 @@ A result goes into the paper only after a teammate has rerun it. Details are in 
 | Date | Gate |
 |---|---|
 | 28 December | All three agree on version 3, or say what is wrong with it |
-| **4 January** | Citation check done, Sifat's rerun done, GPU job 1 done. If job 1 contradicts the closed-form result, limit the claim about sections and wording to the adapter |
-| 11 January | GPU jobs 2 to 6, or a decision to leave them out. First full draft of sections 1 to 4 |
+| **4 January** | Citation check and Sifat's reruns. Aim to complete GPU jobs 1 and 1b. If GPU evidence is missing or differs from the adapter results, keep the claims scoped to the adapter |
+| 11 January | GPU jobs 2 to 6, or a decision to leave them out. Expand the [working introduction and removal section](BLP_2027_MANUSCRIPT_DRAFT.md) into a full draft of sections 1 to 4 |
 | **18 January** | Latest date for the method lock and the single confirmatory run. Do it earlier if the 4 January items are finished |
 | 1 February | Complete draft. Every number traced to a run |
 | **7 February** | Text frozen. Novelty search repeated |

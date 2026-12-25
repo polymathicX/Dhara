@@ -27,6 +27,7 @@ Thumbs.db
 
 # Scratch
 .scratch/
+.delegate/
 scratch/
 domains_dump.txt
 sample_human_row.txt

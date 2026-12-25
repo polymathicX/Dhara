@@ -8,6 +8,8 @@ Working title: *Someone Has Asked This Before: Adapting Bangla Statute Retrieval
 
 All results are Hit@10 unless stated. They are exploratory, because the 480 questions were scored many times before and are used here for training under cross-validation. C17 is the only claim that will get a confirmatory test. The numbers are rows of [`demand_study_v1.csv`](../../results/tables/demand_study_v1.csv).
 
+**26 December scope update.** Prior work already studies seen and unseen statute targets and retrieval with earlier legal evidence. The contribution under test is the same-question removal comparison and the matched manipulation of wording and target distribution. The [fine-tuning design audit](../../results/runs/finetune_section_design_v1.json) verifies the two matched arms before training. C13 and C16 remain scoped to the measured adapter experiments until GPU evidence is available. [Novelty matrix](BLP_2027_NOVELTY_MATRIX.md)
+
 | ID | Claim | Evidence | Limit |
 |---|---|---|---|
 | C12 | A new question usually needs a section that already answered an earlier question. | [Four collections](../../results/runs/answered_before_v1.json): 88% of the test questions on Dhara, 99% on ILSIC, 72% on STARD, 92% on BSARD. | The share depends on how many questions were answered. With 100 of them it is 77%, 75%, 23% and 57%. A question counts as soon as *one* of its sections was answered before. |

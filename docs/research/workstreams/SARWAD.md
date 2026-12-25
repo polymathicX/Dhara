@@ -2,19 +2,26 @@
 
 [Team handoff](../HANDOFF.md) · [Research plan](../BLP_2027_TEAM_PLAN.md) · [GPU jobs](../GPU_JOBS.md) · [Novelty matrix](../BLP_2027_NOVELTY_MATRIX.md)
 
-**Next gate:** 4 January. GPU job 1 done, and both teammates agree with plan version 3.
+**Next gates:** team decision on plan version 3 by 28 December, then development checks and GPU jobs 1 and 1b by 4 January if hardware is available.
 
 ## Work queue
 
 - [ ] **Send Sifat the vectors** for the reruns, about 0.9 GB. [Sifat's setup section](SIFAT.md#setup) lists the seven folders. One of them holds vectors of private text, so use private storage.
 - [ ] **Send Sorup the private review sheet**, `data/interim/advocate_citation_review_v1.csv`, through the team's private storage. It holds short pieces of newspaper text, so do not commit it or paste it into an issue.
-- [ ] **GPU job 1: fine-tuning.** Repeat the experiment on sections and wording with a fine-tuned question encoder ([script 104](../../../scripts/104_finetune_query_encoder.py), [guide](../GPU_JOBS.md)). Done when seed 0 is finished and its table is in the plan. Seeds 1 and 2 follow at the end of the job list. If it contradicts the adapter result, limit claim C16 to the adapter.
+- [ ] **GPU jobs 1 and 1b: fine-tuning.** After team agreement, repeat the section-by-wording experiment and compare matched disjoint and overlapping training arms with the same fine-tuned query encoder ([script 104](../../../scripts/104_finetune_query_encoder.py), [guide](../GPU_JOBS.md)). The [design audit](../../../results/runs/finetune_section_design_v1.json) and synthetic smoke test are complete. Done when seed 0 runs are finished and both comparisons are tabulated. Seeds 1 and 2 follow at the end of the job list. Scope conclusions to the methods supported by the results.
 - [ ] **GPU jobs 2 to 6.** In the order of the guide. Drop the later ones if time runs out by 11 January.
 - [ ] **Method lock, by 18 January.** Check that settings in [`blp_demand_study_v1.json`](../../../configs/blp_demand_study_v1.json) are the ones everyone agreed on, set `method_locked` to `true` in a reviewed commit, then run script 102 on the reserved part once.
 - [ ] **Novelty check** on 4 January and again before 7 February. The matrix lists what is still unchecked.
-- [ ] **Writing:** introduction, related work and method. First full draft by 11 January.
+- [ ] **Writing:** expand the [working introduction, related work and removal section](../BLP_2027_MANUSCRIPT_DRAFT.md) into the full initial draft by 11 January. Fill pending results only from validated runs.
 
 ## Session log
+
+### 26 December 2026: method preparation and manuscript
+
+- Updated the plan to distinguish learning ordinary-language interpretation from exposure to repeatedly requested provisions. The novelty recheck found explicit prior work on unseen provisions and target coverage. The contribution is the matched training-set manipulation and wording control.
+- Added an equal-budget fine-tuning comparison with CPU design validation. `python scripts/104_finetune_query_encoder.py --design-only --run-id finetune_section_design_v1` produced the [five-fold audit](../../../results/runs/finetune_section_design_v1.json). `python scripts/104_finetune_query_encoder.py --smoke` completed two offline CPU steps on synthetic data. `python -m pytest -q -p no:cacheprovider` passed 92 tests. GPU results are pending.
+- Prepared the first [manuscript sections](../BLP_2027_MANUSCRIPT_DRAFT.md). The 480-question exception still needs team agreement. The reserved evaluation remains locked pending citation review and method lock.
+- Prepared the private transfer files in `data/interim/blp_handoff_20261226/`. The Sifat ZIP contains the required index files and only development article vectors in the two article views. The printed-citation CSV is ready for Sorup. Both files await transfer through the team's private storage.
 
 ### 25 December 2026, morning: answered questions
 

@@ -1,5 +1,8 @@
 # BLP 2027 research workspace
 
+- [Working manuscript sections](BLP_2027_MANUSCRIPT_DRAFT.md)
+- [Matched fine-tuning design and GPU runbook](GPU_JOBS.md)
+
 ## Current plan
 
 - [Team handoff and starter prompts](HANDOFF.md) — named workstreams, starting commands and progress logs.

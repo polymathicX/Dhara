@@ -3287,3 +3287,11 @@ What went wrong on the way, because the methods section must say it:
 Two corrections to earlier beliefs. The missing gain of v6 fits its test split, which excluded by construction every section seen in training. The adapter gains nothing in that situation either. And a fixed-list baseline is not our idea: Kucia and Gawlik (CIKM 2026) published the same observation for a university help system.
 
 Accepted trade-off: the gain is limited to sections people have asked about before, and other questions can lose. Our own labels are more concentrated than the sections advocates cite. The demo keeps the adapter off unless `DHARA_ANSWERED=1` is set, because its example questions are in the training data.
+
+## 2026-12-26 — Add a matched section-exposure fine-tuning comparison
+
+Decision: use the same five source-case folds, fixed document index, model initialization and training budget in two arms. Apply exact-match and character 5-gram near-copy exclusion to both arms. The disjoint arm excludes training questions sharing any designated provision with the held fold. In the overlap arm, replace a seeded subset of the disjoint rows within the same label-count stratum with rows that share a held provision. Assess the encoder alone at 200 updates before considering answer votes.
+
+Rationale: matched removal established how the earlier examples affect the adapter. A fine-tuned query encoder can learn different signals, so test explicit training exposure in that model as well. The design audit in `results/runs/finetune_section_design_v1.json` checks eligibility and equal budgets without fitting the model or scoring the legacy folds. A synthetic CPU smoke test checks the training loop.
+
+Trade-off: the intervention changes which training questions are available as well as their target coverage, and the overlap arm exposes only a subset of the held questions. Interpret the comparison within these folds and report the exposure counts. Full runs await the team decision on legacy data reuse and GPU access. The reserved test still requires separate citation review and method lock.
