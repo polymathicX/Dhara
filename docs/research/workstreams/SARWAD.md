@@ -18,11 +18,11 @@
 
 ### 25 December 2026, morning: answered questions
 
-- **Main result.** In four collections 72% to 99% of the test questions need a section that already answered a training question ([run](../../../results/runs/answered_before_v1.json)). Without those training questions the adapter's gain is gone. Without equally many similar questions about other sections the gain stays ([run](../../../results/runs/same_section_removed_v1.json)).
+- **Main result.** In four collections 72% to 99% of the test questions need a section that already answered a training question ([run](../../../results/runs/answered_before_v1.json)). Without those training questions the adapter's gain is gone. Without equally many similar questions about other sections the gain stays ([run](../../../results/runs/same_section_removed_v1.json)). Repeated questions do not explain it, except partly on BSARD ([run](../../../results/runs/close_questions_removed_v1.json)).
 - **The model.** The adapter in [`adapter.py`](../../../src/dhara/adapter.py) moves the frozen retriever from 0.354 to 0.792 Hit@10 in cross-validation ([run](../../../results/runs/answered_question_adapter_v2.json)). On BSARD and STARD it ranks the right section higher than published trained retrievers, but not at depth ([run](../../../results/runs/published_benchmarks_v1.json)). The demo can use it with `DHARA_ANSWERED=1`. It is off by default, because it was fitted on questions the demo shows as examples.
 - **Sections or wording.** Sections matter more, and wording also counts ([run](../../../results/runs/wording_or_demand_v3.json)). A first version said that wording hardly matters. That was wrong: the learner was too weak, and some synthetic questions had wrong labels. `DECISIONS.md` explains it.
 - **Labels without a lawyer.** [Script 99](../../../scripts/99_build_advocate_citation_set.py) reads sections that advocates printed in their own articles. 100 articles are reserved and unscored. The [rehearsal](../../../results/runs/demand_rehearsal_v2.json) on 95 development articles gives +0.142 [0.068, 0.216].
-- **Reproduce:** `python scripts/100_answered_question_adapter.py --run-id <new>`, and scripts 98, 101, 103, 107 and 108 in the same way. Each takes one to six minutes on a CPU once the vectors exist.
+- **Reproduce:** `python scripts/100_answered_question_adapter.py --run-id <new>`, and scripts 98, 101, 103, 107, 108 and 109 in the same way. Each takes one to six minutes on a CPU once the vectors exist.
 - **Next task:** the first unticked item above.
 
 ### 25 December 2026, night: pilots for plan version 2

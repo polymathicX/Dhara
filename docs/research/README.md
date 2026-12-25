@@ -32,6 +32,7 @@ All recorded experiments are exploratory. The only confirmatory test planned is 
 | Confirmatory test on reserved articles | [102](../../scripts/102_score_reserved_articles.py) | [Rehearsal on development articles](../../results/runs/demand_rehearsal_v2.json). The real run comes after the lock. |
 | How often was the section answered before? Four collections | [103](../../scripts/103_answered_before.py) | [Run](../../results/runs/answered_before_v1.json) |
 | The same test question without its training questions about the same section | [108](../../scripts/108_same_section_removed.py) | [Run](../../results/runs/same_section_removed_v1.json) |
+| The same test question without the training questions closest to it | [109](../../scripts/109_close_questions_removed.py) | [Run](../../results/runs/close_questions_removed_v1.json) |
 | Against published retrievers on BSARD and STARD | [107](../../scripts/107_published_benchmarks.py) | [Run](../../results/runs/published_benchmarks_v1.json) |
 | Fine-tuned encoder and LLM jobs (GPU) | [104](../../scripts/104_finetune_query_encoder.py), [105](../../scripts/105_llm_jobs.py) | Not run yet |
 | All results of plan version 3 in one table | [106](../../scripts/106_demand_tables.py) | [Table](../../results/tables/demand_study_v1.csv), [figures](figures) |

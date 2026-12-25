@@ -209,6 +209,7 @@ one-off investigation, not re-run routinely.
 | `106_demand_tables.py` | result table and figures of plan version 3, built from the run files | current |
 | `107_published_benchmarks.py` | the adapter against published retrievers on BSARD and STARD, with their splits and metrics | current |
 | `108_same_section_removed.py` | the same test questions without their training questions about the same section | current |
+| `109_close_questions_removed.py` | the same test questions without the training questions closest to them, by text or by vector | current |
 
 ## 4. `data/` — provenance chain
 

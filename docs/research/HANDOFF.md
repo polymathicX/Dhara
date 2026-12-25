@@ -5,7 +5,7 @@ The paper asks when answered questions improve statute retrieval, and why synthe
 > **Read first, 25 December: plan version 3 needs your answer by 28 December.** The paper has a new centre, and the paired rewriting study of version 2 (C0 to C3, CF, E0) is no longer required.
 >
 > - **Sorup:** stop drafting question variants. Your main task is now a list of 294 yes-or-no checks, with no relevance judgements. See [your workstream](workstreams/SORUP.md).
-> - **Sifat:** rerun six scripts, each a few minutes on a laptop, and recompute two results with your own code. See [your workstream](workstreams/SIFAT.md).
+> - **Sifat:** rerun seven scripts, each a few minutes on a laptop, and recompute two results with your own code. See [your workstream](workstreams/SIFAT.md).
 > - **Everyone:** version 3 uses the 480 legacy questions as training data, with cross-validation. That changes our rule that gold questions are never trained on. Read section 7 of the plan and say yes or no.
 
 ## Find your workstream

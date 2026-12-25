@@ -34,7 +34,7 @@ The script skips finished runs, and an interrupted fine-tuning job continues fro
 | # | Job | Reviewer's question | Output |
 |---|---|---|---|
 | 1 | Fine-tune the question encoder on five training pools, 5 folds each. Every encoder is also scored with the votes of the adapter (`+votes`) | "Do sections matter more than wording only for your closed-form adapter?" | `finetuned_query_encoder_v1.json` |
-| 2 | BGE-M3 on the Indian, Chinese and Belgian benchmarks, then the removal experiment and the comparison with published results | "You compare benchmarks with different encoders." | `answered_before_bge_m3_v1.json`, `same_section_removed_bge_m3_v1.json`, `published_benchmarks_bge_m3_v1.json` |
+| 2 | BGE-M3 on the Indian, Chinese and Belgian benchmarks, then the two removal experiments and the comparison with published results | "You compare benchmarks with different encoders." | `answered_before_bge_m3_v1.json`, `same_section_removed_bge_m3_v1.json`, `close_questions_removed_bge_m3_v1.json`, `published_benchmarks_bge_m3_v1.json` |
 | 3 | multilingual-e5-large on the Bangla corpus | "Does it hold for another encoder?" | `adapter_on_e5_large_v1.json` |
 | 4 | Qwen3-Embedding-0.6B on the Bangla corpus | The same, with a newer model | `adapter_on_qwen3_embedding_06b_v1.json` |
 | 5 | An LLM writes citizen-style questions, for asked sections and for random ones | "Your synthetic questions are just badly written." | `wording_or_demand_<model>_v1.json` |
