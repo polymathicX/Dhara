@@ -2,10 +2,10 @@
 
 The paper asks what a statute retriever learns from answered questions: how to map everyday language to law, or which sections recur in later questions. The adapter results show a strong contribution from earlier answers about the same sections. Work from the [team plan](BLP_2027_TEAM_PLAN.md).
 
-> **Read first, 25 December: plan version 3 needs your answer by 28 December.** The paper has a new centre, and the paired rewriting study of version 2 (C0 to C3, CF, E0) is no longer required.
+> **Read first, updated 27 December: plan version 3 needs your answer by 28 December.** The paper has a new centre, and the paired rewriting study of version 2 (C0 to C3, CF, E0) is no longer required.
 >
 > - **Sorup:** stop drafting question variants. Your main task is now a list of 294 yes-or-no checks, with no relevance judgements. See [your workstream](workstreams/SORUP.md).
-> - **Sifat:** rerun seven scripts, each a few minutes on a laptop, and recompute two results with your own code. See [your workstream](workstreams/SIFAT.md).
+> - **Sifat:** the reruns and the audit are done, and the numbers hold. Next are the 60 agreement answers, a look at the five decisions in `DECISIONS.md` (27 December) and a rerun of script 114. See [your workstream](workstreams/SIFAT.md).
 > - **Everyone:** version 3 uses the 480 legacy questions as training data, with cross-validation. That changes our rule that gold questions are never trained on. Read section 7 of the plan and say yes or no.
 
 ## Find your workstream

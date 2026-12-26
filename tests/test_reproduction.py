@@ -49,6 +49,13 @@ def test_every_number_of_section_two_is_really_printed_there(reruns):
     assert [quote for quote in (reruns.printed_text(style, values) for _, _, style, values in reruns.section_two()) if quote not in text] == []
 
 
+def test_wording_can_be_worth_more_with_the_asked_sections():
+    followup = load("114_audit_followup.py")
+    cell = lambda citizen, synthetic: {"citizen": np.full((2, 4), citizen), "synthetic": np.full((2, 4), synthetic)}
+    got = {k: float(x.mean()) for k, x in followup.interaction(cell(0.8, 0.5), cell(0.4, 0.3)).items()}
+    assert got == pytest.approx({"wording_with_the_asked_sections": 0.3, "wording_with_other_sections": 0.1, "difference": 0.2})
+
+
 def test_exact_sign_flip_p_equals_enumeration(independent):
     d = np.array([1.0, 0.5, 0.5, -0.5, 0.0, 1.0, -1.0, 0.5])
     sums = np.array([np.dot(signs, d) for signs in product((-1, 1), repeat=len(d))])

@@ -185,6 +185,7 @@ def test_table_paths_can_ask_for_the_smallest_entry():
     run = {"results": {"x": {"a": {"hit": {"mean": 0.3, "ci95": [0.2, 0.4]}}, "b": {"hit": {"mean": 0.1, "ci95": [0, 0.2]}}}}}
     assert tables.pick(run, "x > a > hit") == {"mean": 0.3, "ci95": [0.2, 0.4]}
     assert tables.pick(run, "min: x > * > hit") == {"mean": 0.1, "ci95": []}
+    assert tables.pick(run, "positive: x > * > hit") == {"mean": 2, "ci95": []}
 
 
 def test_power_of_the_sign_flip_test():

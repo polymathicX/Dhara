@@ -1,0 +1,560 @@
+{
+ "run_id": "audit_followup_v1",
+ "script": "scripts/114_audit_followup.py",
+ "status": "exploratory",
+ "endpoint": "hit10",
+ "interval": "95% bootstrap over source cases (Dhara) or questions, and over 10 training draws",
+ "wording_effects_equal_to_the_frozen_runs": 40,
+ "results": {
+  "ties": {
+   "articles": 95,
+   "order": "[as the project counts, each place given out once and ties against us]",
+   "systems": {
+    "zero_shot": {
+     "rankings": 190,
+     "rankings_with_ties": 3,
+     "hit10": [
+      0.3579,
+      0.3579
+     ],
+     "ndcg10": [
+      0.1627,
+      0.1627
+     ]
+    },
+    "linear_popularity": {
+     "rankings": 190,
+     "rankings_with_ties": 1,
+     "hit10": [
+      0.5158,
+      0.5158
+     ],
+     "ndcg10": [
+      0.2304,
+      0.2304
+     ]
+    },
+    "adapter": {
+     "rankings": 190,
+     "rankings_with_ties": 1,
+     "hit10": [
+      0.5,
+      0.5
+     ],
+     "ndcg10": [
+      0.2548,
+      0.2548
+     ]
+    }
+   }
+  },
+  "interaction": {
+   "dhara, 62 pairs": {
+    "tuned": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0129,
+      "ci95": [
+       -0.0054,
+       0.0315
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0046,
+      "ci95": [
+       -0.0219,
+       0.0305
+      ]
+     },
+     "difference": {
+      "mean": 0.0083,
+      "ci95": [
+       -0.0204,
+       0.0367
+      ]
+     }
+    },
+    "adapter": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0558,
+      "ci95": [
+       0.0354,
+       0.0778
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0406,
+      "ci95": [
+       0.0167,
+       0.0654
+      ]
+     },
+     "difference": {
+      "mean": 0.0152,
+      "ci95": [
+       -0.0085,
+       0.0401
+      ]
+     }
+    },
+    "move_only": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0604,
+      "ci95": [
+       0.0389,
+       0.0838
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0252,
+      "ci95": [
+       0.0055,
+       0.0454
+      ]
+     },
+     "difference": {
+      "mean": 0.0352,
+      "ci95": [
+       0.0102,
+       0.0612
+      ]
+     }
+    },
+    "linear": {
+     "wording_with_the_asked_sections": {
+      "mean": -0.005,
+      "ci95": [
+       -0.0236,
+       0.0133
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": -0.0202,
+      "ci95": [
+       -0.0449,
+       0.0038
+      ]
+     },
+     "difference": {
+      "mean": 0.0152,
+      "ci95": [
+       -0.0108,
+       0.0413
+      ]
+     }
+    },
+    "difference_at_every_setting": {
+     "settings": 24,
+     "smallest": -0.0027,
+     "largest": 0.0352,
+     "interval_above_zero": 5,
+     "interval_below_zero": 0
+    }
+   },
+   "ilsic, 2000 pairs, frozen design": {
+    "tuned": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1218,
+      "ci95": [
+       0.0952,
+       0.1478
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0867,
+      "ci95": [
+       0.059,
+       0.1152
+      ]
+     },
+     "difference": {
+      "mean": 0.035,
+      "ci95": [
+       0.0039,
+       0.0659
+      ]
+     }
+    },
+    "adapter": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1383,
+      "ci95": [
+       0.1094,
+       0.1669
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.045,
+      "ci95": [
+       0.0172,
+       0.0731
+      ]
+     },
+     "difference": {
+      "mean": 0.0933,
+      "ci95": [
+       0.0646,
+       0.1219
+      ]
+     }
+    },
+    "move_only": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1366,
+      "ci95": [
+       0.108,
+       0.1653
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0171,
+      "ci95": [
+       -0.0104,
+       0.0455
+      ]
+     },
+     "difference": {
+      "mean": 0.1195,
+      "ci95": [
+       0.0922,
+       0.1469
+      ]
+     }
+    },
+    "linear": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0886,
+      "ci95": [
+       0.0606,
+       0.1169
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": -0.0431,
+      "ci95": [
+       -0.07,
+       -0.0159
+      ]
+     },
+     "difference": {
+      "mean": 0.1317,
+      "ci95": [
+       0.0978,
+       0.1652
+      ]
+     }
+    },
+    "difference_at_every_setting": {
+     "settings": 24,
+     "smallest": 0.0542,
+     "largest": 0.1403,
+     "interval_above_zero": 24,
+     "interval_below_zero": 0
+    }
+   },
+   "ilsic, 400 pairs, frozen design": {
+    "tuned": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0792,
+      "ci95": [
+       0.0578,
+       0.1012
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0066,
+      "ci95": [
+       -0.0153,
+       0.0288
+      ]
+     },
+     "difference": {
+      "mean": 0.0726,
+      "ci95": [
+       0.0452,
+       0.0989
+      ]
+     }
+    },
+    "adapter": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1425,
+      "ci95": [
+       0.1171,
+       0.1681
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0185,
+      "ci95": [
+       -0.0075,
+       0.0447
+      ]
+     },
+     "difference": {
+      "mean": 0.1239,
+      "ci95": [
+       0.0967,
+       0.1522
+      ]
+     }
+    },
+    "move_only": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1094,
+      "ci95": [
+       0.0852,
+       0.134
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0072,
+      "ci95": [
+       -0.0187,
+       0.0334
+      ]
+     },
+     "difference": {
+      "mean": 0.1023,
+      "ci95": [
+       0.0757,
+       0.1274
+      ]
+     }
+    },
+    "linear": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0757,
+      "ci95": [
+       0.053,
+       0.0982
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": -0.0464,
+      "ci95": [
+       -0.0693,
+       -0.0234
+      ]
+     },
+     "difference": {
+      "mean": 0.1221,
+      "ci95": [
+       0.0962,
+       0.1489
+      ]
+     }
+    },
+    "difference_at_every_setting": {
+     "settings": 24,
+     "smallest": 0.0834,
+     "largest": 0.1301,
+     "interval_above_zero": 24,
+     "interval_below_zero": 0
+    }
+   },
+   "ilsic, 900 pairs, no question twice": {
+    "tuned": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0767,
+      "ci95": [
+       0.0548,
+       0.0989
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0359,
+      "ci95": [
+       0.0121,
+       0.0609
+      ]
+     },
+     "difference": {
+      "mean": 0.0408,
+      "ci95": [
+       0.0106,
+       0.0697
+      ]
+     }
+    },
+    "adapter": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1154,
+      "ci95": [
+       0.0879,
+       0.1435
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0248,
+      "ci95": [
+       -0.0031,
+       0.0535
+      ]
+     },
+     "difference": {
+      "mean": 0.0907,
+      "ci95": [
+       0.0642,
+       0.117
+      ]
+     }
+    },
+    "move_only": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1029,
+      "ci95": [
+       0.0748,
+       0.1319
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0128,
+      "ci95": [
+       -0.0145,
+       0.0408
+      ]
+     },
+     "difference": {
+      "mean": 0.0901,
+      "ci95": [
+       0.067,
+       0.1136
+      ]
+     }
+    },
+    "linear": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0539,
+      "ci95": [
+       0.0288,
+       0.08
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": -0.0285,
+      "ci95": [
+       -0.0536,
+       -0.0033
+      ]
+     },
+     "difference": {
+      "mean": 0.0824,
+      "ci95": [
+       0.0553,
+       0.1095
+      ]
+     }
+    },
+    "difference_at_every_setting": {
+     "settings": 24,
+     "smallest": 0.0633,
+     "largest": 0.0932,
+     "interval_above_zero": 24,
+     "interval_below_zero": 0
+    }
+   },
+   "ilsic, 400 pairs, no question twice": {
+    "tuned": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0684,
+      "ci95": [
+       0.0482,
+       0.0884
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0049,
+      "ci95": [
+       -0.0179,
+       0.0286
+      ]
+     },
+     "difference": {
+      "mean": 0.0635,
+      "ci95": [
+       0.0344,
+       0.0911
+      ]
+     }
+    },
+    "adapter": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.124,
+      "ci95": [
+       0.0998,
+       0.1492
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": 0.0025,
+      "ci95": [
+       -0.0236,
+       0.0292
+      ]
+     },
+     "difference": {
+      "mean": 0.1215,
+      "ci95": [
+       0.0941,
+       0.1483
+      ]
+     }
+    },
+    "move_only": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.1062,
+      "ci95": [
+       0.0807,
+       0.1322
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": -0.0001,
+      "ci95": [
+       -0.0249,
+       0.0251
+      ]
+     },
+     "difference": {
+      "mean": 0.1063,
+      "ci95": [
+       0.0793,
+       0.1336
+      ]
+     }
+    },
+    "linear": {
+     "wording_with_the_asked_sections": {
+      "mean": 0.0565,
+      "ci95": [
+       0.0324,
+       0.0811
+      ]
+     },
+     "wording_with_other_sections": {
+      "mean": -0.0323,
+      "ci95": [
+       -0.0567,
+       -0.0081
+      ]
+     },
+     "difference": {
+      "mean": 0.0888,
+      "ci95": [
+       0.0587,
+       0.1178
+      ]
+     }
+    },
+    "difference_at_every_setting": {
+     "settings": 24,
+     "smallest": 0.0872,
+     "largest": 0.1254,
+     "interval_above_zero": 24,
+     "interval_below_zero": 0
+    }
+   }
+  }
+ },
+ "seconds": 284
+}

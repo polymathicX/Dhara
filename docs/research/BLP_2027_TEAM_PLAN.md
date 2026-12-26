@@ -18,8 +18,8 @@ We distinguish two empirical signals. Earlier answers provide examples of everyd
 
 1. **New questions need old sections.** In four collections, from Bangladesh, India, China and Belgium, 72% to 99% of the test questions need a section of law that already answered a training question.
 2. **So a small adapter is enough.** The document index and the encoder stay frozen. The adapter looks at similar questions that somebody has answered, moves the new question the way they had to move, and lets their answers vote. It needs no GPU: 400 questions are fitted in a fraction of a second on a laptop. On Dhara it raises Hit@10 from 0.354 to 0.792.
-3. **The adapter depends strongly on same-section examples.** We keep the evaluation question fixed and remove its same-section training questions. The gain falls to a small positive or a negative value in all four collections. Removing similar questions on other sections preserves much more of the gain. The control matches the number removed when enough other-section questions are available. Removing the five closest training questions separately leaves about two thirds of the gain or more in the original evaluation populations.
-4. **This explains what synthetic questions lack.** They are usually about other sections than the ones people ask about. When we vary the sections and the wording separately, the sections matter more in Bangla and in Indian English. Citizen wording comes second, and it matters more when there are more questions.
+3. **The adapter depends strongly on same-section examples.** We keep the evaluation question fixed and remove its same-section training questions. The gain falls to a small positive or a negative value in all four collections. Removing similar questions on other sections preserves much more of the gain. The control matches the number removed when enough other-section questions are available. Repeated questions explain little of the gain on Dhara, ILSIC and STARD. On BSARD, where many questions are variants of one another, the strictest filter leaves a little more than half of it.
+4. **This explains what synthetic questions lack.** They are usually about other sections than the ones people ask about. When we vary the sections and the wording separately, the sections matter more when there are few questions. With 2,000 the order depends on the learner. On the Indian data citizen wording is also worth more when the questions are about the sections citizens ask about. With 400 questions about other sections it adds almost nothing.
 5. **A team with little money can use this.** With 25 answered questions the adapter reaches 0.604, with 50 it reaches 0.670. Synthetic questions help too, if they are about sections that people ask about.
 6. **There is a clear limit.** For a section or an Act that nobody has asked about, the adapter does not help, and it can hide the right answer.
 
@@ -48,7 +48,7 @@ Three details matter for the text of the paper:
 
 - The settings in this table suit ordinary questions, where strong votes pay off. With the default settings the last column is +0.024, −0.223, −0.192 and −0.118, so the conclusion is the same.
 - Moving the question without letting answers vote generalises a little. Without the same section it keeps +0.057 of +0.386 on Dhara, +0.061 of +0.178 on STARD and +0.162 of +0.480 on BSARD, and it loses 0.121 on ILSIC. So write "at most a third is left", not "nothing is learned".
-- Near copies of a question are rare, except on BSARD ([run](../../results/runs/close_questions_removed_v1.json)). Only 2.5% of the test questions on Dhara, 1.6% on ILSIC and 9.5% on STARD share a longer phrase with a training question (text overlap of 0.2 or more), and without those training questions the gain moves by less than 0.005. Rewording could hide a repeated question, so we also removed the five closest training questions of every test question, whatever their section. Over all test questions the gain is then +0.421 instead of +0.435 on Dhara, +0.426 instead of +0.440 on ILSIC, +0.122 instead of +0.182 on STARD and +0.333 instead of +0.455 on BSARD. On BSARD 86% of the test questions have a near copy, and +0.293 is left without them. Its questions were edited by jurists, and many are variants of one question, for example about a short and a long lease.
+- Near copies of a question are rare, except on BSARD ([run](../../results/runs/close_questions_removed_v1.json)). Only 2.5% of the test questions on Dhara, 1.6% on ILSIC and 9.5% on STARD share a longer phrase with a training question (text overlap of 0.2 or more), and without those training questions the gain moves by less than 0.005. Rewording could hide a repeated question, so we also removed the five closest training questions of every test question, whatever their section. Over all test questions the gain is then +0.421 instead of +0.435 on Dhara, +0.426 instead of +0.440 on ILSIC, +0.122 instead of +0.182 on STARD and +0.333 instead of +0.455 on BSARD. On BSARD 86% of the test questions have a near copy, and +0.293 is left without them. **Quote this number for BSARD**, because copies remain after removing only the five closest ([audit](../../results/runs/method_audit_sifat_v1.json)). A stricter filter removes every training question that shares 30% of the shorter text and leaves +0.248 [0.171, 0.320] on BSARD, +0.438 on Dhara, +0.435 on ILSIC and +0.175 on STARD. Its questions were edited by jurists, and many are variants of one question, for example about a short and a long lease.
 
 We chose the form of the adapter on Dhara, on 95 development articles and on ILSIC. STARD and BSARD were only used to test it.
 
@@ -78,6 +78,22 @@ BSARD has many similar questions. Without all training questions that have a cos
 | Dhara, 62 | +0.060 [0.034, 0.086] | +0.009 [−0.009, 0.026] | +0.051 [0.021, 0.082] |
 | ILSIC, 400 | +0.191 [0.164, 0.217] | +0.043 [0.026, 0.060] | +0.148 [0.114, 0.180] |
 | ILSIC, 2,000 | +0.137 [0.116, 0.158] | +0.104 [0.082, 0.126] | +0.033 [0.005, 0.062] |
+| ILSIC, 400, no question used twice | +0.159 [0.133, 0.184] | +0.037 [0.020, 0.054] | +0.122 [0.093, 0.152] |
+| ILSIC, 900, no question used twice | +0.100 [0.080, 0.121] | +0.056 [0.038, 0.074] | +0.044 [0.017, 0.071] |
+
+**How to say it: sections matter more when there are few questions, and with 2,000 the order depends on the learner.** All 24 settings favour the sections on Dhara and on ILSIC with 400 pairs, but only 20 of 24 with 2,000. Sifat found that some cells with 2,000 pairs repeat their questions and ran the last two rows without repeats ([audit](../../results/runs/method_audit_sifat_v1.json)). At 900 pairs the default settings no longer separate the two effects (+0.018 [−0.012, 0.048]).
+
+**Wording is worth more on the right sections.** This is what citizen wording adds, compared with synthetic wording, with settings chosen for each training set ([run](../../results/runs/audit_followup_v1.json)):
+
+| Pairs in each training set | With the sections citizens ask about | With other sections | Difference | Settings with an interval above zero |
+|---|---|---|---|---|
+| ILSIC, 400 | +0.079 [0.058, 0.101] | +0.007 [−0.015, 0.029] | +0.073 [0.045, 0.099] | 24 of 24 |
+| ILSIC, 2,000 | +0.122 [0.095, 0.148] | +0.087 [0.059, 0.115] | +0.035 [0.004, 0.066] | 24 of 24 |
+| ILSIC, 400, no question used twice | +0.068 [0.048, 0.088] | +0.005 [−0.018, 0.029] | +0.064 [0.034, 0.091] | 24 of 24 |
+| ILSIC, 900, no question used twice | +0.077 [0.055, 0.099] | +0.036 [0.012, 0.061] | +0.041 [0.011, 0.070] | 24 of 24 |
+| Dhara, 62 | +0.013 [−0.005, 0.032] | +0.005 [−0.022, 0.030] | +0.008 [−0.020, 0.037] | 5 of 24 |
+
+The difference holds at every setting on ILSIC, unlike the order of the two main effects. It is not shown for Bangla, where each training set has only 62 pairs. We looked for it after seeing the first results, so it is exploratory. Part of it is expected: a training question can only help test questions that need its section, however it is worded. That fits the main argument, but it means the result does not show a second, separate mechanism.
 
 **Do not write that wording does not matter.** An early version of this experiment suggested that. The reason was a weak learner, together with wrong labels on some synthetic questions. The size of the wording effect depends on the learner and grows with the number of questions, so the paper shows all settings.
 
@@ -96,8 +112,11 @@ BSARD has many similar questions. Without all training questions that have a cos
 | 3,627 synthetic questions, almost all about sections nobody asked about | +0.013 [−0.017, 0.044] |
 | 826 synthetic questions on topics chosen for citizens | +0.181 [0.134, 0.230] |
 | Scored on sections that advocates printed themselves (55 questions) | +0.291 [0.164, 0.418] |
+| First version of the adapter on the same 95 articles | Level with the final one: 0.516 against 0.500, difference −0.016 [−0.068, 0.037] in Hit@10 and +0.024 [0.002, 0.046] in nDCG@10 for the final version |
 | 95 advocate articles that never supplied a question | +0.142 [0.068, 0.216]. For the 74% with a section answered before +0.200 [0.110, 0.294], for the others −0.020 [−0.093, 0.048] |
 | No training question shares an Act with the test question | −0.073 [−0.107, −0.039] |
+
+**Two details of the data and the metric.** Two reader questions were printed in two articles each, so both copies sit in different folds. The near-copy check removes them, and the gain on Dhara stays +0.435. Sections with equal scores share a rank, so nDCG and average precision of a single question can exceed 1. Counted strictly, no adapter number changes on the four collections or on the 95 articles, and some BSARD baselines fall by at most 0.005 ([audit](../../results/runs/method_audit_sifat_v1.json), [articles](../../results/runs/audit_followup_v1.json)). We keep the count and say so.
 
 **One result explains an old puzzle.** The fine-tuned v6 model showed no gain in September. Its 72 test questions were chosen so that no section occurred in the training data. Our adapter gains nothing under that rule either.
 
@@ -140,7 +159,7 @@ If time allows, Sorup collects 40 to 60 reader questions published after 22 Augu
 | Person | Work | Estimated effort |
 |---|---|---|
 | **Sorup** | Answer `same_citation_y_n` for the 294 reserved rows, then the 124 legacy rows, of `data/interim/advocate_citation_review_v1.csv` (private, sent by Sarwad). Read 50 questions from GPU job 5. Write the data section. | About 2 hours of checking, then writing |
-| **Sifat** | Rerun the seven CPU scripts under new run IDs and compare. Recompute the primary comparison and the removal experiment from `per_query` with your own code. Answer 60 of Sorup's rows blind, for agreement. Write the results section. | About 2 days, then writing |
+| **Sifat** | Done on 26 December: reruns, independent recomputation and method audit. Rerun [script 114](../../scripts/114_audit_followup.py). Answer 60 of Sorup's rows blind, for agreement. Write the results section. | Writing |
 | **Sarwad** | GPU jobs, method lock, novelty recheck, introduction, method and related work. | The rest |
 
 A result goes into the paper only after a teammate has rerun it. Details are in the [workstreams](HANDOFF.md).
@@ -150,7 +169,7 @@ A result goes into the paper only after a teammate has rerun it. Details are in 
 | Date | Gate |
 |---|---|
 | 28 December | All three agree on version 3, or say what is wrong with it |
-| **4 January** | Citation check and Sifat's reruns. Aim to complete GPU jobs 1 and 1b. If GPU evidence is missing or differs from the adapter results, keep the claims scoped to the adapter |
+| **4 January** | Citation check. Sifat's reruns are done and match. Aim to complete GPU jobs 1 and 1b. If GPU evidence is missing or differs from the adapter results, keep the claims scoped to the adapter |
 | 11 January | GPU jobs 2 to 6, or a decision to leave them out. Expand the [working introduction and removal section](BLP_2027_MANUSCRIPT_DRAFT.md) into a full draft of sections 1 to 4 |
 | **18 January** | Latest date for the method lock and the single confirmatory run. Do it earlier if the 4 January items are finished |
 | 1 February | Complete draft. Every number traced to a run |
@@ -179,12 +198,12 @@ The paired rewriting study (C0 to C3, CF, E0) is **no longer required**. It need
 
 | Question | Answer |
 |---|---|
-| Of course training on the same sections helps. Is that not obvious? | The direction is. The size is not: without them the gain of the adapter is gone, in four countries. The papers we read on these benchmarks do not report it, and work on synthetic questions blames wording. |
-| Is this only near-duplicate questions? | No. Near copies are rare on Dhara, ILSIC and STARD, and the gain does not need them. Without the five closest training questions Dhara and ILSIC lose less than 0.015 of their gain, STARD keeps two thirds and BSARD almost three quarters. On BSARD the average precision is still 0.517 without all training questions of cosine 0.95 or more, about as good as the best published retriever. On Dhara, folds keep a source case together and the gain holds between newspapers. |
+| Of course training on the same sections helps. Is that not obvious? | The direction is. The size is not: without them the gain of the adapter is gone, in four countries. Murre reports weak gains on unseen articles for BSARD, but compares different questions, while we keep the question and change its training set. Less expected is that citizen wording adds almost nothing on the Indian data when 400 training questions are about other sections. GPU job 1b tests whether a fine-tuned encoder depends on seen sections as much. |
+| Is this only near-duplicate questions? | No. Near copies are rare on Dhara, ILSIC and STARD, and the gain does not need them. Without the five closest training questions Dhara and ILSIC lose less than 0.015 of their gain, STARD keeps two thirds. BSARD does have many variants of one question, and the strictest filter leaves +0.248 of +0.455 there. On BSARD the average precision is still 0.517 without all training questions of cosine 0.95 or more, about as good as the best published retriever. On Dhara, folds keep a source case together and the gain holds between newspapers. |
 | The method is old. | Yes. The contribution is when it works, the comparison with synthetic questions, and the Bangla data. An old method that ranks better than trained retrievers on their own benchmark is worth knowing. |
 | Is your label distribution real? | Only partly, and we say so. The gain remains on sections printed by advocates and on articles we never labelled. |
 | Were the 480 questions reused? | Yes, many times. That is why the main Bangla claim rests on 100 articles that nobody has scored. |
-| Are your synthetic questions just bad? | ILSIC uses the authors' own GPT-4o-mini rewrites and shows the same order. GPU job 5 adds a stronger writer for Bangla. |
+| Are your synthetic questions just bad? | ILSIC uses the authors' own GPT-4o-mini rewrites, and the sections matter more there too when there are few questions. GPU job 5 adds a stronger writer for Bangla. |
 | What about sections nobody has asked about? | The adapter does not help there and can harm. We show it in every table. A system should show the plain results as well. |
 | Why not ask an LLM? | GPU job 6 measures that. |
 
