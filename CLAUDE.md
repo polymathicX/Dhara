@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 For a request naming **Sarwad, Sorup or Sifat**, or work on the BLP paper, read [docs/research/HANDOFF.md](docs/research/HANDOFF.md) first and follow the named member's workstream. The [December team plan](docs/research/BLP_2027_TEAM_PLAN.md) defines the current research question, experiments and milestones. Update the member's workstream log with validated outputs and the next task. The historical coursework specification below remains useful for implementation details.
 
-The paper asks when answered questions improve statute retrieval, and why synthetic questions do not replace them (scripts 98 to 109, [plan version 3](docs/research/BLP_2027_TEAM_PLAN.md), proposed and awaiting the team's agreement). The finding so far: most new questions need a section that already answered an earlier question, the gain disappears without those earlier questions, and synthetic questions are mostly about other sections. Wording matters too, but less. The earlier paired cue study (C0–C3, CF, E0 in `configs/blp_cue_study_v2.json`) is optional now. Before proposing an experiment, check [the novelty matrix](docs/research/BLP_2027_NOVELTY_MATRIX.md) and section 2 of the plan. Already measured, with no gain: equal-weight BM25 fusion, Qwen reranking, translating the question to English, formal rewriting, predicted-Act centroids, extracting only the question sentence, splitting into sentences, and synthetic questions about sections nobody asks for.
+The paper asks what a statute retriever learns from answered questions: to turn everyday language into law, or mostly which sections people need (scripts 98 to 114, [plan version 3](docs/research/BLP_2027_TEAM_PLAN.md), proposed and awaiting the team's agreement). The finding so far: most new questions need a section that already answered an earlier question, the gain disappears without those earlier questions, and synthetic questions are mostly about other sections. Sections matter more than wording when there are few questions. With 2,000 the order depends on the learner. The earlier paired cue study (C0–C3, CF, E0 in `configs/blp_cue_study_v2.json`) is optional now. Before proposing an experiment, check [the novelty matrix](docs/research/BLP_2027_NOVELTY_MATRIX.md) and section 2 of the plan. Already measured, with no gain: equal-weight BM25 fusion, Qwen reranking, translating the question to English, formal rewriting, predicted-Act centroids, extracting only the question sentence, splitting into sentences, and synthetic questions about sections nobody asks for.
 
 ## Project status
 
@@ -76,6 +76,8 @@ python scripts/101_wording_or_demand.py --run-id <new_id>               # sectio
 python scripts/103_answered_before.py --run-id <new_id>                 # four collections; first --fetch, then --encode
 python scripts/108_same_section_removed.py --run-id <new_id>            # same questions without their section in training
 python scripts/109_close_questions_removed.py --run-id <new_id>         # same questions without their closest training questions
+python scripts/112_audit_demand_method.py --run-id <new_id>             # method audit, 30 minutes
+python scripts/114_audit_followup.py --run-id <new_id>                  # wording on asked against other sections, 5 minutes
 python scripts/107_published_benchmarks.py --run-id <new_id>            # against published BSARD and STARD results
 python scripts/106_demand_tables.py                                     # result table and figures from the runs
 bash scripts/run_gpu_jobs.sh                                            # GPU jobs, see docs/research/GPU_JOBS.md
@@ -145,6 +147,7 @@ Work on a topic branch such as `blp/sarwad/<task>` and open a pull request to `m
 - Human training questions show no gain → check the split. If no test section occurs in training, a gain is impossible by construction. That is why v6 looked flat. Report both cases separately.
 - A method trained on real questions looks spectacular → compare it with a fixed list of the most common sections, with popularity alone and with a vote of the nearest training questions, and fit it again without the training questions about the same section (script 108) and without the closest ones (script 109). On the 480 questions the fixed list beats frozen BGE-M3.
 - A conclusion about what training data lacks → check it with more than one learner and with several draws of the training set. "Wording hardly matters" held for a linear adapter and failed for a better one (DECISIONS.md 2026-12-25).
+- nDCG or average precision above 1 → sections with equal scores share a rank in `provision_eval.py`. This is known and stays (DECISIONS.md 2026-12-27).
 - v6 scores high on the 480 questions → 408 of them were in its training data.
 - Implausibly high retrieval numbers → gold leakage, or split by question instead of chunk.
 - Dense model much worse than expected → missing E5 prefixes, or aggressive normalization on transformer input.

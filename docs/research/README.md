@@ -38,6 +38,9 @@ All recorded experiments are exploratory. The only confirmatory test planned is 
 | The same test question without the training questions closest to it | [109](../../scripts/109_close_questions_removed.py) | [Run](../../results/runs/close_questions_removed_v1.json) |
 | Against published retrievers on BSARD and STARD | [107](../../scripts/107_published_benchmarks.py) | [Run](../../results/runs/published_benchmarks_v1.json) |
 | Fine-tuned encoder and LLM jobs (GPU) | [104](../../scripts/104_finetune_query_encoder.py), [105](../../scripts/105_llm_jobs.py) | Not run yet |
+| Rerun on another machine, independent recomputation and method audit | [110](../../scripts/110_compare_reruns.py), [111](../../scripts/111_independent_recompute.py), [112](../../scripts/112_audit_demand_method.py) | [Comparison](../../results/runs/rerun_comparison_sifat_v1.json), [recomputation](../../results/runs/independent_recompute_sifat_v1.json), [audit](../../results/runs/method_audit_sifat_v1.json) |
+| Agreement of two readers on printed citations | [113](../../scripts/113_citation_agreement.py) | [Row keys](../../data/annotation/citation_agreement_rows_v1.csv). The answers are open. |
+| Tied scores on the articles, and wording on asked against other sections | [114](../../scripts/114_audit_followup.py) | [Run](../../results/runs/audit_followup_v1.json) |
 | All results of plan version 3 in one table | [106](../../scripts/106_demand_tables.py) | [Table](../../results/tables/demand_study_v1.csv), [figures](figures) |
 | Provisional AI citation audit | [93](../../scripts/93_validate_ai_review.py) | [Review proposals](../../data/processed/annotation_ai_review_v1.jsonl), [Integrity report](../../results/runs/annotation_ai_review_validation_v1.json) |
 

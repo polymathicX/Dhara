@@ -6,15 +6,23 @@
 
 ## Work queue
 
-- [ ] **Send Sifat the vectors** for the reruns, about 0.9 GB. [Sifat's setup section](SIFAT.md#setup) lists the seven folders. One of them holds vectors of private text, so use private storage.
+- [x] **Send Sifat the vectors** for the reruns, about 0.9 GB. [Sifat's setup section](SIFAT.md#setup) lists the seven folders. One of them holds vectors of private text, so use private storage.
 - [ ] **Send Sorup the private review sheet**, `data/interim/advocate_citation_review_v1.csv`, through the team's private storage. It holds short pieces of newspaper text, so do not commit it or paste it into an issue.
 - [ ] **GPU jobs 1 and 1b: fine-tuning.** After team agreement, repeat the section-by-wording experiment and compare matched disjoint and overlapping training arms with the same fine-tuned query encoder ([script 104](../../../scripts/104_finetune_query_encoder.py), [guide](../GPU_JOBS.md)). The [design audit](../../../results/runs/finetune_section_design_v1.json) and synthetic smoke test are complete. Done when seed 0 runs are finished and both comparisons are tabulated. Seeds 1 and 2 follow at the end of the job list. Scope conclusions to the methods supported by the results.
 - [ ] **GPU jobs 2 to 6.** In the order of the guide. Drop the later ones if time runs out by 11 January.
-- [ ] **Method lock, by 18 January.** Check that settings in [`blp_demand_study_v1.json`](../../../configs/blp_demand_study_v1.json) are the ones everyone agreed on, set `method_locked` to `true` in a reviewed commit, then run script 102 on the reserved part once.
+- [ ] **Method lock, by 18 January.** Sifat has to agree with the five [audit decisions](../../../DECISIONS.md) of 27 December first. Check that settings in [`blp_demand_study_v1.json`](../../../configs/blp_demand_study_v1.json) are the ones everyone agreed on, set `method_locked` to `true` in a reviewed commit, then run script 102 on the reserved part once.
 - [ ] **Novelty check** on 4 January and again before 7 February. The matrix lists what is still unchecked.
 - [ ] **Writing:** expand the [working introduction, related work and removal section](../BLP_2027_MANUSCRIPT_DRAFT.md) into the full initial draft by 11 January. Fill pending results only from validated runs.
 
 ## Session log
+
+### 27 December 2026: decisions on the method audit
+
+- **Sifat's audit is settled, pending their review.** `DECISIONS.md` has one decision for each of the five points. The claim on sections and wording is now limited to small training sets, and BSARD is quoted with the stricter near-copy filter.
+- **New result.** `python scripts/114_audit_followup.py --run-id audit_followup_v1` (5 minutes). On ILSIC citizen wording is worth more on the sections citizens ask about, at all 24 settings and in all four designs. On Dhara this is not shown. The run repeats 40 wording effects of the frozen runs, and all of them match. Tied scores change nothing on the development articles.
+- **Draft.** The [manuscript](../BLP_2027_MANUSCRIPT_DRAFT.md) now has the method, the experiment on sections and wording, and the limitations.
+- **No fine-tuning on the laptop.** BGE-M3 needs more memory than it has free. Jobs 1 and 1b still need the university GPU and the team's answer on section 7.
+- **Next task:** the team's answer by 28 December, then GPU jobs 1 and 1b.
 
 ### 26 December 2026: method preparation and manuscript
 

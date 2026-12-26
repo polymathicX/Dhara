@@ -3295,3 +3295,15 @@ Decision: use the same five source-case folds, fixed document index, model initi
 Rationale: matched removal established how the earlier examples affect the adapter. A fine-tuned query encoder can learn different signals, so test explicit training exposure in that model as well. The design audit in `results/runs/finetune_section_design_v1.json` checks eligibility and equal budgets without fitting the model or scoring the legacy folds. A synthetic CPU smoke test checks the training loop.
 
 Trade-off: the intervention changes which training questions are available as well as their target coverage, and the overlap arm exposes only a subset of the held questions. Interpret the comparison within these folds and report the exposure counts. Full runs await the team decision on legacy data reuse and GPU access. The reserved test still requires separate citation review and method lock.
+
+## 2026-12-27 — What we do about the five points of the method audit
+
+Status: proposed by Sarwad, for Sifat's review before the method lock.
+
+Sifat reran the study on another machine and recomputed two results without project code. Everything matched. The audit (`method_audit_sifat_v1`) left five points.
+
+1. **Sections against wording.** The claim is limited: sections matter more when there are few questions, and with 2,000 the order depends on the learner (20 of 24 settings). The paper shows the rows without repeated questions next to the original ones. Following up on this, `scripts/114_audit_followup.py` gives an interval for a pattern that was visible in both runs. On ILSIC citizen wording adds more with the asked sections than with others, at all 24 settings and in all four designs. On Dhara it is not shown. This becomes claim C21, marked exploratory.
+2. **Equal scores share a rank.** We keep the count and state it. A strict count changes no adapter number and lowers some baselines, so the current one never favours our method. It also changes nothing on the 95 development articles, which use the pipeline of the confirmatory test. Changing it now would mean rerunning every frozen run for differences of at most 0.005.
+3. **BSARD near copies.** We quote +0.293, and +0.248 for the strictest filter. The number for the five closest questions stays in the table, but no longer supports a claim about BSARD.
+4. **Two reprinted questions in different folds.** We mention them and keep the folds. The near-copy check already removes both pairs and the gain does not move. New folds would change every Dhara number for no gain in validity.
+5. **The first version of the adapter is level with the final one on the development articles.** The plan and the claims now say so. The final version stays the primary system, because it was fixed before the audit, is better in cross-validation and in nDCG@10 on the articles, and harms questions about unseen Acts less. Choosing again on these 95 articles would be the kind of selection the reserved test is meant to avoid.

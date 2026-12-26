@@ -210,6 +210,9 @@ one-off investigation, not re-run routinely.
 | `107_published_benchmarks.py` | the adapter against published retrievers on BSARD and STARD, with their splits and metrics | current |
 | `108_same_section_removed.py` | the same test questions without their training questions about the same section | current |
 | `109_close_questions_removed.py` | the same test questions without the training questions closest to them, by text or by vector | current |
+| `110_compare_reruns.py`, `111_independent_recompute.py`, `112_audit_demand_method.py` | rerun by a second person, recomputation without project modules, and method audit | current |
+| `113_citation_agreement.py` | draw 60 printed citations for a second reader and score the agreement | current, answers open |
+| `114_audit_followup.py` | tied scores on the development articles, and what citizen wording adds on asked and on other sections | current |
 
 ## 4. `data/` — provenance chain
 

@@ -39,11 +39,13 @@
   "statistics": {
     "interval": "95% bootstrap, 10000 resamples of articles, seed 0",
     "test": "two-sided paired sign flip, 20000 draws",
+    "ties": "Sections with equal scores share the best rank. On the 95 development articles no Hit@10 or nDCG@10 changes when every rank is given out once (audit_followup_v1.json).",
     "multiplicity": "One primary contrast, so none is needed. Secondary contrasts are reported with intervals and without a claim of significance."
   },
   "rules": [
     "The reserved part is scored once, after method_locked is true and the citation review is complete.",
     "The result is reported whatever it is.",
+    "The final adapter stays the primary system. On the development articles its first version, linear_popularity, is level in Hit@10 (+0.016 [-0.037, 0.068]) and lower in nDCG@10, and the comparison is reported as secondary.",
     "A change to settings, systems, query or endpoint after scoring makes the new analysis exploratory."
   ]
 }
