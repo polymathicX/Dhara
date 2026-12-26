@@ -21,6 +21,7 @@ BLUE, ORANGE, INK, MUTED, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e
 
 ADAPTER, WORDING, BLIND, SEEN = "answered_question_adapter_v2", "wording_or_demand_v3", "question_blind_control_v1", "answered_before_v1"
 REMOVAL, CLOSE, REHEARSAL, PUBLISHED = "same_section_removed_v1", "close_questions_removed_v1", "demand_rehearsal_v2", "published_benchmarks_v1"
+AUDIT, FOLLOWUP = "method_audit_sifat_v1", "audit_followup_v1"
 SYSTEMS = {"zero_shot": "frozen BGE-M3", "question_blind": "fixed list, question never read", "popularity_only": "frozen BGE-M3 + popularity",
            "nearest_questions": "vote of the nearest answered questions", "linear_popularity": "first version: linear adapter + popularity",
            "votes_only": "adapter, votes only", "move_only": "adapter, move only", "adapter": "adapter"}
@@ -35,14 +36,14 @@ def load(run: str) -> dict | None:
 
 
 def pick(run: dict, path: str) -> dict:
-    """The entry at a path. "min: a > * > b" is the smallest mean among all entries that match."""
+    """The entry at a path. "min: a > * > b" is the smallest mean among all entries that match, "positive: ..." how many means are above zero."""
     choose, _, path = path.rpartition(": ")
     nodes = [run["results"]]
     for key in path.split(" > "):
         nodes = [child for node in nodes for child in (node.values() if key == "*" else [node[key]])]
     entries = [node if isinstance(node, dict) else {"mean": node, "ci95": []} for node in nodes]
     if choose:
-        return {"mean": {"min": min, "max": max}[choose](e["mean"] for e in entries), "ci95": []}
+        return {"mean": {"min": min, "max": max, "positive": lambda means: sum(x > 0 for x in means)}[choose](e["mean"] for e in entries), "ci95": []}
     return entries[0]
 
 
@@ -100,6 +101,7 @@ def wanted() -> list[tuple[str, str, str, str]]:
         for effect in ("demand", "wording"):
             for choose, name in (("min", "smallest"), ("max", "largest")):
                 add(f"sections or wording, {data}", f"{contrast}: {effect}, {name} of 24 settings, hit10", WORDING, f"{choose}: {data} > effects_at_every_setting > {contrast} > * > hit10 > {effect}")
+        add(f"sections or wording, {data}", f"{contrast}: settings of 24 where sections matter more than wording, hit10", WORDING, f"positive: {data} > effects_at_every_setting > {contrast} > * > hit10 > demand_minus_wording")
     flat_cells = ("each asked section once", "natural, same size", "natural, all")
     for data, variant, demands in (("dhara", "tuned", flat_cells), ("articles", "adapter", flat_cells), ("ilsic", "tuned", ("court cases, 400", "natural, 400", "court cases, 2000", "natural, 2000"))):
         for demand in demands:
@@ -145,6 +147,19 @@ def wanted() -> list[tuple[str, str, str, str]]:
                 add("closest training questions removed", f"{b}: {label}, share of test questions affected", CLOSE, f"{b} > {condition} > share_of_test_questions_affected")
             for m in ("hit10", "ndcg10"):
                 add("closest training questions removed", f"{b}: adapter, {label}, gain, {m}", CLOSE, f"{b} > {condition} > {m} > gain")
+    for condition, label in (("overlap_0.2", "text overlap 0.2 or more"), ("containment_0.4", "40% of the shorter text shared"), ("containment_0.3", "30% of the shorter text shared")):
+        for b in BENCHMARKS:
+            add("near copies removed, audit", f"{b}: adapter, without training questions of {label}, gain, hit10", AUDIT, f"copies > {b} > gain_hit10 > {condition}")
+    for n in (400, 900):
+        for variant in ("tuned", "adapter"):
+            for effect in effects:
+                add("sections or wording, ilsic, no question twice", f"{n} pairs, learner {variant}: {effect}, hit10", AUDIT, f"distinct > effects_hit10 > natural, {n} vs court cases, {n}/{variant} > {effect}")
+    for design in ("dhara, 62 pairs", "ilsic, 400 pairs, frozen design", "ilsic, 2000 pairs, frozen design", "ilsic, 400 pairs, no question twice", "ilsic, 900 pairs, no question twice"):
+        for variant in ("tuned", "adapter"):
+            for part in ("wording_with_the_asked_sections", "wording_with_other_sections", "difference"):
+                add("is wording worth more with the asked sections", f"{design}, learner {variant}: {part.replace('_', ' ')}, hit10", FOLLOWUP, f"interaction > {design} > {variant} > {part}")
+        for part in ("smallest", "largest", "interval_above_zero"):
+            add("is wording worth more with the asked sections", f"{design}, difference over 24 settings: {part.replace('_', ' ')}", FOLLOWUP, f"interaction > {design} > difference_at_every_setting > {part}")
     for system in ("frozen encoder", "fixed list of common sections", "vote of the nearest training questions", "adapter", "adapter, 709 training questions",
                    "adapter, training questions with cosine >= 0.95 removed", "adapter, training questions with cosine >= 0.91 removed"):
         for m in ("R@100", "R@200", "R@500", "MAP", "MRP"):
@@ -152,7 +167,7 @@ def wanted() -> list[tuple[str, str, str, str]]:
     for system in ("frozen encoder", "vote of the nearest training questions", "adapter"):
         for m in ("R@10", "R@100", "R@200", "MRR@10"):
             add("STARD with the metrics of its paper", f"{system}, {m}", PUBLISHED, f"stard > ours > {system} > {m}")
-    for system in ("zero_shot", "adapter"):
+    for system in ("zero_shot", "linear_popularity", "adapter"):
         add("development articles, 95, both views averaged", f"{SYSTEMS[system]}, hit10", REHEARSAL, f"mean_of_views > systems > {system} > hit10")
     for part in ("share_answered_before", "gain_if_answered_before", "gain_if_never_answered"):
         add("development articles, 95, both views averaged", f"{part.replace('_', ' ')}, hit10" if part != "share_answered_before" else "share with a section that answered one of the 480 questions", REHEARSAL, f"mean_of_views > adapter_gain_by_section > {part}")
@@ -242,7 +257,7 @@ def figure_answered_before(seen: dict, removal: dict) -> None:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    runs = {name: load(name) for name in (ADAPTER, WORDING, BLIND, SEEN, REMOVAL, CLOSE, REHEARSAL, PUBLISHED)}
+    runs = {name: load(name) for name in (ADAPTER, WORDING, BLIND, SEEN, REMOVAL, CLOSE, REHEARSAL, PUBLISHED, AUDIT, FOLLOWUP)}
     for name, run in runs.items():
         if run is None:
             print(f"{name}.json is missing; its rows are left out")
