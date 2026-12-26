@@ -1,0 +1,1599 @@
+{
+ "run_id": "rerun_comparison_sifat_v1",
+ "script": "scripts/110_compare_reruns.py",
+ "tolerance": 0.001,
+ "what": "Frozen runs against reruns by a second person on another machine. `different_at_all` counts any difference in the saved digits.",
+ "runs": {
+  "question_blind_control": {
+   "frozen": "question_blind_control_v1",
+   "rerun": "question_blind_control_sifat_v1",
+   "results": {
+    "numbers": 87,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 9636,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   }
+  },
+  "answered_question_adapter": {
+   "frozen": "answered_question_adapter_v2",
+   "rerun": "answered_question_adapter_sifat_v1",
+   "results": {
+    "numbers": 2036,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "chosen_per_fold": {
+    "numbers": 65,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 760,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 1,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [
+     {
+      "path": "[151] > linear_popularity_rank",
+      "frozen": 459,
+      "rerun": 458,
+      "difference": 1
+     }
+    ],
+    "other": []
+   }
+  },
+  "wording_or_demand": {
+   "frozen": "wording_or_demand_v3",
+   "rerun": "wording_or_demand_sifat_v1",
+   "results": {
+    "numbers": 8211,
+    "different_at_all": 79,
+    "largest_difference": 0.0012,
+    "above_tolerance": 2,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > hit10 > wording_under_other_demand > by_draw[3]",
+      "frozen": -0.0371,
+      "rerun": -0.0359,
+      "difference": 0.0012
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > hit10 > demand_in_synthetic_wording > by_draw[3]",
+      "frozen": 0.0945,
+      "rerun": 0.0957,
+      "difference": 0.0012
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > hit10 > wording > by_draw[3]",
+      "frozen": 0.0269,
+      "rerun": 0.0275,
+      "difference": 0.0006
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > hit10 > demand > by_draw[3]",
+      "frozen": 0.1585,
+      "rerun": 0.1591,
+      "difference": 0.0006
+     },
+     {
+      "path": "dhara > effects_at_every_setting > natural, same size vs each asked section once > width 1.0, vote 0.0 > hit10 > demand_minus_wording > ci95[1]",
+      "frozen": 0.1367,
+      "rerun": 0.1372,
+      "difference": 0.0005
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/adapter > ndcg10 > wording_under_other_demand > by_draw[2]",
+      "frozen": 0.0088,
+      "rerun": 0.0084,
+      "difference": 0.0004
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/adapter > ndcg10 > demand_in_synthetic_wording > by_draw[2]",
+      "frozen": 0.078,
+      "rerun": 0.0776,
+      "difference": 0.0004
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > ndcg10 > wording_under_other_demand > by_draw[2]",
+      "frozen": 0.0077,
+      "rerun": 0.0073,
+      "difference": 0.0004
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > ndcg10 > demand_in_synthetic_wording > by_draw[2]",
+      "frozen": 0.124,
+      "rerun": 0.1236,
+      "difference": 0.0004
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > recall10 > wording_under_other_demand > by_draw[3]",
+      "frozen": -0.0247,
+      "rerun": -0.0244,
+      "difference": 0.0003
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > recall10 > demand_in_synthetic_wording > by_draw[3]",
+      "frozen": 0.0745,
+      "rerun": 0.0748,
+      "difference": 0.0003
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > hit10 > demand_in_synthetic_wording > ci95[1]",
+      "frozen": 0.1227,
+      "rerun": 0.123,
+      "difference": 0.0003
+     },
+     {
+      "path": "ilsic > cells > court cases, 400/linear > synthetic_wording > hit10 > value > ci95[0]",
+      "frozen": 0.3475,
+      "rerun": 0.3472,
+      "difference": 0.0003
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/adapter > ndcg10 > wording > by_draw[2]",
+      "frozen": 0.0546,
+      "rerun": 0.0544,
+      "difference": 0.0002
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/adapter > ndcg10 > demand > by_draw[2]",
+      "frozen": 0.1238,
+      "rerun": 0.1236,
+      "difference": 0.0002
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > ndcg10 > wording > by_draw[2]",
+      "frozen": 0.0375,
+      "rerun": 0.0373,
+      "difference": 0.0002
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > ndcg10 > demand > by_draw[2]",
+      "frozen": 0.1538,
+      "rerun": 0.1536,
+      "difference": 0.0002
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > ndcg10 > wording_under_other_demand > by_draw[3]",
+      "frozen": -0.0195,
+      "rerun": -0.0193,
+      "difference": 0.0002
+     },
+     {
+      "path": "ilsic > effects > natural, 400 vs court cases, 400/linear > recall10 > demand > by_draw[3]",
+      "frozen": 0.1222,
+      "rerun": 0.1224,
+      "difference": 0.0002
+     },
+     {
+      "path": "ilsic > cells > court cases, 400/linear > synthetic_wording > hit10 > minus_baseline > ci95[0]",
+      "frozen": -0.0026,
+      "rerun": -0.0028,
+      "difference": 0.0002
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 82786,
+    "different_at_all": 6,
+    "largest_difference": 0.1,
+    "above_tolerance": 5,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "ilsic > rows[54] > court cases, 400/synthetic/linear[0]",
+      "frozen": 0.8,
+      "rerun": 0.7,
+      "difference": 0.1
+     },
+     {
+      "path": "ilsic > rows[420] > court cases, 400/synthetic/adapter[1]",
+      "frozen": 0.6762,
+      "rerun": 0.7131,
+      "difference": 0.0369
+     },
+     {
+      "path": "ilsic > rows[420] > court cases, 400/synthetic/tuned[1]",
+      "frozen": 0.6762,
+      "rerun": 0.7131,
+      "difference": 0.0369
+     },
+     {
+      "path": "ilsic > rows[54] > court cases, 400/synthetic/linear[1]",
+      "frozen": 0.1494,
+      "rerun": 0.1381,
+      "difference": 0.0113
+     },
+     {
+      "path": "ilsic > rows[665] > court cases, 2000/synthetic/adapter[1]",
+      "frozen": 0.3352,
+      "rerun": 0.3378,
+      "difference": 0.0026
+     },
+     {
+      "path": "ilsic > rows[561] > natural, 2000/citizen/move_only[1]",
+      "frozen": 0.1511,
+      "rerun": 0.1504,
+      "difference": 0.0007
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   }
+  },
+  "answered_before": {
+   "frozen": "answered_before_v1",
+   "rerun": "answered_before_sifat_v1",
+   "results": {
+    "numbers": 1612,
+    "different_at_all": 7,
+    "largest_difference": 0.0002,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "bsard > by_training_size > all > nearest_questions/ndcg10 > gain > ci95[0]",
+      "frozen": 0.3808,
+      "rerun": 0.3806,
+      "difference": 0.0002
+     },
+     {
+      "path": "bsard > by_training_size > all > nearest_questions/ndcg10 > gain > ci95[1]",
+      "frozen": 0.5044,
+      "rerun": 0.5043,
+      "difference": 0.0001
+     },
+     {
+      "path": "bsard > by_training_size > all > nearest_questions/ndcg10 > gain_if_answered_before > ci95[1]",
+      "frozen": 0.5527,
+      "rerun": 0.5526,
+      "difference": 0.0001
+     },
+     {
+      "path": "bsard > by_training_size > all > nearest_questions/ndcg10 > value > mean",
+      "frozen": 0.6018,
+      "rerun": 0.6017,
+      "difference": 0.0001
+     },
+     {
+      "path": "stard > by_training_size > 800 > adapter/ndcg10 > gain > mean",
+      "frozen": 0.1207,
+      "rerun": 0.1206,
+      "difference": 0.0001
+     },
+     {
+      "path": "stard > by_training_size > 800 > adapter/ndcg10 > gain_if_answered_before > ci95[0]",
+      "frozen": 0.1982,
+      "rerun": 0.1981,
+      "difference": 0.0001
+     },
+     {
+      "path": "stard > by_training_size > 400 > adapter/ndcg10 > gain_if_never_answered > ci95[1]",
+      "frozen": -0.0079,
+      "rerun": -0.0078,
+      "difference": 0.0001
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 33891,
+    "different_at_all": 1,
+    "largest_difference": 0.0096,
+    "above_tolerance": 1,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "bsard[124] > nearest_questions/ndcg10",
+      "frozen": 1.0096,
+      "rerun": 1.0,
+      "difference": 0.0096
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   }
+  },
+  "published_benchmarks": {
+   "frozen": "published_benchmarks_v1",
+   "rerun": "published_benchmarks_sifat_v1",
+   "results": {
+    "numbers": 310,
+    "different_at_all": 2,
+    "largest_difference": 0.0001,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "bsard > ours > vote of the nearest training questions > MAP > ci95[1]",
+      "frozen": 0.628,
+      "rerun": 0.6279,
+      "difference": 0.0001
+     },
+     {
+      "path": "bsard > ours > vote of the nearest training questions > MAP > mean",
+      "frozen": 0.5706,
+      "rerun": 0.5705,
+      "difference": 0.0001
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 71255,
+    "different_at_all": 1,
+    "largest_difference": 0.0114,
+    "above_tolerance": 1,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "bsard > rows[124] > vote of the nearest training questions[3]",
+      "frozen": 1.0149,
+      "rerun": 1.0035,
+      "difference": 0.0114
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   }
+  },
+  "same_section_removed": {
+   "frozen": "same_section_removed_v1",
+   "rerun": "same_section_removed_sifat_v1",
+   "results": {
+    "numbers": 1004,
+    "different_at_all": 11,
+    "largest_difference": 0.0018,
+    "above_tolerance": 1,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "stard > move_only > hit10 > all > gain > ci95[1]",
+      "frozen": 0.2018,
+      "rerun": 0.2036,
+      "difference": 0.0018
+     },
+     {
+      "path": "stard > move_only > hit10 > all > gain > mean",
+      "frozen": 0.1785,
+      "rerun": 0.1794,
+      "difference": 0.0009
+     },
+     {
+      "path": "stard > move_only > hit10 > all > value > ci95[0]",
+      "frozen": 0.7372,
+      "rerun": 0.7381,
+      "difference": 0.0009
+     },
+     {
+      "path": "stard > move_only > hit10 > all > value > mean",
+      "frozen": 0.7614,
+      "rerun": 0.7623,
+      "difference": 0.0009
+     },
+     {
+      "path": "stard > move_only > hit10 > all > value > ci95[1]",
+      "frozen": 0.7857,
+      "rerun": 0.7865,
+      "difference": 0.0008
+     },
+     {
+      "path": "stard > move_only > ndcg10 > all > gain > ci95[1]",
+      "frozen": 0.1732,
+      "rerun": 0.1735,
+      "difference": 0.0003
+     },
+     {
+      "path": "stard > move_only > ndcg10 > all > gain > mean",
+      "frozen": 0.1567,
+      "rerun": 0.157,
+      "difference": 0.0003
+     },
+     {
+      "path": "stard > move_only > ndcg10 > all > value > ci95[0]",
+      "frozen": 0.4871,
+      "rerun": 0.4874,
+      "difference": 0.0003
+     },
+     {
+      "path": "stard > move_only > ndcg10 > all > gain > ci95[0]",
+      "frozen": 0.1405,
+      "rerun": 0.1407,
+      "difference": 0.0002
+     },
+     {
+      "path": "stard > move_only > ndcg10 > all > value > ci95[1]",
+      "frozen": 0.5305,
+      "rerun": 0.5307,
+      "difference": 0.0002
+     },
+     {
+      "path": "stard > move_only > ndcg10 > all > value > mean",
+      "frozen": 0.5085,
+      "rerun": 0.5087,
+      "difference": 0.0002
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 97394,
+    "different_at_all": 2,
+    "largest_difference": 1.0,
+    "above_tolerance": 2,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [
+     {
+      "path": "stard > move_only/all/hit10[44]",
+      "frozen": 0.0,
+      "rerun": 1.0,
+      "difference": 1.0
+     },
+     {
+      "path": "stard > move_only/all/ndcg10[44]",
+      "frozen": 0.0,
+      "rerun": 0.2891,
+      "difference": 0.2891
+     }
+    ],
+    "moved_ranks": [],
+    "other": []
+   }
+  },
+  "close_questions_removed": {
+   "frozen": "close_questions_removed_v1",
+   "rerun": "close_questions_removed_sifat_v1",
+   "results": {
+    "numbers": 392,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 61620,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   }
+  },
+  "demand_rehearsal": {
+   "frozen": "demand_rehearsal_v2",
+   "rerun": "demand_rehearsal_sifat_v1",
+   "results": {
+    "numbers": 571,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "power": {
+    "numbers": 5,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "per_query": {
+    "numbers": 5700,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   },
+   "citation_review": {
+    "numbers": 1,
+    "different_at_all": 0,
+    "largest_difference": 0.0,
+    "above_tolerance": 0,
+    "not_comparable": 0,
+    "ranks_that_moved": 0,
+    "ranks_that_crossed_a_cutoff": 0,
+    "largest": [],
+    "moved_ranks": [],
+    "other": []
+   }
+  }
+ },
+ "plan_section_2": {
+  "entries": 94,
+  "not_matching": 0,
+  "rows": [
+   {
+    "printed": "88%",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "dhara > by_training_size > all > answered_before",
+    "rerun": [
+     0.875
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.354",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "dhara > zero_shot > hit10",
+    "rerun": [
+     0.3542
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.725",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "dhara > by_training_size > all > nearest_questions/hit10 > value",
+    "rerun": [
+     0.725
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.790",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "dhara > by_training_size > all > adapter/hit10 > value",
+    "rerun": [
+     0.7896
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.533",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "dhara > adapter > hit10 > nearest_others > gain",
+    "rerun": [
+     0.5333
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.060 [−0.096, −0.024]",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "dhara > adapter > hit10 > same_section > gain",
+    "rerun": [
+     -0.0595,
+     -0.0964,
+     -0.024
+    ],
+    "matches": true
+   },
+   {
+    "printed": "99%",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "ilsic > by_training_size > all > answered_before",
+    "rerun": [
+     0.9856
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.353",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "ilsic > zero_shot > hit10",
+    "rerun": [
+     0.3529
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.761",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "ilsic > by_training_size > all > nearest_questions/hit10 > value",
+    "rerun": [
+     0.7608
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.793",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "ilsic > by_training_size > all > adapter/hit10 > value",
+    "rerun": [
+     0.7931
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.518",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "ilsic > adapter > hit10 > nearest_others > gain",
+    "rerun": [
+     0.5182
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.280 [−0.311, −0.249]",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "ilsic > adapter > hit10 > same_section > gain",
+    "rerun": [
+     -0.2803,
+     -0.3107,
+     -0.2488
+    ],
+    "matches": true
+   },
+   {
+    "printed": "72%",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "stard > by_training_size > all > answered_before",
+    "rerun": [
+     0.7226
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.625",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "stard > zero_shot > hit10",
+    "rerun": [
+     0.6254
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.740",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "stard > by_training_size > all > nearest_questions/hit10 > value",
+    "rerun": [
+     0.7401
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.807",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "stard > by_training_size > all > adapter/hit10 > value",
+    "rerun": [
+     0.8075
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.260",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "stard > adapter > hit10 > nearest_others > gain",
+    "rerun": [
+     0.2601
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.020 [0.001, 0.039]",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "stard > adapter > hit10 > same_section > gain",
+    "rerun": [
+     0.0197,
+     0.0009,
+     0.0386
+    ],
+    "matches": true
+   },
+   {
+    "printed": "92%",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "bsard > by_training_size > all > answered_before",
+    "rerun": [
+     0.9189
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.356",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "bsard > zero_shot > hit10",
+    "rerun": [
+     0.3559
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.748",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "bsard > by_training_size > all > nearest_questions/hit10 > value",
+    "rerun": [
+     0.7477
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.811",
+    "in_plan": true,
+    "run": "answered_before_sifat_v1",
+    "path": "bsard > by_training_size > all > adapter/hit10 > value",
+    "rerun": [
+     0.8108
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.554",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "bsard > adapter > hit10 > nearest_others > gain",
+    "rerun": [
+     0.5539
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.029 [−0.108, 0.049]",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "bsard > adapter > hit10 > same_section > gain",
+    "rerun": [
+     -0.0294,
+     -0.1078,
+     0.049
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.024",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "dhara > default_settings > adapter > hit10 > same_section > gain",
+    "rerun": [
+     0.0238
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.223",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "ilsic > default_settings > adapter > hit10 > same_section > gain",
+    "rerun": [
+     -0.2233
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.192",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "stard > default_settings > adapter > hit10 > same_section > gain",
+    "rerun": [
+     -0.1919
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.118",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "bsard > default_settings > adapter > hit10 > same_section > gain",
+    "rerun": [
+     -0.1176
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.057",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "dhara > move_only > hit10 > same_section > gain",
+    "rerun": [
+     0.0571
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.386",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "dhara > move_only > hit10 > all > gain",
+    "rerun": [
+     0.3857
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.061",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "stard > move_only > hit10 > same_section > gain",
+    "rerun": [
+     0.061
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.178",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "stard > move_only > hit10 > all > gain",
+    "rerun": [
+     0.1794
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.162",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "bsard > move_only > hit10 > same_section > gain",
+    "rerun": [
+     0.1618
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.480",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "bsard > move_only > hit10 > all > gain",
+    "rerun": [
+     0.4804
+    ],
+    "matches": true
+   },
+   {
+    "printed": "loses 0.121",
+    "in_plan": true,
+    "run": "same_section_removed_sifat_v1",
+    "path": "ilsic > move_only > hit10 > same_section > gain",
+    "rerun": [
+     -0.1214
+    ],
+    "matches": true
+   },
+   {
+    "printed": "2.5%",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "dhara > overlap_0.2 > share_of_test_questions_affected",
+    "rerun": [
+     0.025
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.421",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "dhara > closest_5 > hit10 > gain",
+    "rerun": [
+     0.4208
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.435",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "dhara > all > hit10 > gain",
+    "rerun": [
+     0.4354
+    ],
+    "matches": true
+   },
+   {
+    "printed": "1.6%",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "ilsic > overlap_0.2 > share_of_test_questions_affected",
+    "rerun": [
+     0.0156
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.426",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "ilsic > closest_5 > hit10 > gain",
+    "rerun": [
+     0.4258
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.440",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "ilsic > all > hit10 > gain",
+    "rerun": [
+     0.4402
+    ],
+    "matches": true
+   },
+   {
+    "printed": "9.5%",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "stard > overlap_0.2 > share_of_test_questions_affected",
+    "rerun": [
+     0.0946
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.122",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "stard > closest_5 > hit10 > gain",
+    "rerun": [
+     0.1225
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.182",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "stard > all > hit10 > gain",
+    "rerun": [
+     0.1821
+    ],
+    "matches": true
+   },
+   {
+    "printed": "86%",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "bsard > overlap_0.2 > share_of_test_questions_affected",
+    "rerun": [
+     0.8649
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.333",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "bsard > closest_5 > hit10 > gain",
+    "rerun": [
+     0.3333
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.455",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "bsard > all > hit10 > gain",
+    "rerun": [
+     0.455
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.293",
+    "in_plan": true,
+    "run": "close_questions_removed_sifat_v1",
+    "path": "bsard > overlap_0.2 > hit10 > gain",
+    "rerun": [
+     0.2928
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.571",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "bsard > ours > vote of the nearest training questions > MAP",
+    "rerun": [
+     0.5705
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.638 [0.583, 0.692]",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "bsard > ours > adapter > MAP",
+    "rerun": [
+     0.6379,
+     0.5833,
+     0.6918
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.777",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "bsard > ours > vote of the nearest training questions > R@100",
+    "rerun": [
+     0.7768
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.883 [0.845, 0.919]",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "bsard > ours > adapter > R@100",
+    "rerun": [
+     0.8834,
+     0.8453,
+     0.9189
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.628",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "stard > ours > vote of the nearest training questions > R@10",
+    "rerun": [
+     0.6284
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.699 [0.679, 0.719]",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "stard > ours > adapter > R@10",
+    "rerun": [
+     0.6993,
+     0.6789,
+     0.7193
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.821",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "stard > ours > vote of the nearest training questions > R@100",
+    "rerun": [
+     0.8206
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.876 [0.862, 0.890]",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "stard > ours > adapter > R@100",
+    "rerun": [
+     0.8761,
+     0.8618,
+     0.89
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.517 [0.462, 0.572]",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "bsard > ours > adapter, training questions with cosine >= 0.95 removed > MAP",
+    "rerun": [
+     0.5174,
+     0.4624,
+     0.572
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.828 [0.784, 0.870]",
+    "in_plan": true,
+    "run": "published_benchmarks_sifat_v1",
+    "path": "bsard > ours > adapter, training questions with cosine >= 0.95 removed > R@100",
+    "rerun": [
+     0.8281,
+     0.7839,
+     0.8696
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.060 [0.034, 0.086]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "dhara > effects > natural, same size vs each asked section once/tuned > hit10 > demand",
+    "rerun": [
+     0.0596,
+     0.0344,
+     0.0858
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.009 [−0.009, 0.026]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "dhara > effects > natural, same size vs each asked section once/tuned > hit10 > wording",
+    "rerun": [
+     0.0087,
+     -0.0088,
+     0.0262
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.051 [0.021, 0.082]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "dhara > effects > natural, same size vs each asked section once/tuned > hit10 > demand_minus_wording",
+    "rerun": [
+     0.0508,
+     0.0215,
+     0.0817
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.191 [0.164, 0.217]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > hit10 > demand",
+    "rerun": [
+     0.1907,
+     0.1636,
+     0.2173
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.043 [0.026, 0.060]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > hit10 > wording",
+    "rerun": [
+     0.0429,
+     0.0256,
+     0.0603
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.148 [0.114, 0.180]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "ilsic > effects > natural, 400 vs court cases, 400/tuned > hit10 > demand_minus_wording",
+    "rerun": [
+     0.1478,
+     0.114,
+     0.1803
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.137 [0.116, 0.158]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "ilsic > effects > natural, 2000 vs court cases, 2000/tuned > hit10 > demand",
+    "rerun": [
+     0.1373,
+     0.1163,
+     0.158
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.104 [0.082, 0.126]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "ilsic > effects > natural, 2000 vs court cases, 2000/tuned > hit10 > wording",
+    "rerun": [
+     0.1042,
+     0.0821,
+     0.1264
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.033 [0.005, 0.062]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "ilsic > effects > natural, 2000 vs court cases, 2000/tuned > hit10 > demand_minus_wording",
+    "rerun": [
+     0.033,
+     0.0053,
+     0.0617
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.792",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "systems > adapter > hit10 > value",
+    "rerun": [
+     0.7917
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.354",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "systems > zero_shot > hit10 > value",
+    "rerun": [
+     0.3542
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.547",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "systems > adapter > ndcg10 > value",
+    "rerun": [
+     0.5469
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.180",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "systems > zero_shot > ndcg10 > value",
+    "rerun": [
+     0.1802
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.438 [0.385, 0.488]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "systems > adapter > hit10 > minus_baseline",
+    "rerun": [
+     0.4375,
+     0.3851,
+     0.4885
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.269 [0.223, 0.316]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "adapter_minus > question_blind > hit10 > minus_baseline",
+    "rerun": [
+     0.2687,
+     0.2231,
+     0.3161
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.094 [0.063, 0.125]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "adapter_minus > popularity_only > hit10 > minus_baseline",
+    "rerun": [
+     0.0938,
+     0.0632,
+     0.1247
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.065 [0.035, 0.096]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "adapter_minus > nearest_questions > hit10 > minus_baseline",
+    "rerun": [
+     0.0646,
+     0.0352,
+     0.0957
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.183 [0.130, 0.236]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "controls > shuffled_answers > hit10 > minus_baseline",
+    "rerun": [
+     0.1833,
+     0.1303,
+     0.2361
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.457 [0.304, 0.600]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "transfer > prot_to_ajke > hit10 > minus_baseline",
+    "rerun": [
+     0.4565,
+     0.3043,
+     0.6
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.280 [0.226, 0.336]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "transfer > ajke_to_prot > hit10 > minus_baseline",
+    "rerun": [
+     0.2802,
+     0.2257,
+     0.3359
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.396 [0.344, 0.446]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "wording > trained_on_paraphrase_tested_on_original > hit10 > minus_baseline",
+    "rerun": [
+     0.3958,
+     0.3439,
+     0.4458
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.369",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "min: other_encoders > * > hit10 > minus_baseline",
+    "rerun": [
+     0.3688
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.431",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "max: other_encoders > * > hit10 > minus_baseline",
+    "rerun": [
+     0.4313
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.013 [−0.017, 0.044]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "synthetic > adapter > hit10 > minus_baseline",
+    "rerun": [
+     0.0125,
+     -0.0169,
+     0.0436
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.291 [0.164, 0.418]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "labels_printed_by_advocates > all > adapter > hit10 > minus_baseline",
+    "rerun": [
+     0.2909,
+     0.1636,
+     0.4182
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.073 [−0.107, −0.039]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "limits > no_shared_act > adapter > hit10 > minus_baseline",
+    "rerun": [
+     -0.0729,
+     -0.1067,
+     -0.039
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.164 [−0.327, 0.018]",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "labels_printed_by_advocates > all > question_blind > hit10 > minus_baseline",
+    "rerun": [
+     -0.1636,
+     -0.3273,
+     0.0182
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.606",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "macro_hit10_over_sections > adapter",
+    "rerun": [
+     0.6064
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.361",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "macro_hit10_over_sections > zero_shot",
+    "rerun": [
+     0.3615
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.507",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "rare_sections_at_most_5_questions > adapter > hit10 > value",
+    "rerun": [
+     0.507
+    ],
+    "matches": true
+   },
+   {
+    "printed": "0.359",
+    "in_plan": true,
+    "run": "answered_question_adapter_sifat_v1",
+    "path": "rare_sections_at_most_5_questions > zero_shot > hit10 > value",
+    "rerun": [
+     0.3592
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.181 [0.134, 0.230]",
+    "in_plan": true,
+    "run": "wording_or_demand_sifat_v1",
+    "path": "dhara > all_synthetic_questions > adapter > hit10 > minus_baseline",
+    "rerun": [
+     0.1812,
+     0.134,
+     0.2295
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.142 [0.068, 0.216]",
+    "in_plan": true,
+    "run": "demand_rehearsal_sifat_v1",
+    "path": "mean_of_views > contrasts > adapter - zero_shot > hit10",
+    "rerun": [
+     0.1421,
+     0.0684,
+     0.2158
+    ],
+    "matches": true
+   },
+   {
+    "printed": "74%",
+    "in_plan": true,
+    "run": "demand_rehearsal_sifat_v1",
+    "path": "mean_of_views > adapter_gain_by_section > share_answered_before",
+    "rerun": [
+     0.7368
+    ],
+    "matches": true
+   },
+   {
+    "printed": "+0.200 [0.110, 0.294]",
+    "in_plan": true,
+    "run": "demand_rehearsal_sifat_v1",
+    "path": "mean_of_views > adapter_gain_by_section > gain_if_answered_before",
+    "rerun": [
+     0.2,
+     0.1103,
+     0.2945
+    ],
+    "matches": true
+   },
+   {
+    "printed": "−0.020 [−0.093, 0.048]",
+    "in_plan": true,
+    "run": "demand_rehearsal_sifat_v1",
+    "path": "mean_of_views > adapter_gain_by_section > gain_if_never_answered",
+    "rerun": [
+     -0.02,
+     -0.0926,
+     0.0476
+    ],
+    "matches": true
+   }
+  ]
+ }
+}
